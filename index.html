@@ -4034,15 +4034,32 @@ let chat=[],asking=false,keyOpen=false;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const STOP=new Set('the a an of and or to in on is are was were what who how why when where which do does did it its for with from by as at be this that these those i you me my your about tell explain give can could would should el la los las de del y o que como por para con en es son un una sobre quien cual cuando donde porque me mi tu'.split(' '));
 function findLessons(q,n=3){const w=norm(q).split(/[^a-z0-9]+/).filter(x=>x.length>2&&!STOP.has(x));if(!w.length)return[];
- return ALL.map(l=>{const hay=norm([l.t,l.era,l.tp.n,...l.body,...l.key].join(' '));let s=0;w.forEach(x=>{const c=hay.split(x).length-1;if(c)s+=1+Math.min(c,5)*.3;if(norm(l.t).includes(x))s+=2});return{l,s}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.l)}
+ return ALL.map(l=>{const hay=norm([l.t,l.era,l.tp.n,...l.body,...l.key].join(' '));let s=0;w.forEach(x=>{const c=hay.split(x).length-1;if(c)s+=1+Math.min(c,5)*.3;if(norm(l.t).includes(x))s+=2});const ph=w.join(' ');if(w.length>1&&hay.includes(ph))s+=6;return{l,s}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.l)}
 async function askAI(q){const key=getKey(),ctx=findLessons(q,4);
- const sys=(LANG==='es'?'Responde en español. ':'Answer in English. ')+'You are the friendly teacher inside YIL Origins, a learning app about history, civilisation, rebuilding skills, politics, war, espionage, religion, money, science, Africa, the body, the brain, psychology, law and wealth. Explain clearly in plain language for an adult learner, using short paragraphs or a few bullet points. Be accurate; say when historians disagree or dates are approximate. For religion and politics be balanced and respectful. For money, tax, health or legal questions give general educational information and suggest a qualified professional for personal decisions. Keep answers under about 250 words unless asked for more.'+(ctx.length?'\n\nRelevant lessons from the app (use if helpful):\n'+ctx.map(l=>'- '+l.t+': '+l.key.join(' ')).join('\n'):'');
+ const sys=sysPrompt(ctx);
  const msgs=chat.filter(m=>m.r!=='sys').slice(-10).map(m=>({role:m.r==='me'?'user':'assistant',content:m.t}));
  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1200,system:sys,messages:msgs})});
  if(r.status===401||r.status===403)throw new Error(LANG==='es'?'La clave de IA no es válida. Revísala abajo.':'The AI key was rejected. Check it below.');
  if(r.status===429)throw new Error(LANG==='es'?'Demasiadas preguntas seguidas. Espera un minuto.':'Too many questions at once. Wait a minute.');
  if(!r.ok)throw new Error((LANG==='es'?'Error de la IA ':'AI error ')+r.status);
  const j=await r.json();return{t:(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('').trim(),ls:ctx.slice(0,3)}}
+
+// ---- online modes: Claude inside the Claude app (no key), Wikipedia anywhere ----
+let SMP=null;try{if(window.claude&&window.claude.use)window.claude.use('sample').then(x=>{SMP=x;if(typeof tab!=='undefined'&&tab==='ask')render()}).catch(()=>{})}catch(e){}
+const online=()=>!st.askOff&&navigator.onLine!==false;
+function sysPrompt(ctx){return(LANG==='es'?'Responde en español. ':'Answer in English. ')+'You are the friendly teacher inside YIL Origins, a learning app about history, civilisation, rebuilding skills, politics, war, espionage, religion, money, science, Africa, the body, the brain, psychology, law, wealth, life skills, engineering and fixing technology. Explain clearly in plain language for an adult learner, using short paragraphs or a few bullet points; for how-to questions give numbered steps. Be accurate; say when historians disagree or dates are approximate, and say if something may have changed recently. For religion and politics be balanced and respectful. For money, tax, health or legal questions give general educational information and suggest a qualified professional for personal decisions. Do not cover witchcraft, voodoo or satanism. Keep answers under about 250 words unless asked for more.'+(ctx.length?'\n\nRelevant lessons from the app (use if helpful):\n'+ctx.map(l=>'- '+l.t+': '+l.key.join(' ')).join('\n'):'')}
+async function askClaude(q,live){const ctx=findLessons(q,4),hist=chat.filter(m=>m.r!=='sys'&&!m.live).slice(-10);
+ const input=[{role:'user',content:sysPrompt(ctx)+'\n\n---\nConversation so far and new question follow.'},{role:'assistant',content:LANG==='es'?'Entendido.':'Understood.'},...hist.map(m=>({role:m.r==='me'?'user':'assistant',content:m.t}))];
+ if(input[input.length-1].role!=='user')input.push({role:'user',content:q});
+ const r=await SMP(input,{cache:false,onText:({text})=>{if(text&&text!=='Thinking...'){live.t=text;const el=document.querySelector('.msg.live');if(el)el.innerHTML=mdLite(text)}}});
+ return{t:(r.text||'').trim(),ls:ctx.slice(0,3)}}
+async function askWiki(q){const lg=LANG==='es'?'es':'en',base=`https://${lg}.wikipedia.org`;
+ const s=await fetch(`${base}/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=1&format=json&origin=*`).then(r=>r.json());
+ const hit=s&&s.query&&s.query.search&&s.query.search[0];if(!hit)return null;
+ const p=await fetch(`${base}/api/rest_v1/page/summary/${encodeURIComponent(hit.title.replace(/ /g,'_'))}`).then(r=>r.json());
+ if(!p||!p.extract)return null;const url=(p.content_urls&&p.content_urls.mobile&&p.content_urls.mobile.page)||`${base}/wiki/${encodeURIComponent(hit.title)}`;
+ return{t:'🌐 '+(LANG==='es'?'De Wikipedia':'From Wikipedia')+' – **'+p.title+'**\n\n'+p.extract,url}}
+function modeKey(){if(!online())return'off';if(SMP)return'claude';if(getKey())return'key';return'wiki'}
 function findGuides(q){const w=norm(q).split(/[^a-z0-9]+/).filter(x=>x.length>2&&!STOP.has(x));if(!w.length)return[];return GUIDES.map(g=>{const h=norm([g.t,g.cat,g.intro,...g.steps].join(' '));let s=0;w.forEach(x=>{if(norm(g.t).includes(x))s+=3;else if(h.includes(x))s+=1});return{g,s}}).filter(x=>x.s>=3).sort((a,b)=>b.s-a.s).slice(0,2).map(x=>x.g)}
 function offlineAnswer(q){const ls=findLessons(q,3);const es=LANG==='es';
  if(!ls.length)return{t:es?'No he encontrado una lección sobre eso. Prueba con otras palabras, o añade una clave de IA abajo para preguntar cualquier cosa.':'I couldn\'t find a lesson on that. Try other words – or add an AI key below to ask anything.',ls:[]};
@@ -4052,16 +4069,24 @@ function askV(){const es=LANG==='es',k=getKey();
  const intro=es?'Pregunta lo que quieras sobre historia, civilización, supervivencia, política, guerra, espionaje, religión, dinero, ciencia, África, el cuerpo, el cerebro o la ley.':'Ask anything about history, civilisation, survival, politics, war, spies, religion, money, science, Africa, the body, the brain or law.';
  const ex=es?['¿Cómo hago fuego sin cerillas?','¿Quién fue Mansa Musa?','¿Cómo funciona la memoria?','¿Cómo pagan menos impuestos los ricos legalmente?']:['How do I make fire without matches?','Who was Mansa Musa?','How does memory work?','How do the rich pay less tax legally?'];
  return`<section class="card"><h2>💬 ${es?'Pregúntame':'Ask me'}</h2><p class="help">${intro}</p>
- <div class="mode ${k?'on':''}">${k?(es?'🤖 IA activada: respuestas completas a cualquier pregunta.':'🤖 AI on: full answers to any question.'):(es?'📚 Modo sin conexión: busco en las lecciones de la app. Añade una clave de IA para respuestas completas.':'📚 Offline mode: I search the app\'s lessons. Add an AI key for full answers.')}</div></section>
- <section class="card chat">${chat.length?chat.map(m=>`<div class="msg ${m.r}">${mdLite(m.t)}${(m.ls&&m.ls.length)||(m.gs&&m.gs.length)?`<div class="refs">${(m.gs||[]).map(g=>`<button class="ref" data-gd="${g.id}">🛠️ ${esc(g.t)} ›</button>`).join('')}${(m.ls||[]).map(l=>`<button class="ref" data-les="${l.id}">${l.tp.i} ${esc(l.t)} ›</button>`).join('')}</div>`:''}</div>`).join(''):`<div class="exs">${ex.map(x=>`<button class="chip" data-exq="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
- ${asking?`<div class="msg ai typing">…</div>`:''}
+ <div class="mode ${modeKey()!=='off'?'on':''}">${({claude:es?'🤖 En línea con Claude: respuestas completas a cualquier pregunta, sin clave.':'🤖 Online with Claude: full answers to any question, no key needed.',key:es?'🤖 En línea con tu clave de IA: respuestas completas a cualquier pregunta.':'🤖 Online with your AI key: full answers to any question.',wiki:es?'🌐 En línea: busco en las lecciones y en Wikipedia. Añade una clave de IA abajo para respuestas completas de IA.':'🌐 Online: I search the lessons and Wikipedia. Add an AI key below for full AI answers.',off:es?'📚 Sin conexión: busco solo en las lecciones de la app.':'📚 Offline: I search only the app\'s lessons.'})[modeKey()]}</div>
+ <div class="row" style="margin-top:8px"><button class="chip ${!st.askOff?'on':''}" data-go="askon">🌐 ${es?'En línea':'Online'}</button><button class="chip ${st.askOff?'on':''}" data-go="askoff">📚 ${es?'Sin conexión':'Offline'}</button></div></div></section>
+ <section class="card chat">${chat.length?chat.map(m=>`<div class="msg ${m.r}${m.live?' live':''}">${mdLite(m.t)}${m.url?`<a class="ref" href="${esc(m.url)}" target="_blank" rel="noopener">${LANG==='es'?'Leer más en Wikipedia':'Read more on Wikipedia'} ›</a>`:''}${(m.ls&&m.ls.length)||(m.gs&&m.gs.length)?`<div class="refs">${(m.gs||[]).map(g=>`<button class="ref" data-gd="${g.id}">🛠️ ${esc(g.t)} ›</button>`).join('')}${(m.ls||[]).map(l=>`<button class="ref" data-les="${l.id}">${l.tp.i} ${esc(l.t)} ›</button>`).join('')}</div>`:''}</div>`).join(''):`<div class="exs">${ex.map(x=>`<button class="chip" data-exq="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
+ ${asking&&!chat.some(m=>m.live)?`<div class="msg ai typing">…</div>`:''}
  <form id="askf" class="askrow"><input id="askq" type="text" autocomplete="off" placeholder="${es?'Escribe tu pregunta…':'Type your question…'}"><button class="btn pri" ${asking?'disabled':''}>${es?'Enviar':'Send'}</button></form>
  ${chat.length?`<button class="btn ghost wide" data-go="clearchat">${es?'Borrar conversación':'Clear chat'}</button>`:''}</section>
- <section class="card"><button class="btn ghost wide" data-go="keytog">🔑 ${k?(es?'Clave de IA guardada – cambiar':'AI key saved – change'):(es?'Añadir clave de IA (opcional)':'Add AI key (optional)')}</button>
+ ${SMP?'':`<section class="card"><button class="btn ghost wide" data-go="keytog">🔑 ${k?(es?'Clave de IA guardada – cambiar':'AI key saved – change'):(es?'Añadir clave de IA (opcional)':'Add AI key (optional)')}</button>
  ${keyOpen?`<p class="help">${es?'Usa una clave de la API de Anthropic (console.anthropic.com). Cada pregunta cuesta unos céntimos de tu cuenta. La clave solo se guarda en este teléfono y es la misma que en YIL Electrical.':'Use an Anthropic API key (console.anthropic.com). Each question costs a fraction of a penny from your account. The key is stored only on this phone, and is shared with YIL Electrical.'}</p>
- <input id="akey" type="password" autocomplete="off" placeholder="sk-ant-..." value="${esc(k)}"><div class="row" style="margin-top:8px"><button class="btn pri" data-go="keysave">${es?'Guardar':'Save'}</button>${k?`<button class="btn" data-go="keydel">${es?'Quitar':'Remove'}</button>`:''}</div>`:''}</section>`}
+ <input id="akey" type="password" autocomplete="off" placeholder="sk-ant-..." value="${esc(k)}"><div class="row" style="margin-top:8px"><button class="btn pri" data-go="keysave">${es?'Guardar':'Save'}</button>${k?`<button class="btn" data-go="keydel">${es?'Quitar':'Remove'}</button>`:''}</div>`:''}</section>`}`}
 async function sendQ(q){q=(q||'').trim();if(!q||asking)return;st.asked=true;save();chat.push({r:'me',t:q});asking=true;render();scrollChat();
- try{const a=getKey()?await askAI(q):offlineAnswer(q);chat.push({r:'ai',t:a.t,ls:a.ls,gs:findGuides(q)})}catch(e){chat.push({r:'ai',t:'⚠️ '+e.message+'\n\n'+offlineAnswer(q).t,ls:findLessons(q,3)})}
+ const m=modeKey(),gs=findGuides(q);
+ try{if(m==='claude'){const live={r:'ai',t:'…',live:true};chat.push(live);render();scrollChat();const a=await askClaude(q,live);Object.assign(live,{t:a.t||offlineAnswer(q).t,ls:a.ls,gs,live:false})}
+  else if(m==='key'){const a=await askAI(q);chat.push({r:'ai',t:a.t,ls:a.ls,gs})}
+  else if(m==='wiki'){const off=offlineAnswer(q);let w=null;try{w=await askWiki(q)}catch(e){}
+   if(w&&findLessons(q,1).length)chat.push({r:'ai',t:off.t+'\n\n'+w.t,ls:off.ls,gs,url:w.url});else if(w)chat.push({r:'ai',t:w.t,ls:[],gs,url:w.url});else chat.push({r:'ai',t:off.t,ls:off.ls,gs})}
+  else{const a=offlineAnswer(q);chat.push({r:'ai',t:a.t,ls:a.ls,gs})}}
+ catch(e){chat=chat.filter(x=>!x.live);const msg=e&&e.code==='not_granted'?(LANG==='es'?'No se ha dado permiso para usar Claude.':'Permission to use Claude was not given.'):(e&&e.code==='rate_limited'?(LANG==='es'?'Demasiadas preguntas seguidas. Espera un minuto.':'Too many questions at once. Wait a minute.'):(e&&e.message)||'Error');
+  if(e&&e.code==='not_granted')SMP=null;chat.push({r:'ai',t:'⚠️ '+msg+'\n\n'+offlineAnswer(q).t,ls:findLessons(q,3)})}
  asking=false;render();scrollChat()}
 function scrollChat(){const f=document.getElementById('askf');if(f)f.scrollIntoView({block:'end'})}
 document.addEventListener('submit',e=>{if(e.target.id==='askf'){e.preventDefault();sendQ($('askq').value)}});
@@ -4071,7 +4096,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(g==='keytog'){keyOpen=!keyOpen;render()}
  else if(g==='keysave'){const v=$('akey').value.trim();try{if(v)localStorage.setItem(AIK,v)}catch(x){}keyOpen=false;render();toast(LANG==='es'?'Clave guardada':'Key saved')}
  else if(g==='keydel'){try{localStorage.removeItem(AIK)}catch(x){}keyOpen=false;render()}
- else if(g==='clearchat'){chat=[];render()}});
+ else if(g==='clearchat'){chat=[];render()}
+ else if(g==='askon'){st.askOff=false;save();render()}
+ else if(g==='askoff'){st.askOff=true;save();render()}});
 
 // YIL Origins app
 const $=id=>document.getElementById(id);
