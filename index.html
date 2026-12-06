@@ -50,9 +50,15 @@ nav button span{font-size:22px}nav button.on{color:var(--c2)}
 .tl{padding-left:12px}.tli{display:flex;gap:12px;position:relative;padding:8px 0 14px}.tli:before{content:"";position:absolute;left:15px;top:38px;bottom:-4px;width:2px;background:var(--line)}.tli:last-child:before{display:none}
 .tli .dot{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px}
 .tli b{display:block;color:var(--c2);font-size:14px}.tli span{font-size:15.5px}
+
+.fig{margin:14px 0;background:var(--bg);border-radius:12px;padding:10px;color:var(--ink)}.fig svg{width:100%;height:auto;display:block;max-height:340px}.fig figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:6px;font-weight:600}
+.step{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;margin:8px 0;font:16px/1.45 system-ui,sans-serif;cursor:pointer}
+.step .sn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.step.on{opacity:.65}.step.on .sn{background:var(--g)}.step.on span:last-child{text-decoration:line-through}
+.warn{border-color:#e7b4b4;background:color-mix(in srgb,var(--r) 7%,var(--card))}.warn ul{margin:0;padding-left:20px}.warn li{margin:6px 0}
 </style></head>
 <body><header><img src="icon-192.png" alt=""><h1>YIL Origins</h1></header>
-<main id="view"></main><nav><button data-tab="home"><span>🏠</span>Home</button><button data-tab="learn"><span>📚</span>Learn</button><button data-tab="time"><span>🗓️</span>Timeline</button><button data-tab="quiz"><span>❓</span>Quiz</button><button data-tab="share"><span>📤</span>Share</button></nav><div id="toast" role="status"></div>
+<main id="view"></main><nav><button data-tab="home"><span>🏠</span>Home</button><button data-tab="learn"><span>📚</span>Learn</button><button data-tab="guides"><span>🛠️</span>Guides</button><button data-tab="time"><span>🗓️</span>Timeline</button><button data-tab="quiz"><span>❓</span>Quiz</button></nav><div id="toast" role="status"></div>
 <script>// YIL Origins – lesson content (original text). L(title, era, [paragraphs], [key facts], [[question,[correct,wrong,wrong,wrong],why],...])
 const TOPICS=[];
 let _T=null;
@@ -460,6 +466,323 @@ const TL=[
 ['1453 CE','po','Fall of Constantinople – end of the Byzantine Empire']
 ];
 
+// Extra lessons + diagrams/guides linked to lessons
+function ADD(id){_T=TOPICS.find(t=>t.id===id)}
+ADD('re');
+L('Time, seasons and direction','From Stonehenge to the compass',[
+'Before clocks, people read time from the sky. The sun gives the day, the moon gives the month, and the position of sunrise along the horizon gives the season. Farmers needed to know when to plant, so calendars were a matter of life and death.',
+'Stonehenge (main stones about 2500 BCE) lines up with sunrise at the summer solstice and sunset at the winter solstice. Egyptians used shadow clocks and, from about 1500 BCE, water clocks – a bowl with a small hole that empties at a steady rate.',
+'For direction, people used the sun (rises roughly east, sets roughly west), the North Star (Polaris) at night, and later the magnetic compass, which the Chinese used for navigation by about the 11th century CE.',
+'If you had to restart, a straight stick in the ground gives you north, the time of day and the date of the solstices – all from its shadow.'],
+['Stonehenge aligns with the solstices (c. 2500 BCE).','Water clocks: Egypt, c. 1500 BCE.','A shadow stick gives direction and time.'],
+[['What does Stonehenge line up with?',['Sunrise and sunset at the solstices','The North Star','The Moon only','Nothing'],'Midsummer sunrise and midwinter sunset.'],
+ ['How did an ancient water clock work?',['Water dripped out of a bowl at a steady rate','It used a pendulum','It used sand only','It used electricity'],'Marks inside the bowl showed the hours passing.']]);
+ADD('ci');
+L('Persia: the first world empire','c. 550–330 BCE',[
+'Cyrus the Great founded the Achaemenid Persian Empire around 550 BCE. In 539 BCE he took Babylon and, according to the Hebrew Bible, allowed the exiled Jews to return home and rebuild their temple. The Cyrus Cylinder, a clay record of his conquest, is sometimes called an early statement of tolerant rule.',
+'At its height under Darius I, the empire stretched from Egypt and Greece to India – perhaps 40% of the world\'s population lived under it. Darius divided it into provinces called satrapies, each with a governor (satrap), a separate military commander and royal inspectors known as "the King\'s Eyes and Ears".',
+'Persia built the Royal Road, introduced a standard gold coin (the daric), used Aramaic as a shared administrative language, and generally let conquered peoples keep their religions and customs as long as they paid tax and stayed loyal.',
+'The empire fell to Alexander the Great in 330 BCE, but its model – provinces, governors, roads, inspectors and tolerance – was copied by many later empires.'],
+['Cyrus the Great founded the Persian Empire c. 550 BCE.','Satrapies (provinces) plus the "King\'s Eyes and Ears" inspectors.','Alexander conquered it in 330 BCE.'],
+[['What were satrapies?',['Provinces of the Persian Empire','Persian warships','Temples','Coins'],'Each was ruled by a governor called a satrap.'],
+ ['Who were the "King\'s Eyes and Ears"?',['Royal inspectors who checked on governors','Musicians','Priests','Bodyguards'],'An early form of internal intelligence.']]);
+ADD('po');
+L('Feudalism and the Magna Carta','c. 800–1450 CE',[
+'After the Western Roman Empire collapsed (476 CE), Europe broke into smaller kingdoms with weak central government. A system grew up that historians call feudalism: the king granted land (a fief) to lords in return for loyalty and soldiers; lords granted land to knights; and peasants (many of them serfs, tied to the land) farmed it in return for protection.',
+'Power depended on land and personal oaths rather than on laws and officials. Castles became the centres of local power.',
+'In 1215, English barons forced King John to agree to the Magna Carta. It said that free men could not be imprisoned or punished except by the lawful judgement of their peers or the law of the land – the idea that even the king is under the law. In 1265, Simon de Montfort called a parliament that included representatives of towns as well as nobles.',
+'These ideas – limits on the ruler, rights under law and representation – later grew into modern constitutional government.'],
+['Feudalism: land for loyalty and military service.','Magna Carta (1215): the king is under the law.','1265: early English parliament with town representatives.'],
+[['What did a lord receive in return for granting a fief?',['Loyalty and military service','Gold only','Nothing','Grain only'],'The vassal swore an oath to his lord.'],
+ ['What key idea is the Magna Carta known for?',['Even the king is subject to the law','Women should vote','Kings are gods','Taxes are illegal'],'It limited royal power in 1215.']]);
+ADD('wa');
+L('Sieges: walls, ladders and cannons','c. 8000 BCE – 1453 CE',[
+'As long as there were cities, there were walls – and ways to break them. Attackers could go over (ladders, siege towers), through (battering rams), under (tunnels, or mines, dug beneath walls then collapsed) or simply wait for the defenders to starve.',
+'The Assyrians were masters of siege warfare, with ramps, rams and archers on towers. The Greeks and Romans added torsion catapults. The trebuchet – first pulled by teams of people (China, from around the 4th century BCE) and later with a heavy counterweight (12th century CE) – could hurl huge stones.',
+'Constantinople\'s triple Theodosian Walls (5th century CE) held off attackers for about a thousand years. They were finally broken in 1453 by the Ottoman Sultan Mehmed II using giant cannons. Gunpowder artillery ended the age of tall stone walls – fortresses became low, thick and star-shaped.'],
+['Over, through, under – or starve them out.','Counterweight trebuchet: 12th century CE.','Cannons broke Constantinople\'s walls in 1453.'],
+[['What finally broke Constantinople\'s walls in 1453?',['Giant gunpowder cannons','Elephants','A flood','An earthquake'],'Mehmed II\'s artillery pounded the walls for weeks.'],
+ ['In siege warfare, a "mine" was:',['A tunnel dug under a wall to collapse it','A gold mine','An explosive on the ground','A type of ladder'],'Supports were burned to make the wall fall.']]);
+L('Horse archers and the Mongols','1206 – c. 1368 CE',[
+'On the steppes of Central Asia, nomads learned to ride as children and shoot powerful composite bows (made of wood, horn and sinew) from horseback. For two thousand years, horse archers – Scythians, Huns, Turks – terrified settled empires.',
+'Temüjin united the Mongol tribes and in 1206 was proclaimed Genghis Khan. The Mongols built the largest connected land empire in history, from Korea to Hungary.',
+'Their strengths: every soldier had several horses, so they could travel very fast; they organised in units of 10, 100, 1,000 and 10,000; they used feigned retreats to draw enemies into traps; they gathered intelligence from merchants and spies before invading; and they ran the Yam, a relay system of stations with fresh horses so messages crossed the empire quickly.',
+'They were also known for extreme brutality to cities that resisted – a deliberate tactic to make others surrender without a fight.'],
+['Composite bows from horseback dominated the steppe.','Genghis Khan proclaimed in 1206; the largest connected land empire ever.','Units of 10s, feigned retreats, intelligence, and the Yam relay post.'],
+[['What was the Mongol "Yam"?',['A relay system of horse stations for messages','A type of bow','A tax','A religion'],'Riders changed horses at each station.'],
+ ['What is a feigned retreat?',['Pretending to run away to lure the enemy into a trap','Surrendering','Retreating for real','Building a wall'],'A classic steppe tactic.']]);
+ADD('sp');
+L('Signals: fire, torches and pigeons','From Troy to the Crusades',[
+'Long before radio, armies sent urgent news by chains of fire beacons on hilltops. In the Greek play Agamemnon (458 BCE), a chain of beacons carries news of Troy\'s fall across the Aegean in one night. England later used beacon chains to warn of the Spanish Armada (1588).',
+'Beacons could only say one thing ("enemy coming"). The Greek historian Polybius (2nd century BCE) described a smarter system: letters arranged in a 5×5 grid, signalled by holding up torches – so many on the left for the row, so many on the right for the column. This "Polybius square" let any message be spelled out, and is still used in puzzles and codes today.',
+'Homing pigeons carry messages back to their home loft. The Islamic ruler Nur ad-Din (12th century) ran an organised pigeon post across Syria and Egypt. Pigeons were still carrying military messages in both World Wars.'],
+['Beacon chains sent simple warnings fast.','Polybius square: a 5×5 letter grid signalled with torches.','Pigeon post: organised by Nur ad-Din in the 12th century.'],
+[['What is the Polybius square?',['A 5×5 grid of letters used for signalling','A Greek temple','A battle formation','A coin'],'Each letter becomes two numbers: row and column.'],
+ ['What was the main weakness of fire beacons?',['They could only send a simple pre-agreed message','They were too slow','They needed electricity','Nobody could see them'],'A beacon either is lit or is not.']]);
+ADD('rl');
+L('Gods of Greece and Rome','c. 1200 BCE – 400 CE',[
+'The Greeks worshipped a family of gods said to live on Mount Olympus: Zeus (king of the gods), Hera, Poseidon (sea), Athena (wisdom and war), Apollo (light, music, prophecy), Artemis, Aphrodite (love), Ares (war), Hermes (messenger), Demeter (harvest), Hephaestus (fire and smiths) and Dionysus (wine).',
+'Greek religion had no single holy book. It was about rituals, sacrifices, festivals and myths. People asked the gods for guidance at oracles – the most famous was at Delphi, where a priestess, the Pythia, gave Apollo\'s answers.',
+'The Romans matched many Greek gods with their own: Zeus became Jupiter, Hera Juno, Ares Mars, Aphrodite Venus, Hermes Mercury, Athena Minerva. Roman religion was closely tied to the state, and emperors were often honoured as gods after death. The empire also welcomed foreign cults such as Isis from Egypt and Mithras from Persia – until Christianity became the official religion in 380 CE.',
+'Their names live on: the planets Mercury, Venus, Mars, Jupiter and Saturn, and the month of March (Mars).'],
+['The Olympian gods were led by Zeus (Roman Jupiter).','The oracle at Delphi gave Apollo\'s answers.','Planet names come from Roman gods.'],
+[['What was the Roman name for Ares, god of war?',['Mars','Jupiter','Neptune','Mercury'],'March is named after him.'],
+ ['What happened at Delphi?',['People consulted Apollo\'s oracle','The Olympics were held','Caesar was killed','The Bible was written'],'The priestess was called the Pythia.']]);
+ADD('mo');
+L('Banking and interest','From Babylon to the Medici',[
+'Banking is older than coins. Mesopotamian temples and palaces stored grain and silver and lent it out. Hammurabi\'s Code set maximum interest rates – about 20% a year on silver and 33% on grain.',
+'In Greece, money-changers (trapezitai, from their tables) exchanged foreign coins, took deposits and made loans. In Rome, bankers called argentarii did the same in the Forum.',
+'Many religions restricted interest. Christian teaching long condemned usury, and Islam forbids riba (interest), which led to profit-sharing forms of finance.',
+'In the 12th century, the Knights Templar let pilgrims deposit money in Europe and collect it in Jerusalem with a letter of credit – an early form of the cheque. In Italy, banking families like the Medici (bank founded 1397) built networks across Europe, and double-entry bookkeeping (every amount recorded as both a debit and a credit), described by Luca Pacioli in 1494, became the basis of modern accounting.'],
+['Hammurabi set maximum interest rates.','Templar letters of credit: an early cheque.','Double-entry bookkeeping – described by Pacioli in 1494.'],
+[['What did the Knights Templar offer travellers?',['Letters of credit to collect money elsewhere','Free horses','Coins made of iron','Insurance'],'Safer than carrying gold on the road.'],
+ ['What is double-entry bookkeeping?',['Recording each amount as both a debit and a credit','Writing everything twice by accident','Two banks for one person','A tax'],'It lets errors be spotted and is the basis of accounting.']]);
+ADD('kn');
+L('Astronomy and calendars','c. 3000 BCE – 1582 CE',[
+'Watching the sky was the first science. Egyptians noticed that the star Sirius rose just before dawn around the time the Nile flooded, and built a calendar of 365 days (12 months of 30 days plus 5 extra days).',
+'Babylonian astronomers recorded the movements of the Moon and planets for centuries on clay tablets and could predict eclipses. The seven-day week may come from the seven moving lights they saw: Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn.',
+'Julius Caesar introduced the Julian calendar in 45 BCE: 365 days with an extra day every fourth year. It was slightly too long, so by 1582 it had drifted by 10 days, and Pope Gregory XIII introduced today\'s Gregorian calendar.',
+'Elsewhere, the Maya kept extremely accurate calendars, and Indian, Chinese and Islamic astronomers made precise observations – Islamic scholars named many stars still used today, like Aldebaran and Betelgeuse.'],
+['Egypt: 365-day calendar linked to Sirius and the Nile flood.','Julian calendar 45 BCE; Gregorian calendar 1582.','Many star names (Aldebaran, Betelgeuse) are Arabic.'],
+[['Why was the Gregorian calendar introduced in 1582?',['The Julian calendar had drifted by 10 days','To honour Caesar','To add an 8th day to the week','To start counting from zero'],'The Julian year was about 11 minutes too long.'],
+ ['Which star warned Egyptians the Nile flood was coming?',['Sirius','Polaris','The Sun','Betelgeuse'],'Its dawn rising marked the new year.']]);
+
+// diagrams and practical guides linked to lessons
+const IMG={re1:['fireTriangle','waterFilter'],re2:['cropRotation','seedSave'],re3:['charcoal'],re4:['soap','ors'],re6:['alphabet'],re7:['sundial'],
+ ci1:['mapCiv'],ci2:['ziggurat','cuneiform'],ci3:['pyramid'],po1:['bands'],wa3:['phalanx'],wa4:['legion'],sp2:['spies5'],sp4:['caesar','scytale'],mo2:['coin'],kn1:['cuneiform','alphabet'],kn3:['eratos']};
+const LG={re1:['g1','g3','g4','g5','g12'],re2:['g7','g8'],re3:['g6'],re4:['g9','g10'],re6:['g14'],re7:['g11'],sp4:['g13']};
+TL.push(['c. 2500 BCE','re','Main stones of Stonehenge raised'],['c. 550 BCE','ci','Cyrus the Great founds the Persian Empire'],['45 BCE','kn','Julian calendar introduced'],['1206 CE','wa','Genghis Khan unites the Mongols'],['1215 CE','po','Magna Carta'],['1397 CE','mo','Medici Bank founded'],['1453 CE','wa','Ottoman cannons break the walls of Constantinople']);
+const _yr=s=>{const m=s.match(/([\d.,]+)\s*(million)?/);let v=m?parseFloat(m[1].replace(/,/g,'')):0;if(m&&m[2])v*=1e6;return /CE/.test(s)&&!/BCE/.test(s)?v:-v};
+TL.sort((a,b)=>_yr(a[0])-_yr(b[0]));
+
+// Hand-drawn style SVG diagrams (offline). Colours follow the page theme.
+const SV=(w,h,body,cap)=>`<figure class="fig"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${cap}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">${body}</svg><figcaption>${cap}</figcaption></figure>`;
+const INK='currentColor',ACC='#b8862b',BLUE='#2f80ed',RED='#d23c3c',GRN='#1f9d55',BRN='#8b5a2b',GRY='#9aa2ad';
+const tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="13" fill="${INK}" ${o}>${t}</text>`;
+const DG={
+fireTriangle:SV(320,210,`<polygon points="160,20 290,190 30,190" fill="none" stroke="${RED}" stroke-width="5"/>
+${tx(160,15,'HEAT','text-anchor="middle" font-weight="700"')}${tx(20,205,'FUEL','font-weight="700"')}${tx(245,205,'OXYGEN','font-weight="700"')}
+<text x="160" y="140" font-size="42" text-anchor="middle">🔥</text>${tx(160,172,'Remove one side → fire goes out','text-anchor="middle" font-size="12"')}`,'The fire triangle: heat, fuel and oxygen'),
+waterFilter:SV(345,300,`<path d="M110 20 L210 20 L200 250 L120 250 Z" fill="none" stroke="${INK}" stroke-width="3"/>
+<rect x="113" y="40" width="94" height="40" fill="#d9d2c0"/><rect x="115" y="80" width="90" height="45" fill="#e6c98a"/><rect x="117" y="125" width="86" height="45" fill="#333"/><rect x="119" y="170" width="82" height="45" fill="#a7b3a3"/><rect x="121" y="215" width="78" height="33" fill="#fff" stroke="${GRY}"/>
+${tx(220,62,'Cloth')}${tx(220,105,'Fine sand')}${tx(220,150,'Charcoal (crushed)')}${tx(220,195,'Gravel')}${tx(220,235,'Cloth / grass plug')}
+<path d="M160 0 v18" stroke="${BLUE}" stroke-width="4"/><path d="M160 252 v30" stroke="${BLUE}" stroke-width="4" stroke-dasharray="4 4"/>${tx(10,295,'Then BOIL the filtered water for 1 minute')}`,'Layered water filter (bottle with the bottom cut off, upside down)'),
+bowDrill:SV(430,230,`<rect x="20" y="180" width="300" height="22" rx="4" fill="${BRN}"/><path d="M150 180 l20 0 l-10 -8z" fill="#222"/>
+<rect x="155" y="60" width="12" height="122" fill="#c9a26b"/><rect x="135" y="40" width="52" height="20" rx="6" fill="#777"/>
+<path d="M60 115 Q160 70 290 115" fill="none" stroke="${BRN}" stroke-width="7"/><path d="M60 115 L161 120 L290 115" fill="none" stroke="${INK}" stroke-width="2"/>
+${tx(200,35,'Bearing block (hand presses down)')}${tx(175,95,'Spindle')}${tx(20,105,'Bow')}${tx(225,135,'String loops once round spindle')}${tx(20,222,'Fireboard with notch → ember falls on tinder')}
+<path d="M300 100 l20 0 m-10 -8 l10 8 l-10 8" stroke="${RED}" stroke-width="3" fill="none"/><path d="M50 100 l-20 0 m10 -8 l-10 8 l10 8" stroke="${RED}" stroke-width="3" fill="none"/>`,'Bow drill: saw the bow back and forth to spin the spindle'),
+fireLay:SV(380,200,`<line x1="40" y1="180" x2="280" y2="180" stroke="${BRN}" stroke-width="4"/><circle cx="160" cy="168" r="14" fill="#e6c98a"/>
+<path d="M110 178 L160 70 L210 178 M125 178 L160 90 L195 178 M140 178 L160 105 L180 178" stroke="${BRN}" stroke-width="5" fill="none"/>
+${tx(185,165,'1 Tinder (dry grass, bark)')}${tx(190,120,'2 Kindling (pencil-thin)')}${tx(200,80,'3 Fuel (thumb → wrist thick)')}`,'Build a fire: tinder, then kindling, then fuel (teepee)'),
+solarDisinfect:SV(390,170,`<circle cx="50" cy="45" r="26" fill="#f4c430"/>${[0,45,90,135,180,225,270,315].map(a=>`<line x1="${50+32*Math.cos(a*Math.PI/180)}" y1="${45+32*Math.sin(a*Math.PI/180)}" x2="${50+42*Math.cos(a*Math.PI/180)}" y2="${45+42*Math.sin(a*Math.PI/180)}" stroke="#f4c430" stroke-width="3"/>`).join('')}
+<rect x="130" y="100" width="150" height="40" rx="18" fill="#cfe5fb" stroke="${BLUE}" stroke-width="2"/><rect x="275" y="110" width="20" height="20" rx="3" fill="${BLUE}"/>
+<line x1="80" y1="70" x2="150" y2="100" stroke="#f4c430" stroke-width="2" stroke-dasharray="5 4"/>${tx(120,160,'Clear bottle, clear water, full sun ≥ 6 hours')}${tx(100,40,'Lay on a dark or metal surface')}`,'Solar disinfection (SODIS)'),
+cropRotation:SV(332,250,`<rect x="20" y="20" width="135" height="100" fill="#e8f1df" stroke="${GRN}"/><rect x="165" y="20" width="135" height="100" fill="#f3ead6" stroke="${BRN}"/><rect x="20" y="130" width="135" height="100" fill="#e9eef8" stroke="${BLUE}"/><rect x="165" y="130" width="135" height="100" fill="#f6e2e2" stroke="${RED}"/>
+${tx(30,45,'Year 1: Beans/peas','font-weight="700"')}${tx(30,65,'put nitrogen IN')}${tx(175,45,'Year 2: Leafy (cabbage)','font-weight="700"')}${tx(175,65,'use nitrogen')}
+${tx(30,155,'Year 4: Roots/potato','font-weight="700"')}${tx(30,175,'loosen soil')}${tx(175,155,'Year 3: Grain','font-weight="700"')}${tx(175,175,'wheat, barley, oats')}
+<path d="M155 70 h10 M232 120 v10 M165 180 h-10 M88 130 v-10" stroke="${INK}" stroke-width="3"/><text x="160" y="128" font-size="20" text-anchor="middle">↻</text>`,'Four-field crop rotation: move each crop one bed every year'),
+charcoal:SV(385,200,`<rect x="110" y="60" width="120" height="110" rx="6" fill="#777" stroke="${INK}" stroke-width="2"/><rect x="125" y="80" width="90" height="80" fill="#5a3a1e"/>${[0,1,2,3].map(i=>`<rect x="${132+i*20}" y="88" width="14" height="64" fill="#8b5a2b"/>`).join('')}
+<circle cx="170" cy="56" r="4" fill="${INK}"/><path d="M170 50 q-10 -15 0 -30 q10 -15 0 -25" stroke="${GRY}" stroke-width="3" fill="none"/>
+<path d="M120 185 q10 -20 20 0 q10 -20 20 0 q10 -20 20 0 q10 -20 20 0 q10 -20 20 0" fill="${RED}" opacity=".85"/>
+${tx(240,100,'Metal tin with lid')}${tx(240,120,'packed with dry wood')}${tx(180,15,'Small hole: gas escapes')}${tx(10,140,'Fire around')}${tx(10,160,'& under tin')}`,'Making charcoal: heat wood without air'),
+soap:SV(355,200,`<rect x="20" y="40" width="80" height="110" fill="#e6e0d0" stroke="${INK}"/>${tx(28,30,'1 Ash + water')}${tx(28,170,'drip → lye')}
+<path d="M60 150 v20" stroke="${BLUE}" stroke-width="4" stroke-dasharray="3 3"/>
+<ellipse cx="170" cy="120" rx="45" ry="15" fill="#555"/><rect x="125" y="80" width="90" height="40" fill="#555"/><ellipse cx="170" cy="80" rx="45" ry="15" fill="#f0e2a8"/>${tx(130,30,'2 Lye + fat,')}${tx(130,46,'heat & stir')}
+<rect x="250" y="95" width="70" height="45" rx="6" fill="#f3efe3" stroke="${INK}"/>${tx(250,30,'3 Mould,')}${tx(250,46,'cure 4–6 weeks')}`,'Soap from wood ash and fat (lye burns – wear gloves)'),
+ors:SV(320,180,`<rect x="40" y="40" width="90" height="120" rx="10" fill="#cfe5fb" stroke="${BLUE}" stroke-width="2"/>${tx(55,105,'1 litre')}${tx(52,122,'clean water')}
+<text x="150" y="105" font-size="26">+</text><circle cx="195" cy="80" r="12" fill="#fff" stroke="${INK}"/>${tx(178,60,'½ tsp salt')}
+<text x="150" y="150" font-size="26">+</text><rect x="183" y="130" width="24" height="24" fill="#fff" stroke="${INK}"/>${tx(215,147,'6 level tsp sugar')}`,'Oral rehydration solution (WHO home recipe)'),
+sundial:SV(320,200,`<ellipse cx="160" cy="150" rx="140" ry="40" fill="#efe6d2" stroke="${BRN}"/><line x1="160" y1="150" x2="160" y2="40" stroke="${INK}" stroke-width="5"/>
+<line x1="160" y1="150" x2="70" y2="170" stroke="${GRY}" stroke-width="6" opacity=".7"/>${tx(175,45,'Stick (gnomon)')}${tx(20,190,'Shadow tip – mark each hour')}
+<text x="270" y="130" font-size="13" fill="${ACC}" font-weight="700">N ↑</text>`,'Shadow stick: find direction and tell the time'),
+seedSave:SV(350,170,`<path d="M40 150 q20 -80 0 -120" stroke="${GRN}" stroke-width="4" fill="none"/><ellipse cx="40" cy="30" rx="10" ry="18" fill="#c7a44a"/>
+<text x="80" y="95" font-size="24">→</text><rect x="120" y="70" width="60" height="50" fill="#f3ead6" stroke="${BRN}"/>${tx(118,140,'Dry 1–2 weeks')}
+<text x="195" y="95" font-size="24">→</text><rect x="235" y="55" width="55" height="70" rx="8" fill="#ddd" stroke="${INK}"/>${tx(225,145,'Jar: cool, dark, dry')}`,'Saving seed from your best plants'),
+caesar:SV(320,320,`<circle cx="160" cy="160" r="140" fill="none" stroke="${INK}" stroke-width="2"/><circle cx="160" cy="160" r="100" fill="none" stroke="${ACC}" stroke-width="2"/>
+${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((c,i)=>{const a=(i/26)*2*Math.PI-Math.PI/2,b=((i)/26)*2*Math.PI-Math.PI/2;return`<text x="${160+122*Math.cos(a)}" y="${165+122*Math.sin(a)}" font-size="14" text-anchor="middle" font-weight="700" fill="${INK}">${c}</text><text x="${160+82*Math.cos(b)}" y="${165+82*Math.sin(b)}" font-size="13" text-anchor="middle" fill="${ACC}">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[(i+3)%26]}</text>`}).join('')}
+${tx(160,155,'outer = plain','text-anchor="middle"')}${tx(160,173,'inner = code (+3)','text-anchor="middle" fill="'+ACC+'"')}`,'Caesar cipher wheel: shift of 3 (A→D)'),
+scytale:SV(375,140,`<rect x="20" y="55" width="300" height="34" rx="17" fill="#c9a26b"/>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M${30+i*29} 55 l18 34" stroke="#7a4b20" stroke-width="10" opacity=".75"/>`).join('')}
+${'HELPMEATDAWN'.split('').map((c,i)=>`<text x="${40+i*24}" y="78" font-size="13" font-weight="700" fill="#fff">${c}</text>`).join('')}${tx(20,30,'Write along the stick, then unwind the strip:')}${tx(20,120,'Strip alone shows jumbled letters – need same-size stick')}`,'Spartan scytale'),
+phalanx:SV(340,200,`${[0,1,2,3].map(r=>[0,1,2,3,4,5,6,7].map(c=>`<circle cx="${50+c*34}" cy="${60+r*30}" r="14" fill="${r?'#b9a37a':ACC}" stroke="${INK}"/><line x1="${50+c*34}" y1="${60+r*30}" x2="${50+c*34}" y2="${20+r*30-(r?0:8)}" stroke="${INK}" stroke-width="${r<2?3:1}"/>`).join('')).join('')}
+${tx(10,178,'8+ ranks deep; front ranks lower spears;')}${tx(10,194,'shields overlap to the left')}<text x="320" y="70" font-size="20">⬆</text>${tx(290,95,'enemy')}`,'Greek phalanx'),
+legion:SV(365,200,`${[0,1,2].map(r=>[0,1,2,3].map(c=>`<rect x="${30+c*75+(r===1?37:0)}" y="${30+r*55}" width="50" height="35" fill="${['#c94b4b','#b46a3c','#7d6a4a'][r]}" stroke="${INK}"/>`).join('')).join('')}
+${tx(250,52,'Hastati (young)')}${tx(250,107,'Principes (prime)')}${tx(250,162,'Triarii (veterans)')}${tx(10,195,'Checkerboard: tired front line falls back through the gaps')}`,'Roman manipular legion (triplex acies)'),
+ziggurat:SV(360,195,`<rect x="40" y="140" width="240" height="35" fill="#c9a26b" stroke="${BRN}"/><rect x="80" y="105" width="160" height="35" fill="#d6b27a" stroke="${BRN}"/><rect x="115" y="70" width="90" height="35" fill="#e2c08b" stroke="${BRN}"/><rect x="140" y="45" width="40" height="25" fill="#f0d29a" stroke="${BRN}"/>
+<path d="M160 175 L160 70" stroke="${BRN}" stroke-width="6"/>${tx(190,60,'Temple on top')}${tx(10,190,'Mud-brick stepped tower – a "mountain" for the god')}`,'Mesopotamian ziggurat'),
+pyramid:SV(320,190,`<polygon points="160,25 290,170 30,170" fill="#e2c08b" stroke="${BRN}" stroke-width="2"/><path d="M160 25 L160 170" stroke="${BRN}" opacity=".3"/>
+<path d="M60 170 L120 110" stroke="${INK}" stroke-dasharray="5 4"/>${tx(10,105,'Ramps of rubble')}${tx(10,120,'& mud (theory)')}${tx(200,60,'~146 m tall')}${tx(200,78,'~2.3 million blocks')}${tx(40,188,'Great Pyramid of Khufu, c. 2560 BCE')}`,'Great Pyramid of Giza'),
+cuneiform:SV(320,160,`<rect x="20" y="20" width="160" height="120" rx="14" fill="#c9a26b" stroke="${BRN}" stroke-width="2"/>
+${[[40,50],[60,50],[80,50],[40,85],[70,85],[110,60],[130,95],[150,50]].map(([x,y])=>`<path d="M${x} ${y} l12 0 l-6 22 z" fill="#7a4b20"/>`).join('')}
+<line x1="200" y1="40" x2="290" y2="120" stroke="${BRN}" stroke-width="7"/><polygon points="290,120 300,135 282,127" fill="${BRN}"/>${tx(200,30,'Reed stylus')}${tx(190,150,'pressed into wet clay')}`,'Cuneiform: wedge marks in clay'),
+alphabet:SV(340,150,`${[['𓃾','Egyptian ox'],['𐤀','Phoenician aleph'],['Α','Greek alpha'],['A','Latin A']].map(([g,n],i)=>`<text x="${30+i*82}" y="80" font-size="44" fill="${INK}">${g}</text>${tx(20+i*82,115,n,'font-size="11"')}${i<3?`<text x="${88+i*82}" y="70" font-size="20" fill="${ACC}">→</text>`:''}`).join('')}`,'How "A" evolved from an ox head'),
+coin:SV(320,160,`<circle cx="90" cy="80" r="55" fill="#d9b44a" stroke="${BRN}" stroke-width="3"/><text x="90" y="98" font-size="48" text-anchor="middle">🦁</text>${tx(40,155,'Lydian electrum, c. 600 BCE')}
+<circle cx="230" cy="80" r="55" fill="#b8b8b8" stroke="#666" stroke-width="3"/><rect x="217" y="67" width="26" height="26" fill="var(--card,#fff)" stroke="#666"/>${tx(180,155,'Chinese cash coin')}`,'Early coins'),
+eratos:SV(340,220,`<circle cx="170" cy="200" r="150" fill="none" stroke="${BLUE}" stroke-width="2"/><line x1="170" y1="200" x2="170" y2="50" stroke="${GRY}" stroke-dasharray="4 4"/><line x1="170" y1="200" x2="215" y2="57" stroke="${GRY}" stroke-dasharray="4 4"/>
+<line x1="170" y1="50" x2="170" y2="25" stroke="${INK}" stroke-width="3"/><line x1="215" y1="57" x2="222" y2="33" stroke="${INK}" stroke-width="3"/>${[0,1,2,3].map(i=>`<line x1="${150+i*25}" y1="0" x2="${150+i*25}" y2="40" stroke="#f4c430" stroke-width="2"/>`).join('')}
+${tx(80,40,'Syene: no shadow')}${tx(228,40,'Alexandria: 7.2°')}${tx(182,150,'7.2°','fill="'+ACC+'"')}${tx(10,215,'7.2° = 1/50 of a circle → Earth = 50 × distance')}`,'How Eratosthenes measured the Earth'),
+bands:SV(340,120,`${[['👥','Band','dozens'],['🏕️','Tribe','hundreds'],['🛖','Chiefdom','thousands'],['🏛️','State','10,000+']].map(([e,n,s],i)=>`<text x="${30+i*82}" y="50" font-size="30">${e}</text>${tx(25+i*82,80,n,'font-weight="700"')}${tx(25+i*82,98,s,'font-size="11"')}${i<3?`<text x="${75+i*82}" y="45" font-size="18" fill="${ACC}">→</text>`:''}`).join('')}`,'How societies grew'),
+spies5:SV(340,170,`${[['🏘️','Local'],['🏛️','Inside'],['🔄','Converted'],['☠️','Doomed'],['🏃','Surviving']].map(([e,n],i)=>`<circle cx="${40+i*65}" cy="60" r="28" fill="${i===2?ACC:'#eee'}" stroke="${INK}"/><text x="${40+i*65}" y="70" font-size="26" text-anchor="middle">${e}</text>${tx(40+i*65,110,n,'text-anchor="middle" font-size="12" font-weight="700"')}`).join('')}${tx(10,150,'Converted spies (double agents) unlock all the others')}`,'Sun Tzu\'s five kinds of spies'),
+mapCiv:SV(340,200,`<rect x="0" y="0" width="340" height="200" fill="#dcebf7"/><path d="M10 40 Q80 20 150 50 T330 40 L330 190 L10 190 Z" fill="#efe6d2" stroke="${BRN}"/>
+${[[70,110,'Egypt (Nile)'],[130,80,'Mesopotamia'],[205,95,'Indus'],[290,70,'China']].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="7" fill="${RED}"/>${tx(x-25,y+22,n,'font-size="11"')}`).join('')}${tx(10,15,'First river civilisations (not to scale)')}`,'Where the first civilisations grew'),
+};
+
+// Step-by-step practical guides. G(id, icon, title, category, intro, time, materials[], steps[], safety[], diagrams[])
+const GUIDES=[];
+function G(id,i,t,cat,intro,time,mat,steps,safe,dg){GUIDES.push({id,i,t,cat,intro,time,mat,steps,safe,dg:dg||[]})}
+
+G('g1','💧','Make dirty water safe to drink','Water','Germs in water kill more people after disasters than anything else. Always filter first (to remove dirt), then disinfect (to kill germs).','30–60 min',
+['Container to collect water','Cloth (T-shirt, tea towel)','Pot and a fire or stove','Clean container with a lid'],
+['Collect the clearest water you can find – flowing water is better than still water. Avoid water near toilets, dead animals or farms.',
+ 'Let it stand for an hour so mud sinks to the bottom, then pour the top part off carefully.',
+ 'Pour it through a folded cloth (4 layers) into the pot to remove more dirt.',
+ 'Bring the water to a rolling boil – big bubbles – and keep it boiling for 1 minute (3 minutes if you are high in the mountains).',
+ 'Let it cool with a lid on. Do not dip dirty cups or hands into it.',
+ 'Store it in a clean, covered container and use it within a day or two.'],
+['Boiling does NOT remove chemicals, fuel or heavy metals – avoid water that smells of fuel or chemicals.','Cloudy water needs filtering before solar disinfection or chlorine will work.'],['waterFilter']);
+
+G('g2','🏺','Build a sand-and-charcoal water filter','Water','A layered filter removes mud and much of the bad taste. It does not reliably kill germs, so boil the water afterwards.','1 hour to build',
+['Large plastic bottle (cut off the bottom)','Cloth','Crushed charcoal from a fire (not ash)','Fine sand','Gravel or small stones','Collecting cup'],
+['Cut the bottom off the bottle and turn it upside down with the cap slightly loosened or a cloth tied over the neck.',
+ 'Push a plug of cloth or clean grass into the neck.',
+ 'Add a layer of gravel (about 5 cm).',
+ 'Add a layer of crushed charcoal (about 5–8 cm). Rinse it first so the water does not run black.',
+ 'Add a thick layer of fine sand (about 10 cm). This does most of the cleaning.',
+ 'Put a piece of cloth on top so pouring water does not dig holes in the sand.',
+ 'Pour water through slowly. Throw away the first few cups until it runs clear.',
+ 'Boil the filtered water for 1 minute before drinking.'],
+['Replace the sand and charcoal every few weeks – old filters can grow germs.'],['waterFilter']);
+
+G('g3','☀️','Disinfect water with sunlight (SODIS)','Water','When you have no fuel, strong sunlight kills most germs in clear water. This method is recommended by the WHO for emergencies.','6 hours – 2 days',
+['Clear plastic bottles (PET, up to 2 litres, no labels)','Clear water','A sunny spot, ideally a metal roof'],
+['Filter the water first – it must be clear enough to read text through the bottle.',
+ 'Fill the bottle three-quarters, shake it hard for 20 seconds (adds oxygen), then fill it to the top.',
+ 'Lay bottles flat on a metal sheet or dark surface in full sun.',
+ 'Leave them for at least 6 hours on a sunny day, or 2 full days if it is cloudy.',
+ 'Drink straight from the bottle; do not pour into dirty containers.'],
+['Does not work well in heavy rain or with cloudy water.','Use clear plastic or glass – not coloured bottles.'],['solarDisinfect']);
+
+G('g4','🔥','Build and light a fire','Fire','A good fire is built before it is lit. Most failures come from damp tinder or adding big wood too early.','20 min',
+['Tinder: dry grass, birch bark, cotton wool, wood shavings','Kindling: dry twigs, pencil-thin','Fuel: thumb to wrist-thick dry wood','Matches, lighter or a fire steel'],
+['Choose a safe spot away from trees, tents and dry grass. Clear a circle down to bare soil and ring it with stones if you can.',
+ 'Collect ALL three sizes of wood before you start – twice as much as you think.',
+ 'Make a fist-sized ball of fluffy tinder in the middle.',
+ 'Lean kindling around it in a cone (teepee), leaving a gap facing the wind.',
+ 'Light the tinder from the windward side, low down. Shield it with your body.',
+ 'Blow gently at the base once it catches – flames need oxygen.',
+ 'Add thicker sticks only when the kindling is burning strongly. Build up slowly.',
+ 'To put it out: drown with water, stir, drown again, until it is cold to touch.'],
+['Never leave a fire alone.','Never use petrol to start a fire.'],['fireLay','fireTriangle']);
+
+G('g5','🪵','Start fire with a bow drill (no matches)','Fire','Friction fire is hard and takes practice – but it is how people made fire for thousands of years.','1 hour to make, minutes to light',
+['Dry, soft, dead wood (willow, lime, cedar, poplar)','Strong cord or shoelace','A curved stick for the bow (arm length)','A stone or hard wood with a dent (bearing block)','Tinder bundle'],
+['Make a spindle: a straight stick about 20 cm long and thumb-thick, pointed a little at the top, blunt at the bottom.',
+ 'Make a fireboard: a flat piece of the same dry wood, about 2 cm thick.',
+ 'Twist a small hole near the edge of the board, then cut a V-shaped notch from the edge into the hole.',
+ 'Put a leaf or bark under the notch to catch the ember.',
+ 'Loop the bow string once around the spindle. Put the spindle in the hole and press down with the bearing block.',
+ 'Kneel with your foot on the board. Saw the bow back and forth with long, steady strokes.',
+ 'When there is lots of smoke and the dark dust in the notch is glowing, stop and fan it gently.',
+ 'Tip the ember into your tinder bundle, fold it around and blow gently until it flames.'],
+['Keep your hand and the bearing block steady – the spindle can fly out.'],['bowDrill']);
+
+G('g6','⚫','Make charcoal','Fire','Charcoal burns hotter and cleaner than wood. It is needed for metalworking, water filters and smoke-free cooking.','3–4 hours',
+['Metal tin with a lid (e.g. biscuit or paint tin, cleaned)','Dry hardwood pieces','A nail to make a hole','A big fire'],
+['Punch one small hole in the lid with a nail.',
+ 'Pack the tin tightly with dry wood pieces and close the lid.',
+ 'Place the tin in the middle of a hot fire.',
+ 'Gas and smoke will come out of the hole – it may even burn as a small flame. That is the wood turning into charcoal.',
+ 'When smoke stops coming out (often 2–3 hours), take the tin out of the fire.',
+ 'Leave it closed until completely cold – opening it hot can make it burst into flame.',
+ 'Open: you should have black, light pieces that ring when tapped.'],
+['Do this outside only – the gas contains carbon monoxide.','Use thick gloves or sticks to move the hot tin.'],['charcoal']);
+
+G('g7','🌱','Grow food: save seeds and rotate crops','Food','Every harvest feeds you twice: once now, and again next year if you save the seeds.','A full season',
+['Seeds or seed potatoes','Spade or digging stick','Compost or animal manure','Paper envelopes or jars'],
+['Pick easy, filling crops: potatoes, beans, peas, squash, kale and grains.',
+ 'Dig the soil loose and mix in compost or manure.',
+ 'Divide your garden into 4 beds and follow the rotation: beans/peas → leafy crops → grain → root crops, moving one step each year.',
+ 'Water in the morning or evening, not in hot sun.',
+ 'Choose your strongest, healthiest plants and do NOT eat them – leave them to set seed.',
+ 'Harvest seeds when they are fully dry on the plant. Dry them indoors for 1–2 weeks.',
+ 'Store seeds in labelled envelopes or jars in a cool, dark, dry place.'],
+['Do not save seed from hybrid (F1) plants – the next generation will not grow true.'],['cropRotation','seedSave']);
+
+G('g8','🥩','Preserve food without a fridge','Food','People kept food for winter for thousands of years by taking away what germs need: water, warmth or air.','Varies',
+['Salt','Sun or a smoky fire','Clean jars','Vinegar (optional)'],
+['DRYING: slice fruit, vegetables or lean meat thin (about 5 mm). Dry in hot sun with a cloth over to stop flies, or near a low fire, until leathery and dry.',
+ 'SALTING: rub meat or fish with plenty of salt, pack in layers with more salt for a few days, then hang to dry.',
+ 'SMOKING: hang thin strips in smoke from a low hardwood fire for 1–2 days. Smoke dries and protects.',
+ 'FERMENTING: pack shredded cabbage with 2% salt by weight in a jar, press until covered by its own juice, and leave 1–4 weeks (sauerkraut).',
+ 'COLD STORE: keep roots like potatoes, carrots and apples in a cool, dark, dry place, not touching each other.',
+ 'Check stores often and throw away anything mouldy, slimy or bad-smelling.'],
+['Never eat food that smells wrong or cans that bulge.','Meat must be dried until it cracks when bent.'],[]);
+
+G('g9','🧼','Make soap from ash and fat','Health','Washing hands with soap prevents many deadly diseases. Soap is just fat plus an alkali.','2 days + 4 weeks curing',
+['Hardwood ash (white/grey, from a clean fire)','Rainwater','Animal fat or vegetable oil','Bucket with small holes, straw, a second bucket','Old pot (not aluminium)','Rubber gloves and eye protection'],
+['Make lye: put straw in the bottom of the holed bucket, fill with ash, and slowly pour rainwater through. Collect the brown liquid below. Pour it through again to make it stronger.',
+ 'Test the strength: a fresh egg should float with a coin-sized part showing.',
+ 'Melt clean fat in the old pot.',
+ 'Slowly add lye to the warm fat while stirring – roughly 1 part lye to 2–3 parts fat.',
+ 'Keep stirring over low heat until it thickens like custard ("trace").',
+ 'Pour into a mould (box lined with cloth) and leave 2 days.',
+ 'Cut into bars and leave in a dry place for 4–6 weeks to cure before use.'],
+['Lye burns skin and blinds eyes – gloves and eye protection always.','Keep away from children. If it touches skin, wash with lots of water.'],['soap']);
+
+G('g10','🩺','Treat dehydration (oral rehydration)','Health','Diarrhoea kills by draining water and salts. This simple drink, recommended by the WHO, replaces them.','5 min',
+['1 litre of clean (boiled and cooled) water','Salt','Sugar','A teaspoon'],
+['Wash your hands.',
+ 'Pour 1 litre of clean water into a clean container.',
+ 'Add half a level teaspoon of salt.',
+ 'Add 6 level teaspoons of sugar.',
+ 'Stir until dissolved. It should taste no saltier than tears.',
+ 'Sip small amounts often. Children: a spoonful every minute or two. Keep breastfeeding babies.',
+ 'Make a fresh batch every 24 hours.'],
+['Get medical help for blood in the stool, a very young baby, confusion, no urine, or if it lasts more than a day or two.'],['ors']);
+
+G('g11','🧭','Find north and tell time without a phone','Navigation','The sun and stars are a clock and a compass. People navigated by them for thousands of years.','15 min',
+['A straight stick about 1 m long','Two small stones','Flat, sunny ground'],
+['Push the stick upright into flat ground.',
+ 'Put a stone at the tip of its shadow.',
+ 'Wait 15–20 minutes and put a second stone at the new shadow tip.',
+ 'A line from the first stone to the second points roughly WEST to EAST (first stone is west).',
+ 'Stand with the first stone on your left and the second on your right: you are facing NORTH (in the northern hemisphere).',
+ 'At night: find the Plough (Big Dipper). Follow the two stars at the end of its "pan" upward about 5 times their distance to reach Polaris, the North Star.',
+ 'Time: around midday the shadow is shortest and points north (in the UK). Mark shadow tips each hour to make a sundial.'],
+['In the southern hemisphere, use the Southern Cross instead of Polaris.'],['sundial']);
+
+G('g12','🏠','Build an emergency shelter','Shelter','In cold, wet or windy weather, shelter is more urgent than food. Keep it small – your body heats it.','1–2 hours',
+['A long, strong branch (ridge pole)','Lots of sticks','Leaves, ferns, grass','A tarp or plastic sheet if you have one'],
+['Pick a dry spot, out of the wind, not under dead branches or in a dip where water collects.',
+ 'Rest a long ridge pole on a stump or fork at hip height, the other end on the ground.',
+ 'Lean sticks along both sides to make a ribbed tent shape just big enough to lie in.',
+ 'Pile leaves, grass and ferns over it – at least an arm\'s length thick. More is warmer and drier.',
+ 'Make a thick bed of dry leaves inside – the cold ground steals more heat than the air.',
+ 'Block the entrance with a pile of leaves or your bag once inside.'],
+['Never sleep directly on bare ground in cold weather.','Never use a fire or stove inside a closed shelter – carbon monoxide kills.'],[]);
+
+G('g13','🔐','Write a secret message (ancient methods)','Spies','Try the codes ancient spies and generals used.','15 min',
+['Paper and pen','A broom handle or rolling pin','A long strip of paper'],
+['CAESAR CIPHER: write the alphabet. Under it write the alphabet again, shifted 3 letters (A→D, B→E… X→A).',
+ 'Replace each letter of your message with the one below it. HELLO becomes KHOOR.',
+ 'To decode, shift 3 letters back. Agree a different shift with your friend for more secrecy.',
+ 'SCYTALE: wrap a long strip of paper around a broom handle in a spiral, edges touching.',
+ 'Write your message along the handle, one letter on each turn of the strip.',
+ 'Unwind it – the letters look random. Only someone with the same thickness of stick can read it.',
+ 'BREAK A CODE (al-Kindi\'s method): in a long English message, the most common letter is usually E, then T, A, O. Count letters in the code and match them.'],
+['These codes are for fun and learning – they are easy to break with modern methods.'],['caesar','scytale']);
+
+G('g14','📚','Keep knowledge safe for the future','Knowledge','Civilisations collapse when knowledge is lost. These steps keep what matters alive.','Ongoing',
+['Notebooks, pencils (last longer than pens)','A waterproof box','People to teach'],
+['Write down the most important skills you know as simple step-by-step guides with drawings.',
+ 'Keep the basics first: water, food, fire, health, building, and how to read and count.',
+ 'Make several copies and keep them in different places – one fire should not destroy everything.',
+ 'Store paper in a dry, waterproof box away from damp and insects.',
+ 'Teach children to read, write and do arithmetic – a literate generation can rebuild everything else.',
+ 'Teach the scientific method: observe, guess, test, and change your mind when the evidence says so.',
+ 'Practise the skills – knowledge that is never used is easily forgotten.'],
+[],['alphabet']);
+
 // YIL Origins app
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -483,6 +806,8 @@ function homeV(){const n=Object.keys(st.read).length,dl=dayLesson();
  <section class="card"><h2>📖 Today's lesson</h2><button class="lrow big" data-les="${dl.id}"><span class="li">${dl.tp.i}</span><span><b>${esc(dl.t)}</b><span class="sub">${esc(dl.tp.n)} · ${esc(dl.era)}</span></span><span class="go">›</span></button>
  <button class="btn pri wide" data-go="quiz10">⚡ Quick quiz – 10 mixed questions</button></section>
  <section class="card"><h2>Topics</h2><div class="tgrid">${TOPICS.map(topicTile).join('')}</div></section>
+ <section class="card"><h2>🛠️ Practical guides</h2><p class="help">Step-by-step: safe water, fire, food, soap, first aid, navigation, shelter and more.</p>${GUIDES.slice(0,4).map(grow).join('')}<button class="btn wide" data-tab="guides">See all ${GUIDES.length} guides</button></section>
+ <button class="btn ghost wide" data-go="sharev">📤 Share this app · About</button>
  <p class="help center">Short lessons on where everything came from – written as a starting point, not the last word. Dates for ancient events are often approximate (c. = "about").</p>`}
 function topicTile(t){const r=t.ls.filter(l=>st.read[l.id]).length;return`<button class="tile" data-topic="${t.id}"><span class="ti">${t.i}</span><b>${esc(t.n)}</b><span class="sub">${r}/${t.ls.length} read</span><span class="pbar"><i style="width:${r/t.ls.length*100}%"></i></span></button>`}
 
@@ -496,8 +821,10 @@ function topicV(t){return`<button class="btn ghost" data-go="back">‹ All topic
 function lessonV(l){const t=l.tp,nx=t.ls[l.n+1],pv=t.ls[l.n-1];
  return`<button class="btn ghost" data-go="back">‹ ${esc(t.n)}</button>
  <article class="card les"><div class="era">${t.i} ${esc(t.n)} · ${esc(l.era)}</div><h2>${esc(l.t)}</h2>${l.body.map(p=>`<p>${esc(p)}</p>`).join('')}
+ ${(IMG[l.id]||[]).map(k=>DG[k]||'').join('')}
  <div class="key"><b>🔑 Remember</b><ul>${l.key.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
  <div class="row"><button class="btn" data-sv="${l.id}">${st.saved[l.id]?'★ Saved':'☆ Save'}</button><button class="btn ${st.read[l.id]?'':'pri'}" data-rd="${l.id}">${st.read[l.id]?'✓ Read':'Mark as read'}</button></div></article>
+ ${(LG[l.id]||[]).length?`<section class="card"><h2>🛠️ Try it yourself</h2><p class="help">Step-by-step guides for this lesson:</p>${LG[l.id].map(id=>grow(GUIDES.find(g=>g.id===id))).join('')}</section>`:''}
  <section class="card"><h2>❓ Check yourself</h2>${l.q.map((q,i)=>miniQ(l,q,i)).join('')}</section>
  <div class="row">${pv?`<button class="btn" data-les="${pv.id}">‹ Previous</button>`:''}${nx?`<button class="btn pri" data-les="${nx.id}">Next ›</button>`:`<button class="btn pri" data-qt="${t.id}">Topic quiz</button>`}</div>`}
 const mini={};
@@ -520,26 +847,47 @@ function quizV(){if(!Qz)return`<section class="card center"><h2>❓ Quiz</h2><p 
  ${q.o.map(o=>`<button class="opt ${a!=null&&o===q.c?'ok':a===o&&o!==q.c?'no':''}" data-qa="${esc(o)}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}
  ${a!=null?`<p class="exp">${a===q.c?'✅ Correct. ':'❌ '}${esc(q.e)}</p><button class="btn pri wide" data-go="qnext">${Qz.i===Qz.qs.length-1?'See score':'Next ›'}</button>`:''}</section>`}
 
+
+function grow(g){return`<button class="lrow" data-gd="${g.id}"><span class="li">${st.gdone&&st.gdone[g.id]?'✅':g.i}</span><span><b>${esc(g.t)}</b><span class="sub">${esc(g.cat)} · ${esc(g.time)} · ${g.steps.length} steps</span></span><span class="go">›</span></button>`}
+let gview=null;
+function guidesV(){if(gview)return guideV(GUIDES.find(g=>g.id===gview));const cats=[...new Set(GUIDES.map(g=>g.cat))];
+ return`<section class="card"><h2>🛠️ Practical guides</h2><p class="help">Step-by-step skills for living without modern help – the "rebuild" basics. Tick steps as you go.</p></section>
+ ${cats.map(c=>`<section class="card"><h2>${esc(c)}</h2>${GUIDES.filter(g=>g.cat===c).map(grow).join('')}</section>`).join('')}`}
+function guideV(g){const ck=(st.gck||{})[g.id]||{},done=g.steps.filter((_,i)=>ck[i]).length;
+ return`<button class="btn ghost" data-go="gback">‹ All guides</button>
+ <article class="card les"><div class="era">${g.i} ${esc(g.cat)} · ⏱️ ${esc(g.time)}</div><h2>${esc(g.t)}</h2><p>${esc(g.intro)}</p>
+ ${g.dg.map(k=>DG[k]||'').join('')}
+ <div class="key"><b>🧰 You need</b><ul>${g.mat.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div></article>
+ <section class="card"><div class="row sp"><h2 style="margin:0">👣 Step by step</h2><span class="sub">${done}/${g.steps.length} done</span></div><span class="pbar" style="margin:8px 0 6px"><i style="width:${done/g.steps.length*100}%"></i></span>
+ ${g.steps.map((s,i)=>`<button class="step ${ck[i]?'on':''}" data-gs="${g.id}" data-i="${i}"><span class="sn">${ck[i]?'✓':i+1}</span><span>${esc(s)}</span></button>`).join('')}</section>
+ ${g.safe.length?`<section class="card warn"><h2>⚠️ Safety</h2><ul>${g.safe.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section>`:''}
+ <div class="row"><button class="btn" data-gr="${g.id}">Reset ticks</button><button class="btn pri" data-gdone="${g.id}">${st.gdone&&st.gdone[g.id]?'✓ Learned':'Mark as learned'}</button></div>`}
 function shareV(){return`<section class="card center"><h2>Share YIL Origins</h2><img src="qr.svg" alt="QR code" class="qr"><p class="help">Scan to open, then Add to Home Screen.<br>stevenmitogo-nana.github.io/yil-origins/</p>${navigator.share?'<button class="btn pri" data-go="share">Share link</button>':''}</section>
- <section class="card"><h2>About</h2><p class="help">${ALL.length} lessons across ${TOPICS.length} topics, ${TL.length} timeline events and ${ALL.length*2} quiz questions. Works offline; your progress stays on this phone. Ancient dates are often approximate, and historians still debate many details – treat this as a starting point. Religious history is told from a historical view; each faith has its own account of its origins.</p>
+ <section class="card"><h2>About</h2><p class="help">${ALL.length} lessons across ${TOPICS.length} topics, ${GUIDES.length} step-by-step guides, ${TL.length} timeline events and ${ALL.length*2} quiz questions. Works offline; your progress stays on this phone. Ancient dates are often approximate, and historians still debate many details – treat this as a starting point. Religious history is told from a historical view; each faith has its own account of its origins.</p>
  <p class="help"><b>Want to go deeper?</b> Good next reads: <i>The Knowledge</i> (Lewis Dartnell) on rebuilding from scratch; <i>Guns, Germs, and Steel</i> (Jared Diamond); <i>Sapiens</i> (Yuval Noah Harari); <i>The Art of War</i> (Sun Tzu); <i>The Histories</i> (Herodotus); <i>A History of God</i> (Karen Armstrong).</p>
  <button class="btn ghost wide" data-go="reset">Reset my progress</button></section>`}
 
 function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
- $('view').innerHTML=tab==='home'?homeV():tab==='learn'?learnV():tab==='time'?tlV():tab==='quiz'?quizV():shareV();scrollTo(0,0)}
+ $('view').innerHTML=tab==='home'?homeV():tab==='learn'?learnV():tab==='time'?tlV():tab==='quiz'?quizV():tab==='guides'?guidesV():shareV();scrollTo(0,0)}
 function rerender(){const y=scrollY;render();scrollTo(0,y)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.tab){tab=d.tab;if(tab==='learn')view=null;if(tab==='quiz'&&Qz&&Qz.done)Qz=null;render();return}
+ if(d.tab){tab=d.tab;if(tab==='learn')view=null;if(tab==='guides')gview=null;if(tab==='quiz'&&Qz&&Qz.done)Qz=null;render();return}
  if(d.topic){tab='learn';view={topic:d.topic};render();return}
  if(d.les){tab='learn';view={topic:byId(d.les).tp.id,les:d.les};render();return}
  if(d.rd){if(st.read[d.rd])delete st.read[d.rd];else{st.read[d.rd]=today();bump();toast('✓ Marked as read')}save();rerender();return}
  if(d.sv){if(st.saved[d.sv])delete st.saved[d.sv];else{st.saved[d.sv]=1;toast('★ Saved')}save();rerender();return}
  if(d.mq){mini[d.mq+'p']=+d.j;const l=byId(view.les);if(!st.read[l.id]&&l.q.every((q,i)=>mini[l.id+'-'+i+'p']!=null)){st.read[l.id]=today();bump();save();toast('✓ Lesson marked as read')}rerender();return}
  if(d.tlf){tlf=d.tlf;rerender();return}
+ if(d.gd){tab='guides';gview=d.gd;render();return}
+ if(d.gs){st.gck=st.gck||{};const m=st.gck[d.gs]=st.gck[d.gs]||{};if(m[d.i])delete m[d.i];else m[d.i]=1;save();rerender();return}
+ if(d.gr){if(st.gck)delete st.gck[d.gr];save();rerender();return}
+ if(d.gdone){st.gdone=st.gdone||{};if(st.gdone[d.gdone])delete st.gdone[d.gdone];else{st.gdone[d.gdone]=today();bump();toast('✓ Skill learned')}save();rerender();return}
  if(d.qt){startQuiz(d.qt);return}
  if(d.qa!=null){Qz.a[Qz.i]=d.qa;rerender();return}
  const g=d.go;if(!g)return;
- if(g==='back'){view=view&&view.les?{topic:view.topic}:null;render()}
+ if(g==='gback'){gview=null;render()}
+ else if(g==='sharev'){tab='share';render()}
+ else if(g==='back'){view=view&&view.les?{topic:view.topic}:null;render()}
  else if(g==='quiz10')startQuiz(null);
  else if(g==='qnext'){if(Qz.i<Qz.qs.length-1){Qz.i++;render()}else{Qz.done=true;const r=Qz.qs.filter((q,i)=>Qz.a[i]===q.c).length;st.hist.unshift({d:today(),t:Qz.topic||'mix',n:Qz.qs.length,r});st.hist=st.hist.slice(0,100);if(Qz.topic){const p=Math.round(r/Qz.qs.length*100);st.score[Qz.topic]=Math.max(st.score[Qz.topic]||0,p)}bump();save();render()}}
  else if(g==='again')startQuiz(Qz.topic);
