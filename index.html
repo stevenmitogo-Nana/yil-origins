@@ -809,6 +809,43 @@ _G('mg4','Empieza a ayudar: hazte Mental Health First Aider o voluntario','Salud
 ['Como primer interviniente o voluntario no eres terapeuta: tu papel es escuchar, mantener a la persona a salvo y orientarla hacia ayuda profesional.']);
 Object.assign(ESTL,{"Newcomen's steam engine":"Máquina de vapor de Newcomen","Faraday discovers electromagnetic induction":"Faraday descubre la inducción electromagnética","Karl Benz patents the motor car":"Karl Benz patenta el automóvil","The transistor is invented at Bell Labs":"Se inventa el transistor en los Laboratorios Bell","First public demonstration of ether anaesthesia":"Primera demostración pública de anestesia con éter","Gas street lighting in Pall Mall, London":"Alumbrado de gas en Pall Mall (Londres)","The \"Great Stink\" of London":"El «Gran Hedor» de Londres"});
 
+// ===== Spanish: more maker projects =====
+Object.assign(ESD,{"long aerial wire (10–30 m)":"cable de antena largo (10–30 m)","coil":"bobina","tuning capacitor":"condensador de sintonía","germanium diode":"diodo de germanio","crystal earpiece":"auricular de cristal","earth (metal stake in the ground)":"tierra (pica metálica en el suelo)","Crystal radio: aerial → coil and tuning capacitor → diode → earpiece – no battery needed":"Radio de galena: antena → bobina y condensador → diodo → auricular; sin pilas",
+"Arduino":"Arduino","moisture sensor in pot":"sensor de humedad en la maceta","A0":"A0","MOSFET":"MOSFET","pin 9":"pin 9","water tank + pump":"depósito + bomba","tube to plant":"tubo a la planta","5 V supply":"fuente de 5 V","Automatic plant waterer: soil sensor → Arduino → MOSFET switches a small 5 V pump":"Riego automático: sensor de tierra → Arduino → un MOSFET enciende una bomba de 5 V",
+"gripper":"pinza","syringe (slave)":"jeringa (esclava)","push this syringe (master)":"empuja esta jeringa (maestra)","tube full of water – Pascal's principle":"tubo lleno de agua: principio de Pascal","Hydraulic arm: pushing one water-filled syringe moves another through a tube":"Brazo hidráulico: al empujar una jeringa con agua se mueve otra a través de un tubo",
+"DC motor":"motor CC","tail vane faces it into the wind":"la cola lo orienta al viento","multimeter (V)":"multímetro (V)","blades cut from PVC pipe · motor works as a generator":"palas de tubo de PVC · el motor hace de generador","Mini wind turbine: blades turn a DC motor, which works backwards as a generator":"Mini aerogenerador: las palas giran un motor de CC que funciona al revés, como generador"});
+const EPs3='Proyectos de ingeniería';
+_G('ep8','Construye una radio de galena (sin pilas)',EPs3,'Las primeras radios no necesitaban energía: las propias ondas de radio mueven el auricular. Un gran primer proyecto de radio.','2–3 horas',['Unos 10–30 m de cable aislado para la antena','Una pica o barra metálica para la toma de tierra','Hilo de cobre esmaltado (unos 0,3–0,5 mm) y un tubo de cartón o plástico (p. ej. de 5 cm de diámetro)','Un condensador variable de sintonía (unos 365 pF) o un contacto deslizante sobre la bobina','Un diodo de germanio (p. ej. 1N34A)','Un auricular de alta impedancia «de cristal»','Cables con pinzas de cocodrilo'],
+['Enrolla unas 60–100 vueltas ordenadas de hilo esmaltado en el tubo para hacer la bobina; raspa el esmalte de los extremos.','Tiende la antena lo más alta y larga que puedas (p. ej. de una ventana a un árbol), lejos de los cables eléctricos.','Clava la pica en tierra húmeda como toma de tierra. Nunca uses una tubería de gas.','Conecta la antena al extremo superior de la bobina y a un lado del condensador; conecta la tierra al extremo inferior de la bobina y al otro lado del condensador.','Conecta el diodo desde el lado de la antena a un cable del auricular; conecta el otro cable del auricular al lado de tierra.','Escucha en una habitación silenciosa y gira el condensador despacio para sintonizar emisoras de AM (onda media).','Consejo: muchas emisoras de AM del Reino Unido han cerrado, así que la recepción depende de lo cerca que estés de un emisor que siga activo; prueba de noche, cuando las señales llegan más lejos.'],
+['Nunca pongas una antena cerca de líneas eléctricas aéreas, y desconéctala durante las tormentas.']);
+_G('ep9','Riego automático de plantas con Arduino',EPs3,'Un sensor comprueba la tierra y enciende una pequeña bomba cuando la planta tiene sed.','2 horas',['Arduino Uno','Sensor de humedad del suelo capacitivo (dura más que el resistivo)','Mini bomba sumergible de 5 V y tubo','Módulo MOSFET de nivel lógico (o un módulo de relé) y un diodo','Fuente de 5 V aparte para la bomba','Cables y un recipiente de agua'],
+['Clava el sensor en la maceta y conéctalo: VCC a 5V, GND a GND y la señal a A0.','Sube un programa que muestre analogRead(A0) en el Monitor serie. Apunta la lectura con la tierra seca y con la tierra húmeda.','Conecta la bomba a través del módulo MOSFET: el pin de señal del módulo al pin 9 del Arduino; la alimentación de la bomba desde la fuente de 5 V aparte; une todas las masas. Pon el diodo en paralelo con la bomba (si el módulo no lo lleva).','Mete la bomba en el recipiente de agua y lleva el tubo hasta la planta.','Código: si la lectura indica tierra seca, pon el pin 9 en HIGH 2–3 segundos y luego en LOW; espera unos minutos antes de volver a medir para que el agua empape.','Prueba primero con un vaso y luego ajusta el umbral y el tiempo de riego.'],
+['Mantén el agua lejos del Arduino y de la fuente de alimentación.','Solo baja tensión: nunca lo conectes a la red eléctrica.']);
+_G('ep10','Bloquea anuncios y rastreadores en toda tu casa con una Raspberry Pi (Pi-hole)',EPs3,'Pi-hole es un programa gratuito que bloquea anuncios y rastreo en todos los aparatos de tu wifi: móviles, teles y portátiles.','1 hora',['Una Raspberry Pi (una Zero 2 W o más nueva vale) con su fuente','Una tarjeta microSD (16 GB o más)','Un ordenador para preparar la tarjeta','Acceso a la configuración de tu router'],
+['En tu ordenador, instala Raspberry Pi Imager y graba «Raspberry Pi OS Lite» en la tarjeta. En sus ajustes, pon usuario y contraseña, los datos de tu wifi y activa SSH.','Mete la tarjeta en la Pi, enciéndela y busca su dirección IP en la lista de dispositivos del router.','En el router, reserva esa IP para la Pi (suele llamarse «reserva DHCP») para que no cambie nunca.','Conéctate desde tu ordenador con: ssh tunombre@<IP de la Pi>.','Ejecuta el instalador oficial de la web de Pi-hole (pi-hole.net) y sigue las instrucciones; apunta la contraseña de administración.','En la configuración del router, pon como servidor DNS la IP de la Pi y reinicia los aparatos.','Abre http://<IP de la Pi>/admin en el navegador para ver lo que se bloquea y permitir cualquier web que deje de funcionar.'],
+['Cambia solo la configuración de tu propio router.','Si deja de funcionar internet, vuelve a poner el DNS del router en automático.']);
+_G('ep11','Construye un mini aerogenerador',EPs3,'Convierte el viento en electricidad y mira cómo funcionan los aerogeneradores de verdad: un pequeño motor de CC funciona al revés, como generador.','2–3 horas',['Un motor de CC pequeño (uno de 12 V de modelismo va mejor que los diminutos de 3 V)','Un trozo de tubo de PVC (unos 10 cm de diámetro) para las palas','Un tapón o buje para fijar las palas','Madera o tubo para la torre y una cola de orientación','Silicona caliente, tornillos','Multímetro'],
+['Corta el tubo de PVC a lo largo en tres palas curvas de unos 30 cm; la curva les da sustentación.','Fija las palas repartidas por igual (a 120°) en el buje, y el buje en el eje del motor.','Monta el motor en lo alto de un poste, con una cola detrás para que se oriente al viento.','Conecta los cables del motor al multímetro en voltios de continua y pruébalo al viento o delante de un ventilador.','Experimenta: prueba 2, 3 o 4 palas, distintos ángulos y largos, y apunta el voltaje cada vez.','Para cargar una batería pequeña necesitarías un diodo (para que la corriente no vuelva) y un regulador de carga.'],
+['Aparta los dedos de las palas que giran y fija bien la torre.']);
+_G('ep12','Haz un brazo robótico hidráulico',EPs3,'Las jeringas y el agua muestran cómo las excavadoras y las grúas levantan cargas pesadas con la fuerza de un fluido.','2–3 horas',['4–8 jeringas de plástico (10 ml)','Tubo transparente que encaje','Agua (con colorante)','Cartón grueso o palitos','Encuadernadores o tornillos','Cola, tijeras'],
+['Corta cartón o palitos para una base, un soporte vertical, un brazo, un antebrazo y una pinza de dos piezas; únelos con encuadernadores para que giren.','Llena una jeringa de agua, conecta un tubo, empuja el agua por él y conecta la segunda jeringa (vacía): que no quede aire.','Pega la jeringa «esclava» para que su émbolo mueva una articulación; deja libre la jeringa «maestra» como mando.','Repite para cada articulación: giro de la base, hombro, codo y pinza.','Empuja y tira de las jeringas maestras para mover el brazo y coger objetos ligeros.','Por qué funciona: los líquidos casi no se comprimen, así que la presión en un extremo se transmite por el fluido (principio de Pascal). Una jeringa pequeña empujando una grande multiplica la fuerza.'],
+['Usa solo agua: nunca aceite cerca de aparatos eléctricos.']);
+_G('ep13','Estación meteorológica con Arduino',EPs3,'Mide la temperatura, la humedad y la presión, y observa cómo baja la presión antes de la lluvia.','1–2 horas',['Arduino Uno','Módulo sensor BME280 (temperatura, humedad, presión)','Pantalla OLED pequeña (I2C), opcional','Cables','Una caja ventilada a la sombra'],
+['Conecta el BME280 por I2C: VCC a 3,3V (revisa tu módulo), GND a GND, SDA a A4, SCL a A5. Conecta la OLED a los mismos pines SDA/SCL.','En el Arduino IDE, instala las librerías del BME280 y de tu pantalla en Programa › Incluir librería › Gestionar librerías.','Abre el programa de ejemplo de la librería, súbelo y comprueba las lecturas en el Monitor serie.','Muestra la temperatura, la humedad y la presión en la pantalla, actualizándolas cada pocos segundos.','Guarda lecturas cada 10 minutos (en una tarjeta SD o enviándolas a un ordenador).','Aprende a predecir: una presión que baja sin parar suele anunciar viento y lluvia; si sube, tiempo estable.'],
+['Pon los sensores a la sombra y con ventilación: el sol directo hace que la temperatura marque mucho de más.']);
+_G('ep14','Haz un altavoz con un vaso de papel',EPs3,'Una bobina, un imán y un vaso muestran exactamente cómo funcionan todos los altavoces y auriculares.','45 min',['Hilo de cobre esmaltado (unos 0,3 mm, 3–5 m)','Un imán de neodimio potente','Un vaso de papel o plástico','Cinta, lija','Un pequeño módulo amplificador barato o un cable de altavoz viejo','Un móvil o reproductor'],
+['Enrolla unas 50 vueltas de hilo en una bobina plana del tamaño del imán; sujétala con cinta para que no se deforme.','Lija el esmalte de los dos extremos del hilo.','Pega la bobina al fondo del vaso.','Sujeta o fija el imán justo debajo de la bobina (sin tocarla).','Conecta los extremos del hilo a la salida de altavoz de un pequeño amplificador, pon música y escucha junto al vaso.','Cómo funciona: la corriente variable convierte la bobina en un electroimán que empuja y tira del imán, haciendo vibrar el vaso y el aire: sonido.'],
+['Nunca lo conectes a la red eléctrica. Mantén los imanes potentes lejos de tarjetas, marcapasos y niños pequeños.']);
+_G('ep15','Construye un banco de trabajo resistente',EPs3,'Todo manitas necesita un banco firme. Este diseño sencillo usa madera estándar y tornillos.','Media jornada',['Madera cepillada (p. ej. listones de 89 × 38 mm) para patas y bastidor','Contrachapado u OSB de 18 mm para el tablero y una balda inferior','Tornillos para madera de 75 mm','Taladro/atornillador, sierra, metro, escuadra, lápiz','Cola de carpintero'],
+['Decide el tamaño: unos 1,5 m × 0,6 m es práctico. Altura: más o menos donde cuelgan tus manos con los puños cerrados, a menudo 85–95 cm.','Corta cuatro patas y los travesaños delantero, trasero y laterales para el bastidor de arriba y otro bastidor a unos 15 cm del suelo.','Monta el bastidor de arriba como un rectángulo: cola y tornillos (dos por unión, con agujero guía). Comprueba la escuadra midiendo las diagonales.','Monta igual el bastidor de abajo.','Atornilla las patas por dentro de las esquinas de los dos bastidores; comprueba con el nivel que todo está vertical.','Atornilla el tablero de contrachapado al bastidor de arriba y la balda al de abajo.','Opcional: añade un tornillo de banco, un tablero perforado para herramientas y una regleta bien fijada.'],
+['Usa gafas al cortar; mantén las hojas afiladas y los dedos lejos.']);
+_G('ep16','Alarma de movimiento con Arduino',EPs3,'Un sensor PIR detecta el calor de un cuerpo en movimiento y hace sonar un zumbador: la base de cualquier alarma antirrobo.','1 hora',['Arduino Uno','Sensor de movimiento PIR HC-SR501','Zumbador activo','LED y resistencia de 220 Ω','Cables'],
+['Conecta el PIR: VCC a 5V, GND a GND, OUT al pin 2.','Conecta el + del zumbador al pin 8 y el − a GND; el LED con la resistencia de 220 Ω del pin 13 a GND.','Código: en loop(), lee el pin 2; si está en HIGH, enciende el zumbador y el LED; si no, apágalos.','Deja que el sensor se caliente un minuto más o menos tras encenderlo antes de probar.','Usa los dos potenciómetros del PIR para ajustar la sensibilidad (alcance) y cuánto tiempo se mantiene activa la salida.','Añade un pulsador para armar y desarmar, o un retardo para que te dé tiempo a salir antes de que se active.'],
+['Una alarma casera es para aprender, no sustituye a un sistema de seguridad profesional.']);
+_G('ep17','Diseña e imprime en 3D tu primera pieza',EPs3,'De la idea al objeto en una tarde: diseña con un programa gratuito, lamina e imprime.','2–4 horas',['Un ordenador','Una cuenta gratuita de Tinkercad (o FreeCAD/Onshape)','Acceso a una impresora 3D FDM (en casa, en una biblioteca o en un makerspace)','Filamento PLA'],
+['Mide lo que necesitas (un gancho, un soporte para el móvil, un pomo de recambio) con una regla o un calibre.','En Tinkercad, junta formas básicas, usa los «huecos» para cortar y agrúpalas. Deja paredes de al menos 1,2–2 mm de grosor.','Exporta el diseño como archivo STL (o 3MF).','Ábrelo en el programa laminador de la impresora (p. ej. Cura, PrusaSlicer o Bambu Studio). Elige PLA, capas de 0,2 mm y un relleno del 15–20 %; añade soportes para los voladizos grandes.','Apoya la cara más plana sobre la cama para que sea más fuerte y se adhiera bien.','Vigila la primera capa: debe quedar plana y bien pegada. Luego deja que imprima.','Prueba el encaje, ajusta el diseño y vuelve a imprimir: iterar es ingeniería.'],
+['La boquilla (unos 200 °C) y la cama queman: no las toques mientras imprime; imprime en una habitación ventilada.']);
+
 // YIL Origins – lesson content (original text). L(title, era, [paragraphs], [key facts], [[question,[correct,wrong,wrong,wrong],why],...])
 const TOPICS=[];
 let _T=null;
@@ -4128,6 +4165,125 @@ Object.assign(LG,{mh8:['mg4'],mh9:['mg4'],od3:['od1'],od1:['od2']});
 Object.assign(IMG,{en9:['steamEngine'],od3:['zeerPot']});
 TL.push(['1712 CE','en','Newcomen\'s steam engine'],['1886 CE','en','Karl Benz patents the motor car'],['1947 CE','en','The transistor is invented at Bell Labs'],['1846 CE','en','First public demonstration of ether anaesthesia'],['1807 CE','od','Gas street lighting in Pall Mall, London'],['1858 CE','od','The "Great Stink" of London']);
 TL.sort((a,b)=>_yr2(a[0])-_yr2(b[0]));
+
+// More maker projects
+Object.assign(DG,{
+crystalRadio:SV(430,230,`<path d="M20 20 L180 20" stroke="${INK}" stroke-width="2"/><path d="M40 20 L40 60" stroke="${INK}" stroke-width="2"/>${tx(60,15,'long aerial wire (10–30 m)')}
+<rect x="25" y="60" width="50" height="90" rx="6" fill="#f3e3c3" stroke="${INK}"/>${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<path d="M25 ${66+i*8} L75 ${66+i*8}" stroke="#b35b1c" stroke-width="3"/>`).join('')}${tx(22,170,'coil')}
+<path d="M75 70 L150 70 M75 140 L150 140" stroke="${INK}" stroke-width="2"/><rect x="140" y="85" width="30" height="40" rx="4" fill="#ddd" stroke="${INK}"/>${tx(178,110,'tuning capacitor')}
+<path d="M150 70 L260 70" stroke="${INK}" stroke-width="2"/><path d="M260 60 L280 70 L260 80 Z" fill="${INK}"/><path d="M280 58 L280 82" stroke="${INK}" stroke-width="3"/>${tx(240,50,'germanium diode')}
+<path d="M280 70 L330 70 L330 100 M150 140 L330 140 L330 125" stroke="${INK}" stroke-width="2" fill="none"/><circle cx="330" cy="112" r="13" fill="${ACC}"/>${tx(290,165,'crystal earpiece')}
+<path d="M50 150 L50 200 M35 200 L65 200 M40 207 L60 207 M45 214 L55 214" stroke="${INK}" stroke-width="2"/>${tx(75,210,'earth (metal stake in the ground)')}`,'Crystal radio: aerial → coil and tuning capacitor → diode → earpiece – no battery needed'),
+plantWater:SV(450,230,`<rect x="20" y="40" width="120" height="90" rx="8" fill="#1b7a8f"/>${tx(40,90,'Arduino','fill="#fff" font-weight="700"')}
+<rect x="170" y="150" width="70" height="60" rx="6" fill="${BRN}"/><path d="M190 150 L190 120 M205 150 L205 120" stroke="${INK}" stroke-width="3"/><rect x="185" y="100" width="25" height="25" fill="#2f5d3a"/>${tx(160,225,'moisture sensor in pot')}
+<path d="M140 60 L197 60 L197 100" stroke="${ACC}" stroke-width="2" fill="none"/>${tx(150,55,'A0')}
+<rect x="262" y="40" width="66" height="30" rx="4" fill="#333"/>${tx(268,60,'MOSFET','fill="#fff"')}<path d="M140 80 L270 55" stroke="${ACC}" stroke-width="2"/>${tx(150,95,'pin 9')}
+<rect x="300" y="140" width="80" height="70" rx="6" fill="#cfe3f7" stroke="${INK}"/><rect x="325" y="175" width="25" height="25" rx="4" fill="${GRY}"/>${tx(305,135,'water tank + pump')}
+<path d="M320 70 L337 175" stroke="${INK}" stroke-width="2"/><path d="M350 185 L380 185 L380 100 L215 100" stroke="${BLUE}" stroke-width="4" fill="none"/>${tx(250,95,'tube to plant')}${tx(320,25,'5 V supply')}`,'Automatic plant waterer: soil sensor → Arduino → MOSFET switches a small 5 V pump'),
+hydraulicArm:SV(430,220,`<rect x="20" y="150" width="120" height="20" fill="${GRY}"/><rect x="40" y="60" width="16" height="90" fill="#e2c08d" stroke="${INK}"/>
+<path d="M48 60 L200 30 L300 90" stroke="#e2c08d" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M300 90 L320 115 M300 90 L325 95" stroke="${INK}" stroke-width="4"/>${tx(255,135,'gripper')}
+<rect x="90" y="80" width="70" height="12" rx="4" fill="#fff" stroke="${INK}" transform="rotate(-30 90 80)"/>${tx(100,120,'syringe (slave)')}
+<path d="M120 70 C160 120 240 190 300 195" stroke="${BLUE}" stroke-width="3" fill="none"/><rect x="300" y="185" width="80" height="16" rx="4" fill="#fff" stroke="${INK}"/>${tx(225,178,'push this syringe (master)')}${tx(150,215,'tube full of water – Pascal\'s principle')}`,'Hydraulic arm: pushing one water-filled syringe moves another through a tube'),
+windTurbine:SV(420,230,`<path d="M120 90 L120 210" stroke="${INK}" stroke-width="6"/><rect x="92" y="70" width="84" height="34" rx="6" fill="${GRY}"/>${tx(98,92,'DC motor','fill="#fff"')}
+<g fill="#f2f2f2" stroke="${INK}"><path d="M100 87 L40 20 L60 15 Z"/><path d="M100 87 L40 150 L28 135 Z"/><path d="M100 87 L15 85 L18 70 Z"/></g><path d="M176 87 L210 87 L230 65 L230 110 L210 87" fill="#ffd27a" stroke="${INK}"/>${tx(180,50,'tail vane faces it into the wind')}
+<path d="M176 100 L290 160 M176 95 L290 150" stroke="${INK}" stroke-width="2"/><rect x="290" y="140" width="120" height="40" rx="6" fill="#fff" stroke="${INK}"/>${tx(298,165,'multimeter (V)')}${tx(10,225,'blades cut from PVC pipe · motor works as a generator')}`,'Mini wind turbine: blades turn a DC motor, which works backwards as a generator'),
+});
+const EP3='Engineering projects';
+G('ep8','📻','Build a crystal radio (no batteries)',EP3,'Early radios needed no power at all – the radio waves themselves drive the earpiece. A great first radio project.','2–3 hours',
+['About 10–30 m of insulated wire for an aerial','A metal stake or rod for an earth connection','Enamelled copper wire (about 0.3–0.5 mm) and a cardboard or plastic tube (e.g. 5 cm diameter)','A variable tuning capacitor (about 365 pF) or a sliding contact on the coil','A germanium diode (e.g. 1N34A)','A high-impedance "crystal" earpiece','Crocodile-clip leads'],
+['Wind about 60–100 neat turns of enamelled wire round the tube to make the coil; scrape the enamel off the ends.',
+ 'String the aerial as high and long as you can (e.g. from a window to a tree), away from power lines.',
+ 'Push the metal stake into damp ground as the earth. Never use a gas pipe.',
+ 'Connect the aerial to the top of the coil and one side of the capacitor; connect the earth to the bottom of the coil and the other side of the capacitor.',
+ 'Connect the diode from the aerial end to one earpiece lead; connect the other earpiece lead to the earth side.',
+ 'Listen in a quiet room and turn the capacitor slowly to tune in AM (medium wave) stations.',
+ 'Tip: many UK AM stations have closed, so reception depends on how close you are to a remaining transmitter – try at night when signals travel further.'],
+['Never put up an aerial near overhead power lines, and disconnect it during thunderstorms.'],['crystalRadio']);
+G('ep9','🪴','Automatic plant waterer with Arduino',EP3,'A sensor checks the soil and switches on a small pump when your plant is thirsty.','2 hours',
+['Arduino Uno','Capacitive soil-moisture sensor (lasts longer than the resistive type)','5 V mini submersible pump and tubing','Logic-level MOSFET module (or a relay module) and a diode','Separate 5 V supply for the pump','Jumper wires and a water container'],
+['Push the sensor into the plant pot and connect it: VCC to 5V, GND to GND, signal to A0.',
+ 'Upload a sketch that prints analogRead(A0) to the Serial Monitor. Note the reading in dry soil and in wet soil.',
+ 'Connect the pump through the MOSFET module: the module\'s signal pin to Arduino pin 9; pump power from the separate 5 V supply; join all grounds together. Fit the diode across the pump (if your module doesn\'t include one).',
+ 'Put the pump in the water container and run the tube to the plant.',
+ 'Code: if the reading shows the soil is dry, turn pin 9 HIGH for 2–3 seconds, then LOW; wait a few minutes before checking again so the water can soak in.',
+ 'Test with a cup first, then adjust the threshold and watering time.'],
+['Keep water away from the Arduino and the power supply.','Low voltage only – never connect to mains.'],['plantWater']);
+G('ep10','🛡️','Block ads and trackers for your whole home with a Raspberry Pi (Pi-hole)',EP3,'Pi-hole is free software that blocks ads and tracking on every device on your Wi-Fi – phones, TVs and laptops.','1 hour',
+['A Raspberry Pi (a Zero 2 W or newer is fine) with power supply','A microSD card (16 GB+)','A computer to prepare the card','Access to your router settings'],
+['On your computer, install Raspberry Pi Imager and write "Raspberry Pi OS Lite" to the card. In its settings, set a username and password, your Wi-Fi details, and enable SSH.',
+ 'Put the card in the Pi, power it on and find its IP address in your router\'s device list.',
+ 'In your router, reserve that IP address for the Pi (often called DHCP reservation) so it never changes.',
+ 'Connect from your computer with: ssh yourname@<Pi IP address>.',
+ 'Run the official installer from the Pi-hole website (pi-hole.net) and follow the prompts; note the admin password.',
+ 'In your router\'s settings, set the DNS server to the Pi\'s IP address, then restart devices.',
+ 'Open http://<Pi IP>/admin in a browser to see blocked requests and whitelist any site that breaks.'],
+['Only change settings on your own router.','If the internet stops working, set your router\'s DNS back to automatic.'],[]);
+G('ep11','🌬️','Build a mini wind turbine',EP3,'Turn wind into electricity and see how real turbines work – a small DC motor works backwards as a generator.','2–3 hours',
+['A small DC motor (a 12 V hobby motor works better than tiny 3 V ones)','A length of PVC pipe (about 10 cm diameter) for blades','A bottle cap or hub to fix the blades','Wood or pipe for a tower and a tail vane','Hot glue, screws','Multimeter'],
+['Cut the PVC pipe lengthwise into three curved blades about 30 cm long; the curve gives them lift.',
+ 'Fix the blades evenly (120° apart) to the hub and the hub to the motor shaft.',
+ 'Mount the motor on top of a pole, with a tail vane behind so it turns to face the wind.',
+ 'Connect the motor wires to the multimeter on DC volts and test in the wind or in front of a fan.',
+ 'Experiment: try 2, 3 or 4 blades, different angles and lengths – record the voltage each time.',
+ 'To charge a small battery you would need a diode (to stop current flowing back) and a charge controller.'],
+['Keep fingers away from spinning blades, and fix the tower firmly.'],['windTurbine']);
+G('ep12','🦾','Make a hydraulic robot arm',EP3,'Syringes and water show how diggers and cranes lift heavy loads with fluid power.','2–3 hours',
+['4–8 plastic syringes (10 ml)','Clear tubing to fit','Water (with food colouring)','Thick cardboard or craft sticks','Split pins or bolts','Glue, scissors'],
+['Cut cardboard or sticks for a base, an upright, an upper arm, a forearm and a two-part gripper; join them with split pins so they pivot.',
+ 'Fill one syringe with water, connect a tube, push water through and connect the second (empty) syringe – keep air out.',
+ 'Glue the "slave" syringe so its plunger moves one joint; keep the "master" syringe free as your control.',
+ 'Repeat for each joint: base rotation, shoulder, elbow and gripper.',
+ 'Push and pull the master syringes to move the arm and pick up light objects.',
+ 'Why it works: liquids hardly compress, so pressure applied at one end is passed on through the fluid (Pascal\'s principle). A small syringe pushing a large one multiplies force.'],
+['Use water only – never oil near electrics.'],['hydraulicArm']);
+G('ep13','🌡️','Arduino weather station',EP3,'Measure temperature, humidity and air pressure, and watch the pressure fall before rain.','1–2 hours',
+['Arduino Uno','BME280 sensor module (temperature, humidity, pressure)','Small OLED display (I2C) – optional','Jumper wires','A ventilated case kept out of direct sun'],
+['Connect the BME280 by I2C: VCC to 3.3V (check your module), GND to GND, SDA to A4, SCL to A5. Connect the OLED to the same SDA/SCL pins.',
+ 'In the Arduino IDE, install libraries for the BME280 and your display through Sketch › Include Library › Manage Libraries.',
+ 'Open the library\'s example sketch, upload and check readings in the Serial Monitor.',
+ 'Show temperature, humidity and pressure on the display, updating every few seconds.',
+ 'Log readings every 10 minutes (to an SD card module or by sending them to a computer).',
+ 'Learn to forecast: a steadily falling pressure often means wind and rain are coming; rising pressure means settled weather.'],
+['Place sensors in shade with airflow – direct sun makes temperatures read far too high.'],[]);
+G('ep14','🔊','Make a speaker from a paper cup',EP3,'A coil, a magnet and a cup show exactly how every speaker and headphone works.','45 min',
+['Enamelled copper wire (about 0.3 mm, 3–5 m)','A strong neodymium magnet','A paper or plastic cup','Tape, sandpaper','A cheap small amplifier module or old speaker cable','A phone or music player'],
+['Wind about 50 turns of wire into a flat coil the size of the magnet; tape it so it holds its shape.',
+ 'Sand the enamel off both wire ends.',
+ 'Tape the coil to the bottom of the cup.',
+ 'Hold or fix the magnet just under the coil (not touching).',
+ 'Connect the wire ends to the speaker output of a small amplifier, play music and listen at the cup.',
+ 'How it works: the changing current makes the coil an electromagnet that pushes and pulls against the magnet, vibrating the cup and the air – sound.'],
+['Never connect to mains power. Keep strong magnets away from cards, pacemakers and small children.'],[]);
+G('ep15','🪚','Build a sturdy workbench',EP3,'Every maker needs a solid bench. This simple design uses standard timber and screws.','Half a day',
+['Planed timber (e.g. 4 × 2 inch / 89 × 38 mm CLS) for legs and frame','18 mm plywood or OSB for the top and a lower shelf','75 mm wood screws','Drill/driver, saw, tape measure, square, pencil','Wood glue'],
+['Decide the size: about 1.5 m × 0.6 m is useful. Height: roughly where your hands hang with fists closed – often 85–95 cm.',
+ 'Cut four legs, plus front, back and side rails for the top frame and for a lower frame about 15 cm off the floor.',
+ 'Build the top frame as a rectangle: glue and screw (two screws per joint, pre-drilled). Check it is square by measuring the diagonals.',
+ 'Build the lower frame the same way.',
+ 'Screw the legs inside the corners of both frames; check everything is upright with a level.',
+ 'Screw the plywood top onto the top frame, and the shelf onto the lower frame.',
+ 'Optional: add a vice, a pegboard for tools, and a power strip mounted safely.'],
+['Wear eye protection when cutting; keep blades sharp and fingers clear.'],['woodBox']);
+G('ep16','🚨','Arduino motion alarm',EP3,'A PIR sensor detects body heat moving and sounds a buzzer – the basis of every burglar alarm.','1 hour',
+['Arduino Uno','HC-SR501 PIR motion sensor','Active buzzer','LED and 220 Ω resistor','Jumper wires'],
+['Connect the PIR: VCC to 5V, GND to GND, OUT to pin 2.',
+ 'Connect the buzzer + to pin 8 and − to GND; the LED via the 220 Ω resistor from pin 13 to GND.',
+ 'Code: in loop(), read pin 2; if HIGH, turn on the buzzer and LED; otherwise turn them off.',
+ 'Let the sensor warm up for about a minute after power-on before testing.',
+ 'Use the two small knobs on the PIR to adjust sensitivity (range) and how long the output stays on.',
+ 'Add a push button to arm and disarm, or a delay so you can leave the room before it activates.'],
+['A hobby alarm is for learning, not a substitute for a proper home-security system.'],[]);
+G('ep17','🖨️','Design and 3D print your first part',EP3,'From idea to object in an afternoon: design in free software, slice, and print.','2–4 hours',
+['A computer','A free Tinkercad account (or FreeCAD/Onshape)','Access to an FDM 3D printer (home, library or makerspace)','PLA filament'],
+['Measure what you need (a hook, a phone stand, a replacement knob) with a ruler or calipers.',
+ 'In Tinkercad, drag basic shapes together, use "holes" to cut, and group them. Keep walls at least 1.2–2 mm thick.',
+ 'Export the design as an STL (or 3MF) file.',
+ 'Open it in the printer\'s slicer software (e.g. Cura, PrusaSlicer or Bambu Studio). Choose PLA, a 0.2 mm layer height and 15–20% infill; add supports for big overhangs.',
+ 'Lay the flattest side on the bed for strength and good adhesion.',
+ 'Watch the first layer: it should be flat and well stuck. Then let it print.',
+ 'Test the fit, adjust the design, and print again – iteration is engineering.'],
+['The nozzle (about 200 °C) and bed are hot – don\'t touch while printing; print in a ventilated room.'],[]);
+Object.assign(LG,{en4:['ep3','ep4','ep7','ep8','ep14'],en6:['ep4','ep9','ep13','ep16','ep17'],en3:['ep5','ep12'],hw3:['ep10'],hw7:['ep11','ep7'],en1:['ep6','ep15']});
 
 // "Read more" deep dives (English) – Rebuild
 const DEEP={},ESDEEP={};
