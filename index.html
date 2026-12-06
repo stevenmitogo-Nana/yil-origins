@@ -51,11 +51,13 @@ nav button span{font-size:22px}nav button.on{color:var(--c2)}
 .tli .dot{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px}
 .tli b{display:block;color:var(--c2);font-size:14px}.tli span{font-size:15.5px}
 
-.fig{margin:14px 0;background:var(--bg);border-radius:12px;padding:10px;color:var(--ink)}.fig svg{width:100%;height:auto;display:block;max-height:340px}.fig figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:6px;font-weight:600}
+.fig{margin:14px 0;background:#f6f2e9;border:1px solid #e4dccb;border-radius:14px;padding:12px;color:#1d2129}.fig svg{width:100%;height:auto;display:block;max-height:340px}.fig figcaption{font-size:13px;color:#5d5340;text-align:center;margin-top:6px;font-weight:600}
 .step{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;margin:8px 0;font:16px/1.45 system-ui,sans-serif;cursor:pointer}
 .step .sn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
 .step.on{opacity:.65}.step.on .sn{background:var(--g)}.step.on span:last-child{text-decoration:line-through}
 .warn{border-color:#e7b4b4;background:color-mix(in srgb,var(--r) 7%,var(--card))}.warn ul{margin:0;padding-left:20px}.warn li{margin:6px 0}
+
+.dyk{background:color-mix(in srgb,#7b61ff 10%,var(--card));border-left:4px solid #7b61ff;border-radius:10px;padding:10px 14px;margin:14px 0}.dyk p{margin:6px 0 0;font-size:15.5px}
 </style></head>
 <body><header><img src="icon-192.png" alt=""><h1>YIL Origins</h1></header>
 <main id="view"></main><nav><button data-tab="home"><span>🏠</span>Home</button><button data-tab="learn"><span>📚</span>Learn</button><button data-tab="guides"><span>🛠️</span>Guides</button><button data-tab="time"><span>🗓️</span>Timeline</button><button data-tab="quiz"><span>❓</span>Quiz</button></nav><div id="toast" role="status"></div>
@@ -556,8 +558,8 @@ const _yr=s=>{const m=s.match(/([\d.,]+)\s*(million)?/);let v=m?parseFloat(m[1].
 TL.sort((a,b)=>_yr(a[0])-_yr(b[0]));
 
 // Hand-drawn style SVG diagrams (offline). Colours follow the page theme.
-const SV=(w,h,body,cap)=>`<figure class="fig"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${cap}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">${body}</svg><figcaption>${cap}</figcaption></figure>`;
-const INK='currentColor',ACC='#b8862b',BLUE='#2f80ed',RED='#d23c3c',GRN='#1f9d55',BRN='#8b5a2b',GRY='#9aa2ad';
+const SV=(w,h,body,cap)=>`<figure class="fig"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${cap}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#b8862b"/></marker></defs>${body}</svg><figcaption>${cap}</figcaption></figure>`;
+const INK='#1d2129',ACC='#b8862b',BLUE='#2f80ed',RED='#d23c3c',GRN='#1f9d55',BRN='#8b5a2b',GRY='#9aa2ad';
 const tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="13" fill="${INK}" ${o}>${t}</text>`;
 const DG={
 fireTriangle:SV(320,210,`<polygon points="160,20 290,190 30,190" fill="none" stroke="${RED}" stroke-width="5"/>
@@ -578,10 +580,10 @@ ${tx(185,165,'1 Tinder (dry grass, bark)')}${tx(190,120,'2 Kindling (pencil-thin
 solarDisinfect:SV(390,170,`<circle cx="50" cy="45" r="26" fill="#f4c430"/>${[0,45,90,135,180,225,270,315].map(a=>`<line x1="${50+32*Math.cos(a*Math.PI/180)}" y1="${45+32*Math.sin(a*Math.PI/180)}" x2="${50+42*Math.cos(a*Math.PI/180)}" y2="${45+42*Math.sin(a*Math.PI/180)}" stroke="#f4c430" stroke-width="3"/>`).join('')}
 <rect x="130" y="100" width="150" height="40" rx="18" fill="#cfe5fb" stroke="${BLUE}" stroke-width="2"/><rect x="275" y="110" width="20" height="20" rx="3" fill="${BLUE}"/>
 <line x1="80" y1="70" x2="150" y2="100" stroke="#f4c430" stroke-width="2" stroke-dasharray="5 4"/>${tx(120,160,'Clear bottle, clear water, full sun ≥ 6 hours')}${tx(100,40,'Lay on a dark or metal surface')}`,'Solar disinfection (SODIS)'),
-cropRotation:SV(332,250,`<rect x="20" y="20" width="135" height="100" fill="#e8f1df" stroke="${GRN}"/><rect x="165" y="20" width="135" height="100" fill="#f3ead6" stroke="${BRN}"/><rect x="20" y="130" width="135" height="100" fill="#e9eef8" stroke="${BLUE}"/><rect x="165" y="130" width="135" height="100" fill="#f6e2e2" stroke="${RED}"/>
-${tx(30,45,'Year 1: Beans/peas','font-weight="700"')}${tx(30,65,'put nitrogen IN')}${tx(175,45,'Year 2: Leafy (cabbage)','font-weight="700"')}${tx(175,65,'use nitrogen')}
-${tx(30,155,'Year 4: Roots/potato','font-weight="700"')}${tx(30,175,'loosen soil')}${tx(175,155,'Year 3: Grain','font-weight="700"')}${tx(175,175,'wheat, barley, oats')}
-<path d="M155 70 h10 M232 120 v10 M165 180 h-10 M88 130 v-10" stroke="${INK}" stroke-width="3"/><text x="160" y="128" font-size="20" text-anchor="middle">↻</text>`,'Four-field crop rotation: move each crop one bed every year'),
+cropRotation:SV(340,300,`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${ACC}"/></marker></defs>
+${[[15,15,'#e3f1d8',GRN,'🫘','Year 1','Beans, peas','add nitrogen'],[180,15,'#e6f0d0','#5a8f2a','🥬','Year 2','Leafy crops','cabbage, kale – use it'],[180,160,'#f7ecc9','#b8862b','🌾','Year 3','Grain','wheat, barley, oats'],[15,160,'#f3e0cf',BRN,'🥔','Year 4','Root crops','potato, carrot, onion']].map(([x,y,bg,bd,e,yr,n,d])=>`<rect x="${x}" y="${y}" width="145" height="120" rx="14" fill="${bg}" stroke="${bd}" stroke-width="2"/><text x="${x+14}" y="${y+40}" font-size="30">${e}</text><text x="${x+58}" y="${y+28}" font-size="12" fill="${bd}" font-weight="700">${yr}</text><text x="${x+58}" y="${y+46}" font-size="14" fill="#1d2129" font-weight="700">${n}</text><text x="${x+14}" y="${y+80}" font-size="12" fill="#3a3f47">${d}</text>`).join('')}
+<path d="M160 60 L178 60" stroke="${ACC}" stroke-width="3" marker-end="url(#ar)"/><path d="M252 136 L252 157" stroke="${ACC}" stroke-width="3" marker-end="url(#ar)"/><path d="M180 220 L162 220" stroke="${ACC}" stroke-width="3" marker-end="url(#ar)"/><path d="M88 158 L88 137" stroke="${ACC}" stroke-width="3" marker-end="url(#ar)"/>
+<text x="170" y="296" font-size="11.5" text-anchor="middle" fill="#3a3f47">Each bed moves one step a year – no repeats</text>`,'Four-field crop rotation'),
 charcoal:SV(385,200,`<rect x="110" y="60" width="120" height="110" rx="6" fill="#777" stroke="${INK}" stroke-width="2"/><rect x="125" y="80" width="90" height="80" fill="#5a3a1e"/>${[0,1,2,3].map(i=>`<rect x="${132+i*20}" y="88" width="14" height="64" fill="#8b5a2b"/>`).join('')}
 <circle cx="170" cy="56" r="4" fill="${INK}"/><path d="M170 50 q-10 -15 0 -30 q10 -15 0 -25" stroke="${GRY}" stroke-width="3" fill="none"/>
 <path d="M120 185 q10 -20 20 0 q10 -20 20 0 q10 -20 20 0 q10 -20 20 0 q10 -20 20 0" fill="${RED}" opacity=".85"/>
@@ -596,9 +598,10 @@ ors:SV(320,180,`<rect x="40" y="40" width="90" height="120" rx="10" fill="#cfe5f
 sundial:SV(320,200,`<ellipse cx="160" cy="150" rx="140" ry="40" fill="#efe6d2" stroke="${BRN}"/><line x1="160" y1="150" x2="160" y2="40" stroke="${INK}" stroke-width="5"/>
 <line x1="160" y1="150" x2="70" y2="170" stroke="${GRY}" stroke-width="6" opacity=".7"/>${tx(175,45,'Stick (gnomon)')}${tx(20,190,'Shadow tip – mark each hour')}
 <text x="270" y="130" font-size="13" fill="${ACC}" font-weight="700">N ↑</text>`,'Shadow stick: find direction and tell the time'),
-seedSave:SV(350,170,`<path d="M40 150 q20 -80 0 -120" stroke="${GRN}" stroke-width="4" fill="none"/><ellipse cx="40" cy="30" rx="10" ry="18" fill="#c7a44a"/>
-<text x="80" y="95" font-size="24">→</text><rect x="120" y="70" width="60" height="50" fill="#f3ead6" stroke="${BRN}"/>${tx(118,140,'Dry 1–2 weeks')}
-<text x="195" y="95" font-size="24">→</text><rect x="235" y="55" width="55" height="70" rx="8" fill="#ddd" stroke="${INK}"/>${tx(225,145,'Jar: cool, dark, dry')}`,'Saving seed from your best plants'),
+seedSave:SV(340,190,`<defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${ACC}"/></marker></defs>
+${[[10,'🌻','1 Pick best plant','let it go to seed'],[120,'🗞️','2 Dry indoors','1–2 weeks on paper'],[230,'🫙','3 Store in a jar','cool, dark, dry']].map(([x,e,t,d])=>`<rect x="${x}" y="20" width="100" height="120" rx="14" fill="#fff" stroke="${ACC}" stroke-width="2"/><text x="${x+50}" y="72" font-size="38" text-anchor="middle">${e}</text><text x="${x+50}" y="102" font-size="11.5" text-anchor="middle" font-weight="700" fill="#1d2129">${t}</text><text x="${x+50}" y="120" font-size="10.5" text-anchor="middle" fill="#3a3f47">${d}</text>`).join('')}
+<path d="M110 80 L118 80" stroke="${ACC}" stroke-width="3" marker-end="url(#ar2)"/><path d="M220 80 L228 80" stroke="${ACC}" stroke-width="3" marker-end="url(#ar2)"/>
+<text x="170" y="170" font-size="11.5" text-anchor="middle" fill="#3a3f47">Don't save seed from F1 hybrids – they won't grow true</text>`,'Saving seed for next year'),
 caesar:SV(320,320,`<circle cx="160" cy="160" r="140" fill="none" stroke="${INK}" stroke-width="2"/><circle cx="160" cy="160" r="100" fill="none" stroke="${ACC}" stroke-width="2"/>
 ${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((c,i)=>{const a=(i/26)*2*Math.PI-Math.PI/2,b=((i)/26)*2*Math.PI-Math.PI/2;return`<text x="${160+122*Math.cos(a)}" y="${165+122*Math.sin(a)}" font-size="14" text-anchor="middle" font-weight="700" fill="${INK}">${c}</text><text x="${160+82*Math.cos(b)}" y="${165+82*Math.sin(b)}" font-size="13" text-anchor="middle" fill="${ACC}">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[(i+3)%26]}</text>`}).join('')}
 ${tx(160,155,'outer = plain','text-anchor="middle"')}${tx(160,173,'inner = code (+3)','text-anchor="middle" fill="'+ACC+'"')}`,'Caesar cipher wheel: shift of 3 (A→D)'),
@@ -783,6 +786,341 @@ G('g14','📚','Keep knowledge safe for the future','Knowledge','Civilisations c
  'Practise the skills – knowledge that is never used is easily forgotten.'],
 [],['alphabet']);
 
+// Hidden history: little-known facts, extra guides
+T('hd','🗝️','Hidden history','The surprising things most people never learn at school.');
+L('Ancient computers and lost technology','c. 600 BCE – 1700s CE',[
+'In 1901, sponge divers off the Greek island of Antikythera found a corroded lump of bronze in a Roman-era shipwreck. X-ray scans later revealed over 30 gear wheels. The Antikythera mechanism (about 100 BCE) is a hand-cranked model of the sky that predicted eclipses, the Moon\'s phases and even the four-year cycle of the Olympic Games. Nothing as complex is known again for over 1,000 years.',
+'Roman concrete in harbour walls has survived 2,000 years of seawater, while modern concrete often cracks within decades. Romans mixed lime with volcanic ash; research published in 2023 suggests hot-mixing with quicklime left lime lumps that "heal" cracks when water seeps in.',
+'Some technologies were truly lost. Byzantine "Greek fire" – a liquid fire sprayed from ships that kept burning on water – was a state secret so well guarded that its recipe is still unknown. Damascus steel blades, forged from Indian and Sri Lankan "wootz" steel and famous for their wavy patterns and sharpness, could no longer be made after the 1700s when the ore supply and know-how disappeared.'],
+['Antikythera mechanism (c. 100 BCE): a geared astronomical calculator.','Roman marine concrete heals its own cracks.','The recipe for Greek fire is still unknown.'],
+[['What was the Antikythera mechanism?',['A geared device that predicted eclipses and Moon phases','A Greek warship','A water pump','A musical instrument'],'Often called the first analogue computer.'],
+ ['Why can\'t we make Greek fire today?',['Its recipe was kept secret and lost','It is illegal','It needs dinosaur oil','It never existed'],'Only a few families knew it, and they never wrote it down openly.']]);
+L('Mind-bending timelines','Putting time in perspective',[
+'Cleopatra (died 30 BCE) lived closer in time to the Moon landing (1969) than to the building of the Great Pyramid (about 2560 BCE). To her, the pyramids were already ancient monuments, as old as the Romans are to us.',
+'Woolly mammoths were still alive on Wrangel Island, off Siberia, until about 4,000 years ago – after the Great Pyramid was built.',
+'Oxford University was teaching students by 1096. The Aztec capital Tenochtitlan was founded around 1325. So Oxford is older than the Aztec Empire.',
+'Ancient Egypt, from its unification (about 3100 BCE) to Cleopatra, lasted over 3,000 years – longer than the time from Cleopatra to today.',
+'Vikings reached North America around 1000 CE. Tree rings in timber cut with metal tools at L\'Anse aux Meadows in Canada date their presence to the year 1021 – about 470 years before Columbus.'],
+['Cleopatra is closer to us than to the pyramid builders.','Mammoths survived until ~4,000 years ago.','Vikings were in North America by 1021 CE.'],
+[['Who lived closer in time to the Moon landing than to the building of the Great Pyramid?',['Cleopatra','Ramses II','Khufu','Hammurabi'],'About 2,000 years vs about 2,500 years.'],
+ ['How do we know Vikings were in Canada in 1021?',['Tree rings in wood cut with metal tools','A Viking diary','A coin with the date','A painting'],'A burst of cosmic radiation in 993 left a marker in the rings.']]);
+L('Voices from the clay tablets','c. 2300–1750 BCE',[
+'The first author known by name is Enheduanna, daughter of Sargon of Akkad and high priestess of the moon god at Ur (about 2300 BCE). She wrote hymns to the goddess Inanna – 1,000 years before Homer.',
+'The oldest known customer complaint is a clay tablet from Ur (about 1750 BCE). A man named Nanni angrily writes to the merchant Ea-nasir that he sold him poor-quality copper and treated his messenger rudely. Ea-nasir is now an internet legend.',
+'The Hymn to Ninkasi (about 1800 BCE) praises the Sumerian goddess of beer – and doubles as a recipe for brewing it. Beer was a daily food in Mesopotamia; workers were partly paid in it.',
+'One of the oldest recorded jokes, from Sumer around 1900 BCE, is – of course – about breaking wind. Human humour has not changed much.'],
+['Enheduanna (c. 2300 BCE): the first named author in history.','Ea-nasir received the oldest known complaint letter (c. 1750 BCE).','The Hymn to Ninkasi is also a beer recipe.'],
+[['Who is the first author known by name?',['Enheduanna','Homer','Moses','Confucius'],'She was a Sumerian high priestess.'],
+ ['What was Ea-nasir famous for?',['Receiving the oldest known customer complaint','Inventing the wheel','Building a pyramid','Writing laws'],'About bad copper ingots.']]);
+L('Ancient medicine you would not expect','c. 7000 BCE – 1200 CE',[
+'Trepanation – drilling a hole in the skull – is the oldest known surgery, found from about 7000 BCE. Many skulls show healed bone around the hole, which means patients survived, sometimes more than once.',
+'The Sushruta Samhita, an ancient Indian medical text (traditionally linked to the surgeon Sushruta, perhaps 6th century BCE), describes over 300 operations, 120 surgical instruments, and rebuilding a nose using a flap of skin from the cheek or forehead – an early form of plastic surgery.',
+'Egyptians used honey on wounds. Honey is antibacterial, and modern medical-grade honey is still used in wound dressings.',
+'In Pompeii, the "House of the Surgeon" contained scalpels, forceps and even a speculum. In the Islamic world, large public hospitals (bimaristans), like the Mansuri hospital in Cairo (1284), treated patients regardless of wealth, with separate wards and medical schools.'],
+['Trepanation patients often survived – the skulls healed.','Sushruta described nose reconstruction 2,500 years ago.','Honey is still used on wounds today.'],
+[['How do we know trepanation patients often survived?',['The bone around the holes had healed','Written diaries','Gravestones','Photos'],'Healing takes weeks to months.'],
+ ['Which ancient text describes nose reconstruction surgery?',['The Sushruta Samhita (India)','The Code of Hammurabi','The Art of War','The Iliad'],'Using a skin flap – a technique still called the "Indian method".']]);
+L('Forgotten rulers','c. 1500 BCE – 1400 CE',[
+'Hatshepsut ruled Egypt as pharaoh for about 20 years (around 1479–1458 BCE), often shown with the royal false beard. She sent a famous trading expedition to the land of Punt. After her death, her successor tried to erase her name from monuments.',
+'Ashoka, the Mauryan emperor, conquered Kalinga around 261 BCE in a war that killed huge numbers. Filled with remorse, he turned to Buddhism and had his edicts carved on rocks and pillars across India, promoting non-violence, religious tolerance and care for animals. His lion pillar is now India\'s national emblem.',
+'Wu Zetian (ruled 690–705 CE) was the only woman ever to rule China as emperor in her own name.',
+'Mansa Musa of the Mali Empire made the pilgrimage to Mecca in 1324 with a vast caravan carrying gold. He gave away so much in Cairo that the value of gold there fell for years. He may have been one of the richest people in history.',
+'Great Zimbabwe (11th–15th centuries) was a stone city in southern Africa, built without mortar, at the centre of a gold and ivory trade reaching China.'],
+['Hatshepsut: a female pharaoh whose name was later chiselled away.','Ashoka turned from war to Buddhism and tolerance.','Mansa Musa\'s gold crashed prices in Cairo (1324).'],
+[['Which ruler turned to Buddhism after a bloody war?',['Ashoka','Julius Caesar','Genghis Khan','Ramses II'],'After the Kalinga war, c. 261 BCE.'],
+ ['What happened when Mansa Musa visited Cairo in 1324?',['He gave away so much gold its value fell','He conquered it','He built a pyramid','He lost all his money gambling'],'Reports say prices took years to recover.']]);
+L('Lost and rediscovered texts','Found 1947 – today',[
+'In 1947, a Bedouin shepherd found jars in a cave at Qumran near the Dead Sea. Inside were the Dead Sea Scrolls – Jewish texts over 2,000 years old, including the oldest known copies of books of the Hebrew Bible.',
+'In 1945, farmers in Nag Hammadi, Egypt, dug up a jar containing 13 leather-bound books: early Christian and "Gnostic" writings, such as the Gospel of Thomas, that were not included in the Bible.',
+'The Archimedes Palimpsest: in the 1200s, a monk scraped an old book clean and reused the parchment for prayers. Underneath were lost works of Archimedes. Between 1998 and 2008, scientists used X-rays and special light to read the hidden text.',
+'When Vesuvius erupted in 79 CE, it carbonised a whole library at Herculaneum. The scrolls are too fragile to unroll. In 2023, the Vesuvius Challenge used X-ray scans and AI to read words from inside a sealed scroll for the first time – the first word recovered was "purple".'],
+['Dead Sea Scrolls found 1947.','Nag Hammadi library found 1945.','Burnt Herculaneum scrolls are being read with AI (2023).'],
+[['What is a palimpsest?',['A manuscript scraped clean and written over','A type of scroll box','A Greek theatre','A spy code'],'The older writing can sometimes be recovered.'],
+ ['How were sealed Herculaneum scrolls read in 2023?',['X-ray scans and AI','Unrolling them by hand','Soaking them in water','They were not'],'The Vesuvius Challenge offered prizes to decode them.']]);
+L('Strange money','Stones, shells and sticks',[
+'On the island of Yap in the Pacific, money took the form of huge stone discs called rai – some taller than a person, carved from limestone brought by canoe from Palau. They were rarely moved: everyone simply knew who owned which stone. One stone sank to the sea floor during transport, but because everyone agreed it existed, it still counted as wealth. Money is really an agreement.',
+'Cowrie shells were used as money across Africa, India and China for thousands of years – the Chinese character for money and value is based on a picture of a shell.',
+'In England, the government recorded taxes on wooden tally sticks: notches cut into a stick that was split in two, so each side kept half and the halves had to match. They were used until 1826. In 1834, burning a huge pile of old tally sticks in a furnace set fire to the Houses of Parliament.',
+'"Salary" comes from the Latin word for salt (sal), but the popular story that Roman soldiers were paid in salt is probably a myth.'],
+['Yap stone money works by shared agreement about who owns what.','Tally sticks were used for English tax until 1826 – and burned down Parliament in 1834.','The Chinese character for money is based on a shell.'],
+[['Why could a rai stone at the bottom of the sea still count as money on Yap?',['Everyone agreed who owned it','It was insured','It floated back','It was made of gold'],'Ownership, not location, mattered.'],
+ ['What did burning old tally sticks cause in 1834?',['A fire that destroyed the Houses of Parliament','A new currency','A war','A famine'],'The furnace overheated and the building caught fire.']]);
+L('The dark side of war and spying','Rome to Byzantium',[
+'Decimation was a Roman army punishment for mutiny or cowardice: the unit was divided into groups of ten, lots were drawn, and the nine others had to kill the one chosen. The word now just means "destroy a large part", but originally it was exactly one in ten.',
+'Mithridates VI, king of Pontus (died 63 BCE), was so afraid of being poisoned that he took small doses of poisons to build up immunity. The practice is still called mithridatism.',
+'In 218 BCE, Hannibal of Carthage crossed the Alps into Italy with an army that included around 37 war elephants. Most of the elephants died soon after, but the march itself shocked Rome.',
+'The Byzantine historian Procopius wrote official histories praising Emperor Justinian – and at the same time a "Secret History" full of gossip and attacks on Justinian and his wife Theodora, which was only published centuries after his death.'],
+['Decimation: one in ten killed as punishment.','Mithridatism: building immunity to poison with small doses.','Procopius wrote both official praise and a scandalous "Secret History".'],
+[['What did "decimation" originally mean?',['Killing one in every ten soldiers as punishment','Destroying a whole city','Dividing land into tenths','A tax of 10%'],'A rare but terrifying Roman punishment.'],
+ ['What is mithridatism?',['Building immunity to poison with small doses','A type of spy code','Worship of Mithras','A battle tactic'],'Named after King Mithridates VI of Pontus.']]);
+L('Lost cities','c. 7100 BCE – 1350 CE',[
+'Çatalhöyük in Turkey (about 7100–5700 BCE) was a town of several thousand people with no streets. Houses were packed wall to wall, and people walked across the roofs and climbed down ladders through holes into their homes. They buried their dead under the floors.',
+'Petra in Jordan was the capital of the Nabataeans, desert traders who carved buildings into rose-coloured rock. Their real genius was water: dams, cisterns and channels let a city thrive in the desert.',
+'Cahokia, near today\'s St. Louis in the USA, was the largest city north of Mexico around 1100 CE, with perhaps 10,000–20,000 people and huge earth mounds – the biggest, Monks Mound, has a larger base than the Great Pyramid.',
+'Many lost cities were not destroyed in one disaster but slowly abandoned because of drought, changing rivers, disease or shifting trade.'],
+['Çatalhöyük: no streets – entry through the roof.','Petra\'s secret was water engineering.','Cahokia\'s Monks Mound has a bigger base than the Great Pyramid.'],
+[['How did people enter their homes at Çatalhöyük?',['Through holes in the roof, by ladder','Through front doors on streets','By boat','Through tunnels'],'The town had no streets at all.'],
+ ['Where was Cahokia?',['Near St. Louis, USA','In Mexico City','In Peru','In Egypt'],'A major Mississippian culture city.']]);
+
+// "Did you know?" boxes for existing lessons
+const DYK={
+re1:['Your body can lose heat 25 times faster in cold water than in cold air – getting wet is more dangerous than being cold.'],
+re2:['Bananas, potatoes and maize were domesticated far from Europe – in New Guinea, the Andes and Mexico.','Ancient Egyptian wheat seeds from tombs do NOT sprout – the "mummy wheat" stories were hoaxes.'],
+re3:['Tutankhamun was buried with a dagger made from meteorite iron – before Egypt could smelt iron.'],
+re4:['Washing hands was pushed by the doctor Ignaz Semmelweis in 1847; colleagues mocked him, and he died in an asylum. He was right.'],
+re5:['A Roman water mill complex at Barbegal in France had 16 wheels and may have ground flour for 10,000+ people a day.'],
+re6:['The Bronze Age collapse is often linked to the mysterious "Sea Peoples" – but drought, earthquakes and broken trade routes probably all played a part.'],
+ci2:['The Sumerian King List claims early kings reigned for tens of thousands of years each.'],
+ci3:['Egyptian pyramid workers had medical care: skeletons show healed broken bones that were set properly.'],
+ci4:['Mohenjo-daro had a "Great Bath" – a waterproofed pool sealed with bitumen, possibly for ritual washing.'],
+ci5:['Aztec children – boys and girls – went to school, which was unusual in the world at that time.'],
+po3:['China used written civil service exams to choose officials for about 1,300 years (605–1905 CE).'],
+po4:['Athens chose many officials with a randomising machine called a kleroterion – a stone slab with slots and a tube of coloured balls.'],
+po5:['The Roman Senate never had a fixed building at first – it could meet in any temple consecrated for the purpose.'],
+wa2:['The Egyptian–Hittite treaty was sealed with a royal marriage: Ramses II married a Hittite princess.'],
+wa4:['A legionary carried about 30 kg of kit – Romans called them "Marius\'s mules".'],
+wa5:['Sun Tzu\'s book reached Europe in 1772 through a French Jesuit translation.'],
+sp1:['Ancient Assyrian kings received written intelligence reports from agents on the border with Urartu.'],
+sp3:['The Arthashastra even suggests using spies disguised as fortune-tellers to spread rumours.'],
+sp4:['The ancient Hebrew "Atbash" cipher swaps the first and last letters of the alphabet (A↔Z, B↔Y).'],
+rl1:['The Venus of Hohle Fels, a carved figurine from Germany, is at least 35,000 years old.'],
+rl3:['Zoroastrians traditionally left their dead on "towers of silence" for vultures, to keep earth and fire pure.'],
+rl5:['The Buddha, Confucius and possibly Laozi may have been alive at the same time, around 500 BCE.'],
+mo1:['Some of the earliest Mesopotamian tablets are IOUs for beer and barley.'],
+mo2:['Athens paid for its fleet that beat Persia at Salamis with a lucky silver strike at the Laurion mines.'],
+kn2:['The Rhind papyrus starts with a promise of "knowledge of all things, mysteries, all secrets".'],
+kn3:['Pythagoras\'s followers reportedly were forbidden to eat beans.'],
+kn5:['Paper money appeared in China in the 11th century CE – Marco Polo was amazed by it.']
+};
+
+// More guides: lesser-known skills
+G('g15','🧲','Make a compass with a needle','Navigation','The Chinese used magnetised needles floating on water to find direction. You can do the same in five minutes.','5 min',
+['A steel sewing needle or straightened paper clip','A magnet, or a silk/wool cloth','A leaf, cork slice or bottle cap','A bowl of still water'],
+['Stroke the needle with one end of a magnet about 50 times, always in the same direction, lifting it away at the end of each stroke. (No magnet? Rub it hard one way on silk or wool – weaker but can work.)',
+ 'Lay the needle on a small leaf, cork slice or bottle cap.',
+ 'Float it in the middle of a bowl of still water, away from metal and phones.',
+ 'The needle slowly turns and settles pointing north–south.',
+ 'Check which end is north using the sun: in the UK at midday, the sun is roughly south.',
+ 'Mark the north end with a pen so you remember next time.'],
+['Keep it away from steel, cars and electronics – they pull the needle.'],['compassNeedle']);
+G('g16','🪢','Make strong rope from plants','Materials','Cordage is one of humanity\'s oldest technologies – the oldest known piece of string (about 50,000 years old) was made by Neanderthals.','30 min',
+['Long fibres: dried grass, nettle stems, inner tree bark (lime/willow), or strips of cloth','Water to dampen them'],
+['Collect long, flexible fibres. Nettles: strip the leaves (with gloves), crush the stem and peel the outer fibres.',
+ 'Dampen the fibres so they are easy to twist.',
+ 'Take a bundle and fold it in half, unevenly so the joins come at different places.',
+ 'Hold the fold. Twist the top bundle away from you (clockwise), then lay it over the bottom bundle towards you.',
+ 'Now twist the new top bundle away from you and lay it over. Repeat: twist away, cross over.',
+ 'When a bundle gets thin, add new fibres by overlapping them into it before twisting.',
+ 'Two thin cords twisted the same way together make a much stronger rope.'],
+['Nettles sting – use gloves until the stems are crushed and dried.'],['cordage']);
+G('g17','🏺','Fire your own clay pots (pit firing)','Materials','People made pottery like this for over 15,000 years, long before kilns.','2 days',
+['Clay (dig it from a riverbank or buy it)','Sand or crushed old pottery ("grog")','A pit in the ground','Lots of dry wood and dung or sawdust'],
+['Dig clay, soak it in water, and remove stones and roots. Mix in about one part sand for every four parts clay so it does not crack.',
+ 'Roll the clay into long sausages and coil them up to make a pot. Smooth the coils together inside and out.',
+ 'Let the pot dry slowly in the shade for several days until completely dry and lighter in colour. Wet pots explode in fire.',
+ 'Warm the pots near a small fire for a few hours to drive off the last moisture.',
+ 'Put the pots in a shallow pit on a bed of sawdust or dry dung, then build a big wood fire over and around them.',
+ 'Keep the fire burning hot for several hours, then let it burn down and cool overnight before uncovering.',
+ 'Pit-fired pots hold dry food well. To hold water, polish them before firing or seal them with beeswax.'],
+['Pots can burst in the fire – stand well back.'],['potCoil']);
+G('g18','🧱','Make mud bricks','Building','Sun-dried mud brick built Jericho, Uruk and much of the ancient world. Some mud-brick buildings are thousands of years old.','1–2 weeks',
+['Clay-rich soil','Sand','Straw or dry grass','Water','A wooden mould (an open box, e.g. 30×15×10 cm)'],
+['Test your soil: squeeze a wet ball – it should hold its shape without being sticky. Add sand if too sticky, clay if too crumbly.',
+ 'Mix soil, a little sand and chopped straw with water by treading it with your feet until it is like thick dough.',
+ 'Wet the mould, place it on flat ground scattered with sand, and press the mud in firmly, filling corners.',
+ 'Scrape the top flat and lift the mould straight up. Make the next brick beside it.',
+ 'Let bricks dry in the sun for 2–3 days, then stand them on edge to dry for another week or more.',
+ 'Build on a stone base so rain splash does not wash the bottom row away, and give walls a roof overhang.'],
+['Mud brick is weak in earthquakes and must be kept dry.'],[]);
+
+Object.assign(DG,{
+compassNeedle:SV(320,180,`<ellipse cx="160" cy="110" rx="130" ry="55" fill="#cfe5fb" stroke="${BLUE}" stroke-width="2"/><ellipse cx="160" cy="105" rx="40" ry="12" fill="#5aa35a"/>
+<line x1="95" y1="100" x2="225" y2="108" stroke="#555" stroke-width="4"/><polygon points="225,108 212,100 212,114" fill="${RED}"/>${tx(230,95,'N','font-weight="700" fill="'+RED+'"')}${tx(65,95,'S','font-weight="700"')}
+${tx(20,20,'Magnetised needle on a leaf, floating on water')}`,'A floating needle compass'),
+cordage:SV(370,160,`<path d="M20 60 Q80 40 140 60 T260 60 T310 60" stroke="${BRN}" stroke-width="10" fill="none"/><path d="M20 80 Q80 100 140 80 T260 80 T310 80" stroke="#c9a26b" stroke-width="10" fill="none"/>
+${[50,110,170,230,290].map(x=>`<path d="M${x} 52 l-20 36" stroke="${INK}" stroke-width="2"/>`).join('')}${tx(20,130,'Twist each strand AWAY, then cross it TOWARDS you')}${tx(20,150,'– the opposite twists lock together')}`,'Reverse-wrap cordage'),
+potCoil:SV(350,190,`${[0,1,2,3,4,5].map(i=>`<ellipse cx="160" cy="${160-i*20}" rx="${70+i*6}" ry="12" fill="#c98a5a" stroke="${BRN}"/>`).join('')}<ellipse cx="160" cy="165" rx="70" ry="10" fill="#b0754a"/>
+${tx(20,25,'Coil sausages of clay, then smooth them together')}`,'Coil pot')
+});
+LG.hd4=[];
+
+// Rebuild from zero – the full manual (original text, general knowledge)
+ADD('re');
+L('The grace period: what to save first','The first weeks and months',[
+'After a collapse, survivors would not start from nothing: shops, warehouses and homes would still be full of useful things. Experts call this the "grace period" – a window of time before stored supplies run out or rot. The smartest move is to use it to learn and rebuild skills, not just to consume.',
+'Things decay at very different speeds. Fresh food spoils in days. Petrol goes stale in months to about a year (it loses its light parts and forms gum). Many medicines slowly lose strength after their expiry date, though some last years longer. Tinned food can last years. Seeds stay alive for a few years if kept cool and dry. Metal tools, glass, books and salt last almost forever.',
+'Priorities to salvage: seeds of food crops, hand tools, cooking pots, needles and thread, knives, rope, salt, medical supplies, matches and lighters, bicycles, and above all books – especially practical ones on farming, medicine, chemistry and engineering.',
+'The real long-term danger is losing skills. Within one generation, if no one practises farming, metalworking or medicine, the knowledge in books becomes very hard to use. So the priority is: keep people alive, then keep knowledge alive by practising it.'],
+['Stored supplies buy time – use it to restart skills.','Petrol goes stale within about a year; seeds last a few years; metal and books last much longer.','Top salvage: seeds, hand tools, salt, medicine, practical books.'],
+[['Why is it called the "grace period"?',['Stored supplies buy time before they run out or rot','Everyone is polite','It is a religious festival','The weather is good'],'It is a window to rebuild skills.'],
+ ['Which lasts the shortest time in storage?',['Petrol','Salt','Steel tools','Glass'],'Untreated petrol degrades in months to about a year.']]);
+L('Soil: feeding the plants that feed you','Farming science',[
+'Plants need three main nutrients: nitrogen (N) for leaves, phosphorus (P) for roots and seeds, and potassium (K) for overall health. Modern fertiliser bags are labelled N-P-K. Without them, harvests shrink year after year.',
+'You can get them back without factories. Nitrogen: grow beans, peas or clover, whose roots host bacteria that pull nitrogen from the air, and add manure. Phosphorus: crushed or burnt bone (bone meal). Potassium: wood ash (the word "potash" comes from boiling ash in pots).',
+'Composting turns kitchen waste, leaves and manure into rich soil. A good heap mixes "green" (fresh, wet, nitrogen-rich) and "brown" (dry, carbon-rich like straw and leaves) material, is kept damp, and is turned so air gets in. A hot heap kills many weed seeds and germs.',
+'Human waste is also fertiliser ("night soil") and was used for centuries in China and Japan – but it carries dangerous germs. It must be composted for a long time (often a year or more) before use on food crops.',
+'The Haber–Bosch process (1909–1913), which makes fertiliser from nitrogen in the air, now helps feed about half of humanity. Without it, farming would need many more people and much more land.'],
+['N-P-K: nitrogen, phosphorus, potassium.','Beans + manure (N), bone meal (P), wood ash (K).','Haber–Bosch fertiliser helps feed about half the world today.'],
+[['Which natural material is a good source of potassium?',['Wood ash','Bone meal','Sand','Salt'],'"Potash" literally comes from ash in pots.'],
+ ['Why must human waste be composted for a long time before use?',['It carries dangerous germs','It is too dry','It smells sweet','It has no nutrients'],'Long, hot composting kills most pathogens.']]);
+L('Clothes: fibres, spinning and weaving','The textile revolution',[
+'After food and shelter, people need clothing. Fibres come from animals (wool, silk, leather) and plants (flax becomes linen; cotton; hemp; nettle).',
+'Turning fibre into cloth takes three steps. First, clean and comb the fibres so they lie in one direction. Second, spin them: twisting fibres together makes a long, strong thread. For most of history this was done with a drop spindle – a stick with a weight (whorl) that spins as it hangs. Third, weave: threads running lengthwise (the warp) are held tight on a loom, and a crosswise thread (the weft) is passed over and under them.',
+'Spinning was so slow that, before machines, it could take several spinners to keep one weaver busy. That is why spinning machines (the spinning jenny, 1760s) and power looms kicked off the Industrial Revolution in Britain.',
+'Leather is made by tanning skins: soaking them in water with tannins from oak bark or other plants for weeks to months, which stops them rotting and makes them flexible.'],
+['Clean → spin → weave.','Drop spindles made thread for thousands of years.','Tanning with bark tannins turns skin into leather.'],
+[['In weaving, what is the "warp"?',['The lengthwise threads held tight on the loom','The thread passed across','A type of wool','The finished cloth'],'The weft goes over and under the warp.'],
+ ['Why did spinning machines start the Industrial Revolution?',['Hand-spinning was the slowest step in making cloth','People hated weaving','Wool ran out','Looms were banned'],'Mechanised spinning multiplied output.']]);
+L('Lime, mortar and glass','Building materials from rocks',[
+'Lime is one of the most useful materials a rebuilding society can make. Heat limestone or chalk (calcium carbonate) in a hot kiln, around 900 °C, and it gives off carbon dioxide and becomes quicklime. Add water and it hisses, heats up and crumbles into slaked lime.',
+'Mixed with sand and water, slaked lime makes mortar and plaster. As it dries, it slowly absorbs carbon dioxide from the air and turns back into limestone – it literally becomes rock again. This is the "lime cycle". Lime also makes whitewash (a cheap, germ-killing paint), helps tan leather, purifies water and improves acidic soils.',
+'Add volcanic ash or crushed fired brick to lime and you get a mortar that sets even under water – the secret of Roman harbours.',
+'Glass is made by melting sand (silica) with soda (sodium carbonate, from plant ash or seaweed ash) and lime at very high temperatures – roughly 1,400 °C or more. Glass gives windows, bottles, lenses for spectacles and microscopes, and laboratory equipment – the tools of science itself.'],
+['Limestone + heat → quicklime; + water → slaked lime; + air → limestone again.','Lime makes mortar, plaster, whitewash and improves soil.','Glass = sand + soda + lime, melted very hot.'],
+[['What happens when quicklime is mixed with water?',['It heats up and becomes slaked lime','It turns into glass','It explodes into gold','Nothing'],'The reaction gives off a lot of heat – handle with care.'],
+ ['Why does lime mortar harden over time?',['It absorbs CO₂ from the air and turns back into limestone','It freezes','It dries into sand','It grows crystals of salt'],'This is called carbonation.']]);
+L('Chemistry from scratch','Alkalis, acids and alcohol',[
+'Much of industry rests on a few chemicals. Alkalis: lye (potassium hydroxide) from wood ash soaked in water, and soda ash (sodium carbonate) from burnt seaweed or salt-marsh plants. They make soap, glass and help bleach and dye cloth.',
+'Acids: vinegar (acetic acid) comes from letting alcohol go sour. The most important industrial acid, sulfuric acid, was made from the 1700s by burning sulfur and absorbing the fumes in water in lead chambers. It is used in fertilisers, batteries and countless processes.',
+'Alcohol (ethanol) comes from fermentation: yeast eats sugar and makes alcohol and carbon dioxide. Distillation – heating the liquid so alcohol boils first (78 °C, lower than water\'s 100 °C), then cooling the vapour back into liquid – concentrates it. Strong alcohol (about 70%) kills germs on skin and tools, works as a fuel, and is a solvent for extracting medicines from plants.',
+'Charcoal, salt, lime, lye, vinegar and alcohol – all makeable with simple equipment – unlock soap, glass, preserved food, disinfectant, mortar, leather and dyes.'],
+['Lye and soda ash come from plant ash.','Fermentation makes alcohol; distillation concentrates it (ethanol boils at 78 °C).','About 70% alcohol is an effective disinfectant.'],
+[['Why does distillation separate alcohol from water?',['Alcohol boils at a lower temperature (78 °C)','Alcohol is heavier','Water evaporates first','They are magnetic'],'The vapour that comes off first is richer in alcohol.'],
+ ['What do yeasts make when they ferment sugar?',['Alcohol and carbon dioxide','Salt and water','Vinegar only','Oxygen'],'The same process makes bread rise.']]);
+L('Medicine: what you most need to know','Knowledge that saves millions',[
+'The single most valuable medical idea is germ theory: many diseases are caused by tiny living organisms that spread through dirty water, food, hands, coughs and insects. Once you know that, you boil water, wash hands, keep sewage away from wells, clean wounds and boil surgical tools.',
+'Childbirth used to kill many mothers through infection ("childbed fever"). Simply washing hands and keeping things clean cuts that risk dramatically.',
+'Vaccination began when Edward Jenner (1796) showed that infecting people with mild cowpox protected them against deadly smallpox. Smallpox was declared eradicated worldwide in 1980.',
+'Some medicines come straight from plants. Willow bark contains salicin, the natural ancestor of aspirin, used for pain and fever since ancient times. Cinchona tree bark gives quinine, which treats malaria. Penicillin, discovered by Alexander Fleming in 1928 from Penicillium mould, launched antibiotics – but producing it reliably in quantity is hard and needs careful lab work.',
+'Simple diagnosis tools matter too: a thermometer, and measuring pulse and breathing rate tell you a lot about how sick someone is.'],
+['Germ theory is the most life-saving idea in medicine.','Jenner\'s vaccine (1796) led to smallpox eradication (1980).','Willow bark → aspirin; cinchona → quinine; mould → penicillin.'],
+[['Which plant is the natural ancestor of aspirin?',['Willow bark','Cinchona','Poppy','Mint'],'It contains salicin.'],
+ ['Smallpox was declared eradicated in:',['1980','1796','1928','2001'],'The first human disease ever eliminated worldwide.']]);
+L('Power: from muscle to electricity','c. 3500 BCE – 1831 CE',[
+'Rebuilding energy is a ladder. First muscle (people, oxen, horses). Then water wheels and windmills turning millstones and pumps. Then heat engines – burning fuel to make steam that pushes a piston.',
+'Electricity seems advanced, but its basics are simple. In 1800, Alessandro Volta stacked discs of zinc and copper separated by cloth soaked in salt water and made the first battery – the voltaic pile. A lemon with a copper coin and a galvanised (zinc-coated) nail in it does the same on a tiny scale.',
+'In 1831, Michael Faraday showed that moving a magnet near a coil of wire makes electricity flow. Every power station and bicycle dynamo uses this idea: spin a coil near magnets (or magnets near a coil) and you get current. A water wheel or windmill turning a generator gives electric power.',
+'After a collapse, car alternators and electric motors (which work as generators when turned) could be salvaged from scrapyards and turned by wind or water – one of the quickest ways back to electric light, radio and battery charging.'],
+['Muscle → water and wind → heat engines → electricity.','Volta\'s pile (1800): zinc + copper + salt water = battery.','Faraday (1831): a moving magnet near a coil makes electricity.'],
+[['What did Faraday discover in 1831?',['A moving magnet near a coil makes electric current','The battery','Lightning is electricity','The light bulb'],'Electromagnetic induction – the basis of generators.'],
+ ['What was Volta\'s pile?',['The first battery','A water wheel','A pile of coal','A Roman road'],'Stacked zinc and copper discs with salty cloth between.']]);
+L('Moving things: wheels, roads and engines','From the wheel to wood gas',[
+'The wheel appeared around 3500 BCE in Mesopotamia and Europe – first, interestingly, for pottery, then for carts. But wheels need roads; in rough land, pack animals and boats were often better. Water transport was always the cheapest way to move heavy goods: one horse can pull far more on a canal barge than on a cart.',
+'A bicycle is one of the most efficient machines ever invented: a person on a bicycle uses less energy per kilometre than walking. After a collapse, bicycles and hand carts would be very valuable.',
+'Engines can run without petrol. In the Second World War, fuel shortages led hundreds of thousands of vehicles in Europe to run on "wood gas": heating wood or charcoal with little air in a metal canister (a gasifier) makes a flammable gas that can power an ordinary engine. Diesel engines can also run on filtered vegetable oil, or on biodiesel made from it.'],
+['Wheel: c. 3500 BCE – first for pottery, then carts.','Boats and canals move heavy goods most cheaply.','Wood gas powered many vehicles in WWII.'],
+[['Why were canals so important before railways?',['A horse can pull far more weight on water than on a road','Water is faster than trains','Boats need no people','Roads were illegal'],'Floating loads have very little friction.'],
+ ['What is "wood gas"?',['A flammable gas made by heating wood with little air, used to run engines','Gas from trees in a forest','A type of perfume','Steam'],'Made in a gasifier canister.']]);
+L('Communication: paper, print and radio','From papyrus to the airwaves',[
+'Making paper: beat plant fibres (old cotton or linen rags, hemp, or wood pulp) in water into a soupy pulp. Dip a fine mesh screen into the pulp, lift it out with a thin even layer, press out the water, and dry the sheet. This is essentially how paper was made from Cai Lun\'s time to the 1800s.',
+'Printing multiplies knowledge. Johannes Gutenberg\'s press (around 1450) combined movable metal type, oil-based ink and a screw press adapted from wine and olive presses. Within 50 years, millions of books were printed in Europe, spreading literacy, science and new ideas.',
+'Radio is surprisingly simple to receive. A "crystal radio" needs no battery: a long wire aerial, a coil, a crystal detector (originally the mineral galena with a fine wire touching it) and a high-impedance earpiece can pick up strong AM stations – powered only by the radio waves themselves. Simple spark-gap transmitters sent the first Morse-code radio messages around 1900.'],
+['Paper: pulp fibres, scoop on a screen, press, dry.','Gutenberg\'s press (c. 1450) spread literacy and science.','A crystal radio works with no battery at all.'],
+[['What did Gutenberg\'s press adapt from older machines?',['The screw press used for wine and olives','A water wheel','A loom','A plough'],'Combined with movable metal type and oil-based ink.'],
+ ['Where does a crystal radio get its power?',['From the radio waves themselves','A battery','Sunlight','A hand crank'],'That is why only strong stations can be heard.']]);
+L('Finding your place: latitude, longitude and time','Navigation science',[
+'Latitude (how far north or south you are) is easy to find: in the northern hemisphere, the angle of the North Star (Polaris) above the horizon equals your latitude. In London, Polaris sits about 51.5° up; at the equator it sits on the horizon; at the North Pole it is straight overhead.',
+'Longitude (east–west) is much harder, because the Earth spins 15° every hour. To know your longitude you need to know the time at a reference place (like Greenwich) and compare it with your local noon. Each hour of difference = 15°. For centuries sailors could not do this, and ships were wrecked.',
+'In the 1700s, the British government offered a huge prize. John Harrison, a self-taught carpenter and clockmaker, built marine chronometers accurate enough at sea – his H4 (1761) solved the problem.',
+'A simple quadrant (a quarter-circle with a plumb line) lets you measure the angle of the Sun or Polaris – the first step to mapping a rebuilt world.'],
+['Your latitude = the angle of Polaris above the horizon.','Longitude needs accurate time: 1 hour = 15°.','John Harrison\'s chronometer H4 (1761) solved longitude at sea.'],
+[['How can you find your latitude in the northern hemisphere?',['Measure the angle of Polaris above the horizon','Count the stars','Measure the Moon','Check the tide'],'In London it is about 51.5°.'],
+ ['Why was longitude so hard to find at sea?',['You needed a very accurate clock','The sea is salty','Compasses did not exist','Ships were too slow'],'The Earth turns 15° per hour.']]);
+L('The order of rebuilding','Putting it all together',[
+'Rebuilding is like a tech tree in a game: each skill unlocks the next. A sensible order: safe water and sanitation → food (farming, preservation) → fire and fuel (wood, charcoal) → shelter and building materials (clay, lime) → tools (stone, then metal) → clothing → basic chemistry (soap, alcohol, lye) → medicine based on germ theory → power (water and wind, then electricity) → communication (paper, printing, radio).',
+'Some things can be skipped. History took a winding route – for example, people used medicine based on wrong ideas for thousands of years. A rebuilding society that already knows germ theory, the scientific method, crop rotation and simple electricity can leapfrog many centuries.',
+'The most important "technologies" are not machines but ideas and institutions: writing and arithmetic, the scientific method, schools that teach the next generation, and rules people agree to live by. Without them, every other skill is lost again within a few generations.'],
+['Water → food → fire → shelter → tools → clothes → chemistry → medicine → power → communication.','Known ideas (germ theory, crop rotation) let you leapfrog centuries.','Writing, schools and the scientific method protect everything else.'],
+[['What should come first when rebuilding?',['Safe water and sanitation','Radio','Glass','Coins'],'Without water, nothing else matters.'],
+ ['Why could a rebuilding society go faster than history did?',['It can start with ideas like germ theory already known','It has more people','It has better weather','It does not need food'],'Knowledge lets you skip dead ends.']]);
+
+TL.push(['1761 CE','re','John Harrison\'s H4 chronometer solves longitude'],['1796 CE','re','Jenner\'s smallpox vaccine'],['1800 CE','re','Volta invents the battery'],['1831 CE','re','Faraday discovers electromagnetic induction'],['c. 1450 CE','kn','Gutenberg\'s printing press']);
+TL.sort((a,b)=>_yr(a[0])-_yr(b[0]));
+
+Object.assign(IMG,{re8:[],re9:['compost'],re10:['spindle'],re11:['limeCycle'],re12:['distill'],re13:[],re14:['voltaic','generator'],re15:[],re16:['paper'],re17:['latitude'],re18:['techTree']});
+Object.assign(LG,{re9:['g7','g19'],re10:['g16','g20'],re11:['g18','g21'],re12:['g9'],re13:['g10','g9'],re14:['g22'],re16:['g23'],re17:['g11','g15','g24'],re18:['g14']});
+
+G('g19','🍂','Make a compost heap','Food','Compost turns waste into the best free fertiliser there is.','6–12 months',
+['Space about 1 m × 1 m','"Greens": vegetable scraps, grass, fresh manure','"Browns": dry leaves, straw, cardboard, small twigs','Water, and a fork or stick to turn it'],
+['Pick a shady spot on bare soil so worms can get in.',
+ 'Start with a layer of twigs for air underneath.',
+ 'Add alternate layers of greens and browns, roughly equal amounts – more browns if it gets slimy or smelly.',
+ 'Keep it as damp as a wrung-out sponge.',
+ 'Turn it with a fork every few weeks to let air in – a well-fed heap gets warm inside.',
+ 'When it is dark, crumbly and smells like earth (usually 6–12 months), dig it into your beds.'],
+['Do not add meat, fish, dairy or pet/human waste to a home compost heap – they attract rats and spread germs.'],['compost']);
+G('g20','🧵','Spin thread with a drop spindle','Materials','A stick and a weight turn fluffy wool into thread – the way almost all thread was made for thousands of years.','Practice: 1 hour',
+['A stick about 30 cm long (a pencil or dowel)','A weight with a hole: a potato, an old CD with a cork, or a clay disc','Clean, combed wool or cotton','A starter string'],
+['Push the stick through the weight so it sits near the bottom – this is your spindle.',
+ 'Tie a starter string to the stick above the weight, wind it around, and make a loop over the top with a half-hitch.',
+ 'Overlap a few fibres from your wool with the end of the string.',
+ 'Spin the stick clockwise with a flick of your fingers and let it hang and turn.',
+ 'Pinch the fibres just above the twist with one hand; with the other, gently pull out a thin stream of wool ("drafting"), then let the twist run up into it.',
+ 'When the spindle nearly touches the floor, unhook it, wind the new thread onto the stick, re-hook and continue.',
+ 'Two threads twisted together the opposite way ("plying") make strong yarn.'],
+[],['spindle']);
+G('g21','⚪','Make lime whitewash','Building','Whitewash brightens rooms, disinfects walls and protects wood and stone. Farms and dairies used it for centuries.','1 day',
+['Hydrated (slaked) lime from a builders\' merchant, or lime putty','Salt','Water','Bucket and brush','Gloves and goggles'],
+['Put on gloves and goggles – lime is caustic.',
+ 'Mix about 2 parts lime with 1 part water to a smooth paste.',
+ 'Dissolve a handful of salt in warm water and stir it in – it helps the wash stick.',
+ 'Thin with water until it is like milk.',
+ 'Wet the wall first, then brush on a thin coat. It looks clear when wet and dries white.',
+ 'Apply 3–4 thin coats, a day apart. Thin coats last longer than thick ones.'],
+['Lime burns skin and eyes – rinse with lots of water if it splashes.','Never mix quicklime with water in a closed container – it boils violently.'],['limeCycle']);
+G('g22','🔋','Make a battery from coins and lemons','Power','The same idea as Volta\'s first battery in 1800 – two different metals and a salty or acidic liquid.','15 min',
+['4–6 lemons (or cups of strong salt water/vinegar)','Copper coins or copper wire','Galvanised (zinc-coated) nails or screws','Wires with crocodile clips','A small LED'],
+['Roll each lemon on the table to free the juice inside.',
+ 'Push one copper coin and one galvanised nail into each lemon, about 2 cm apart, not touching.',
+ 'Connect the nail of lemon 1 to the coin of lemon 2, nail of 2 to coin of 3, and so on in a chain (series).',
+ 'You now have one free coin at one end and one free nail at the other.',
+ 'Connect the free coin to the long leg of the LED and the free nail to the short leg.',
+ 'The LED should glow faintly – each lemon gives about 0.9 volts; adding more in series adds the voltage.'],
+['Do not eat the lemons afterwards – metal from the nails dissolves into them.'],['voltaic']);
+G('g23','📄','Make paper from scraps','Communication','How paper was made by hand for nearly 2,000 years.','1 day',
+['Scrap paper, egg boxes or plant fibre','A blender or a bucket and a heavy stick','A wooden frame with fine mesh (old net curtain stapled on)','A wide tub of water','Old towels or cloths, a sponge'],
+['Tear the scraps into small pieces and soak in water for a few hours.',
+ 'Blend or pound into a smooth, soupy pulp.',
+ 'Pour the pulp into a tub of water and stir.',
+ 'Slide the mesh frame into the tub, lift it out flat and level, letting water drain – a thin even layer stays on the mesh.',
+ 'Flip the frame onto a cloth and press firmly with a sponge to release the sheet ("couching").',
+ 'Cover with another cloth, press out more water, then dry flat for a day.'],
+[],['paper']);
+G('g24','📐','Find your latitude with the North Star','Navigation','Sailors used this for centuries. You only need a protractor and a clear night.','20 min',
+['A protractor (or card with angles marked)','A straw','String and a small weight (a nut or key)','Tape','A clear night, away from bright lights'],
+['Tape the straw along the flat edge of the protractor.',
+ 'Tie the string through the centre hole of the protractor and hang the weight so it swings freely – this is your quadrant.',
+ 'Find the Plough (Big Dipper). Follow the two "pointer" stars at the end of its pan to Polaris, a medium-bright star on its own.',
+ 'Look at Polaris through the straw.',
+ 'Pinch the string against the protractor and read the angle. Subtract that from 90° – the result is Polaris\'s height above the horizon.',
+ 'That number is your latitude. In southern England it should be about 50–52°.'],
+['Never look at the Sun through the straw.'],['latitude']);
+
+DG.compost=SV(420,200,`${[['#6b4a2b','Finished compost (bottom, after months)'],['#7fae5a','Greens: scraps, grass'],['#c9a26b','Browns: leaves, straw'],['#7fae5a','Greens'],['#c9a26b','Browns'],['#8b5a2b','Twigs for air']].reverse().map(([c,n],i)=>`<rect x="30" y="${25+i*27}" width="120" height="25" fill="${c}"/>${tx(160,42+i*27,n)}`).join('')}<rect x="28" y="23" width="124" height="164" fill="none" stroke="${INK}" stroke-width="2"/>${tx(10,15,'Layer greens and browns; keep damp; turn every few weeks')}`,'Compost heap layers');
+Object.assign(DG,{
+spindle:SV(360,230,`<line x1="160" y1="20" x2="160" y2="200" stroke="${BRN}" stroke-width="6"/><ellipse cx="160" cy="175" rx="45" ry="12" fill="#c98a5a" stroke="${BRN}"/>
+<path d="M160 20 Q190 -10 230 30 Q260 60 240 90" stroke="#bbb" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M160 22 L235 75" stroke="#d9d2c0" stroke-width="3"/>
+${tx(180,120,'Spin the stick, let it hang')}${tx(200,40,'Wool fibres')}${tx(30,180,'Whorl (weight)')}<path d="M100 200 q60 25 120 0" stroke="${ACC}" stroke-width="2" fill="none"/><text x="220" y="205" fill="${ACC}">↻</text>`,'Drop spindle'),
+limeCycle:SV(340,250,`${[[170,45,'🪨','Limestone','CaCO₃'],[290,170,'🔥','Quicklime','CaO'],[50,170,'💧','Slaked lime','Ca(OH)₂']].map(([x,y,e,n,f])=>`<circle cx="${x}" cy="${y}" r="38" fill="#fff" stroke="${ACC}" stroke-width="2"/><text x="${x}" y="${y+2}" font-size="24" text-anchor="middle">${e}</text><text x="${x}" y="${y+56}" font-size="12.5" text-anchor="middle" font-weight="700" fill="${INK}">${n}</text><text x="${x}" y="${y+71}" font-size="11" text-anchor="middle" fill="#3a3f47">${f}</text>`).join('')}
+<path d="M205 65 Q260 90 275 130" stroke="${RED}" stroke-width="3" fill="none" marker-end="url(#ar)"/>${tx(245,92,'heat 900 °C')}
+<path d="M250 180 L95 180" stroke="${BLUE}" stroke-width="3" fill="none" marker-end="url(#ar)"/>${tx(140,172,'+ water (hot!)')}
+<path d="M65 132 Q85 80 132 60" stroke="${GRN}" stroke-width="3" fill="none" marker-end="url(#ar)"/>${tx(10,92,'+ CO₂ from air')}${tx(10,108,'(mortar sets)')}`,'The lime cycle'),
+distill:SV(340,200,`<path d="M40 150 q0 -60 50 -60 q50 0 50 60 z" fill="#cfe5fb" stroke="${INK}" stroke-width="2"/><path d="M60 175 q30 -30 60 0" fill="${RED}" opacity=".8"/>
+<path d="M90 90 L90 60 L250 100" stroke="${INK}" stroke-width="6" fill="none"/><rect x="150" y="65" width="70" height="40" rx="6" fill="#dcebf7" stroke="${BLUE}" transform="rotate(14 185 85)"/>
+<path d="M250 100 L250 140" stroke="${INK}" stroke-width="4"/><path d="M235 150 h30 l-5 30 h-20z" fill="#fff" stroke="${INK}"/><path d="M250 140 v8" stroke="${BLUE}" stroke-width="3" stroke-dasharray="2 2"/>
+${tx(30,195,'Heat the wash')}${tx(150,55,'Cool the tube')}${tx(270,170,'Alcohol')}`,'Simple distillation'),
+voltaic:SV(320,220,`${[0,1,2,3,4,5].map(i=>`<rect x="110" y="${170-i*24}" width="100" height="8" fill="#b87333"/><rect x="110" y="${178-i*24}" width="100" height="6" fill="#e8e0c8"/><rect x="110" y="${184-i*24}" width="100" height="8" fill="#a9b2b8"/>`).join('')}
+${tx(220,182,'Zinc')}${tx(220,174,'')}${tx(220,165,'Salty cloth')}${tx(220,150,'Copper')}<path d="M110 50 q-60 0 -60 70 q0 70 60 70" stroke="${RED}" stroke-width="3" fill="none"/><circle cx="50" cy="120" r="12" fill="#f4c430" stroke="${INK}"/>${tx(10,20,'Copper | wet cloth | zinc – repeated – stacked')}`,'Volta\'s pile, the first battery'),
+generator:SV(320,180,`<rect x="40" y="60" width="70" height="60" fill="${RED}"/><rect x="110" y="60" width="70" height="60" fill="${BLUE}"/>${tx(65,95,'N','fill="#fff" font-weight="700"')}${tx(140,95,'S','fill="#fff" font-weight="700"')}
+${[0,1,2,3,4,5].map(i=>`<ellipse cx="${210+i*12}" cy="90" rx="8" ry="30" fill="none" stroke="#b87333" stroke-width="3"/>`).join('')}<path d="M210 120 v40 h80 v-40" stroke="#b87333" stroke-width="2" fill="none"/><circle cx="250" cy="160" r="10" fill="#f4c430" stroke="${INK}"/>
+<path d="M60 40 h80" stroke="${INK}" stroke-width="2" marker-end="url(#ar)"/>${tx(40,30,'Move the magnet in and out')}${tx(200,50,'Coil of wire')}`,'Faraday: a moving magnet makes current'),
+paper:SV(380,170,`${[['🧻','Pulp','beat fibres in water'],['🪟','Scoop','mesh frame'],['🧽','Press','squeeze out water'],['📄','Dry','flat for a day']].map(([e,n,d],i)=>`<rect x="${8+i*83}" y="20" width="76" height="110" rx="12" fill="#fff" stroke="${ACC}" stroke-width="2"/><text x="${46+i*83}" y="65" font-size="30" text-anchor="middle">${e}</text><text x="${46+i*83}" y="92" font-size="12.5" text-anchor="middle" font-weight="700" fill="${INK}">${n}</text><text x="${46+i*83}" y="110" font-size="9.5" text-anchor="middle" fill="#3a3f47">${d}</text>`).join('')}${tx(10,158,'Same method from China (105 CE) to the 1800s')}`,'Hand papermaking'),
+latitude:SV(340,220,`<line x1="20" y1="190" x2="320" y2="190" stroke="${INK}" stroke-width="2"/><circle cx="60" cy="190" r="6" fill="${INK}"/><line x1="60" y1="190" x2="290" y2="40" stroke="${ACC}" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="290" y="38" font-size="22">⭐</text>${tx(240,25,'Polaris')}<path d="M130 190 A70 70 0 0 0 119 152" stroke="${RED}" stroke-width="3" fill="none"/>${tx(135,175,'angle = your latitude','fill="'+RED+'" font-weight="700"')}${tx(20,212,'Horizon')}`,'Polaris angle = latitude'),
+techTree:SV(340,250,`${[['💧','Water'],['🌾','Food'],['🔥','Fire'],['🏠','Shelter'],['🔨','Tools'],['🧵','Clothes'],['⚗️','Chemistry'],['🩺','Medicine'],['⚡','Power'],['📻','Comms']].map(([e,n],i)=>{const x=20+(i%5)*64,y=30+Math.floor(i/5)*110;return`<circle cx="${x+22}" cy="${y+22}" r="24" fill="#fff" stroke="${ACC}" stroke-width="2"/><text x="${x+22}" y="${y+31}" font-size="22" text-anchor="middle">${e}</text><text x="${x+22}" y="${y+64}" font-size="11.5" text-anchor="middle" font-weight="700" fill="${INK}">${n}</text>${i%5<4?`<path d="M${x+48} ${y+22} h12" stroke="${ACC}" stroke-width="3" marker-end="url(#ar)"/>`:''}`}).join('')}
+<path d="M300 100 q20 30 -20 40 L50 140 q-30 0 -20 20" stroke="${ACC}" stroke-width="2" fill="none" stroke-dasharray="5 4"/>${tx(20,240,'Each skill unlocks the next')}`,'The order of rebuilding')
+});
+
 // YIL Origins app
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -823,6 +1161,7 @@ function lessonV(l){const t=l.tp,nx=t.ls[l.n+1],pv=t.ls[l.n-1];
  <article class="card les"><div class="era">${t.i} ${esc(t.n)} · ${esc(l.era)}</div><h2>${esc(l.t)}</h2>${l.body.map(p=>`<p>${esc(p)}</p>`).join('')}
  ${(IMG[l.id]||[]).map(k=>DG[k]||'').join('')}
  <div class="key"><b>🔑 Remember</b><ul>${l.key.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
+ ${(DYK[l.id]||[]).length?`<div class="dyk"><b>🤫 Did you know?</b>${DYK[l.id].map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}
  <div class="row"><button class="btn" data-sv="${l.id}">${st.saved[l.id]?'★ Saved':'☆ Save'}</button><button class="btn ${st.read[l.id]?'':'pri'}" data-rd="${l.id}">${st.read[l.id]?'✓ Read':'Mark as read'}</button></div></article>
  ${(LG[l.id]||[]).length?`<section class="card"><h2>🛠️ Try it yourself</h2><p class="help">Step-by-step guides for this lesson:</p>${LG[l.id].map(id=>grow(GUIDES.find(g=>g.id===id))).join('')}</section>`:''}
  <section class="card"><h2>❓ Check yourself</h2>${l.q.map((q,i)=>miniQ(l,q,i)).join('')}</section>
