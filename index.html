@@ -65,6 +65,15 @@ nav button span{font-size:22px}nav button.on{color:var(--c2)}
 .msg.me{align-self:flex-end;background:var(--c);color:#fff;border-bottom-right-radius:4px}.msg.ai{align-self:flex-start;background:var(--bg);border-bottom-left-radius:4px}.msg.typing{opacity:.6}
 .refs{display:flex;flex-direction:column;gap:4px;margin-top:8px}.ref{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;text-align:left;font:600 14px system-ui;cursor:pointer}
 .exs{display:flex;flex-wrap:wrap;gap:6px}.askrow{display:flex;gap:8px;margin-top:6px}.askrow input{flex:1;margin:0}
+
+.lvcard{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.lvtop{display:flex;align-items:center;gap:12px;margin-bottom:8px}.lvtop>div{flex:1}.lvtop .go{color:var(--mute);font-size:24px}
+.lvbadge{width:42px;height:42px;border-radius:50%;background:var(--c2);color:#fff;display:flex;align-items:center;justify-content:center;font:800 20px system-ui}
+.lvbig{width:76px;height:76px;margin:0 auto 6px;border-radius:50%;background:var(--c2);color:#fff;display:flex;align-items:center;justify-content:center;font:800 36px system-ui}
+.duebar{margin-top:10px;background:color-mix(in srgb,var(--c2) 15%,transparent);border-radius:10px;padding:8px 10px;font-weight:600}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:8px 0}.stats3 b{display:block;font-size:24px}.stats3 span{font-size:13px;color:var(--mute)}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bdg{border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;opacity:.35;filter:grayscale(1)}.bdg.on{opacity:1;filter:none;border-color:var(--c2)}.bdg span{font-size:26px;display:block}.bdg b{font-size:12px;line-height:1.2;display:block;margin-top:4px}
+.trow{display:flex;justify-content:space-between;margin-top:10px;font-size:15px}
+a.btn{text-decoration:none;text-align:center}
 </style></head>
 <body><header><img src="icon-192.png" alt=""><h1>YIL Origins</h1></header>
 <main id="view"></main><nav><button data-tab="home"><span>🏠</span>Home</button><button data-tab="learn"><span>📚</span>Learn</button><button data-tab="guides"><span>🛠️</span>Guides</button><button data-tab="ask"><span>💬</span>Ask</button><button data-tab="quiz"><span>❓</span>Quiz</button></nav><div id="toast" role="status"></div>
@@ -2313,6 +2322,48 @@ L('Sankara, Rodney and Diop: rethinking Africa','1950s – 1987',[
 TL.push(['1730s CE','bk','Queen Nanny\'s Maroons win a treaty in Jamaica'],['1845 CE','bk','Frederick Douglass publishes his Narrative'],['1903 CE','bk','Du Bois\'s The Souls of Black Folk'],['1914 CE','bk','Marcus Garvey founds the UNIA'],['1955 CE','bk','Montgomery Bus Boycott begins'],['1961 CE','bk','Fanon\'s The Wretched of the Earth; Lumumba murdered'],['1963 CE','bk','"I Have a Dream" speech'],['1977 CE','bk','Steve Biko dies in police custody'],['1983 CE','bk','Sankara comes to power in Burkina Faso']);
 TL.sort((a,b)=>_yr2(a[0])-_yr2(b[0]));
 
+// Smart review (spaced repetition), XP, levels, badges, daily reminder
+const SR_INT=[1,3,7,30,90];
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function srMark(qid,ok){st.sr=st.sr||{};const c=st.sr[qid]||{b:-1};if(ok){c.b=Math.min(c.b+1,SR_INT.length);c.due=c.b>=SR_INT.length?null:addDays(SR_INT[c.b])}else{c.b=0;c.due=addDays(1)}st.sr[qid]=c}
+function srDue(){const t=today(),out=[];Object.entries(st.sr||{}).forEach(([k,v])=>{if(v.due&&v.due<=t)out.push(k)});return out}
+function qById(qid){const i=qid.lastIndexOf('-'),l=byId(qid.slice(0,i));return l?{l,q:l.q[+qid.slice(i+1)],id:qid}:null}
+function srMastered(){return Object.values(st.sr||{}).filter(v=>v.b>=3).length}
+// XP & levels
+const LVLN={en:['Apprentice','Scribe','Scholar','Sage','Philosopher','Master','Elder','Keeper of Knowledge'],es:['Aprendiz','Escriba','Erudito','Sabio','Filósofo','Maestro','Anciano','Guardián del Saber']};
+const LVLX=[0,150,400,800,1400,2200,3300,5000];
+function xp(n,why){st.xp=(st.xp||0)+n;const lv=level();if(lv.i>(st.lvl||0)){st.lvl=lv.i;setTimeout(()=>toast((LANG==='es'?'🎉 ¡Nuevo nivel: ':'🎉 Level up: ')+lv.name+'!'),900)}checkBadges()}
+function level(){const x=st.xp||0;let i=0;LVLX.forEach((v,k)=>{if(x>=v)i=k});const nx=LVLX[i+1];return{i,name:LVLN[LANG==='es'?'es':'en'][i],x,next:nx,pct:nx?Math.round((x-LVLX[i])/(nx-LVLX[i])*100):100}}
+// badges
+const BDG=[
+['first','🌱','First lesson','Primera lección',S=>S.read>=1],['r10','📖','10 lessons','10 lecciones',S=>S.read>=10],['r50','📚','50 lessons','50 lecciones',S=>S.read>=50],['r100','🏛️','100 lessons','100 lecciones',S=>S.read>=100],['rall','👑','Every lesson','Todas las lecciones',S=>S.read>=ALL.length],
+['topic','🎯','A whole topic','Un tema completo',S=>S.topics>=1],['t5','🗺️','5 topics complete','5 temas completos',S=>S.topics>=5],
+['g1','🛠️','First skill learned','Primera habilidad',S=>S.guides>=1],['g10','🧰','10 skills learned','10 habilidades',S=>S.guides>=10],
+['s7','🔥','7-day streak','7 días seguidos',S=>S.streak>=7],['s30','☄️','30-day streak','30 días seguidos',S=>S.streak>=30],
+['perfect','💯','Perfect quiz (10/10)','Test perfecto (10/10)',S=>S.perfect],['m25','🧠','25 questions mastered','25 preguntas dominadas',S=>S.mastered>=25],['m100','🦉','100 questions mastered','100 preguntas dominadas',S=>S.mastered>=100],
+['af','🌍','Africa: the real story','África: la historia real',S=>S.done.af],['re','🔥','Ready to rebuild','Listo para reconstruir',S=>S.done.re],['ask','💬','Asked a question','Hiciste una pregunta',S=>S.asked]];
+function bstats(){const done={};TOPICS.forEach(t=>done[t.id]=t.ls.every(l=>st.read[l.id]));return{read:Object.keys(st.read).length,topics:Object.values(done).filter(Boolean).length,done,guides:Object.keys(st.gdone||{}).length,streak:st.streak.n,perfect:!!st.perfect,mastered:srMastered(),asked:!!st.asked}}
+function checkBadges(){st.badges=st.badges||{};const S=bstats();BDG.forEach(b=>{if(!st.badges[b[0]]&&b[4](S)){st.badges[b[0]]=today();setTimeout(()=>toast('🏅 '+(LANG==='es'?b[3]:b[2])),1600)}})}
+// views
+function levelCard(){const lv=level(),es=LANG==='es',due=srDue().length;
+ return`<button class="card lvcard" data-tab="prog"><div class="lvtop"><span class="lvbadge">${lv.i+1}</span><div><b>${esc(lv.name)}</b><span class="sub">${lv.x} XP${lv.next?' · '+(lv.next-lv.x)+(es?' para el siguiente nivel':' to next level'):''}</span></div><span class="go">›</span></div><span class="pbar"><i style="width:${lv.pct}%"></i></span>${due?`<div class="duebar">🔁 ${due} ${es?'preguntas para repasar hoy':'questions to review today'}</div>`:''}</button>`}
+function progV(){const es=LANG==='es',lv=level(),S=bstats(),due=srDue().length,tracked=Object.keys(st.sr||{}).length;
+ return`<button class="btn ghost" data-tab="home">‹ ${es?'Inicio':'Home'}</button>
+ <section class="card center"><div class="lvbig">${lv.i+1}</div><h2>${esc(lv.name)}</h2><p class="help">${lv.x} XP${lv.next?' · '+(lv.next-lv.x)+(es?' XP para el nivel ':' XP to level ')+(lv.i+2):''}</p><span class="pbar"><i style="width:${lv.pct}%"></i></span>
+ <p class="help" style="margin-top:10px">${es?'Ganas XP: lección leída +10 · respuesta correcta +5 · habilidad aprendida +20 · repaso completado +15':'Earn XP: lesson read +10 · correct answer +5 · skill learned +20 · review finished +15'}</p></section>
+ <section class="card"><h2>🔁 ${es?'Repaso inteligente':'Smart review'}</h2><p class="help">${es?'Las preguntas que respondes vuelven a los 1, 3, 7, 30 y 90 días; si fallas, vuelven mañana. Así se fija en la memoria a largo plazo.':'Questions you answer come back after 1, 3, 7, 30 and 90 days; miss one and it returns tomorrow. This is how things move into long-term memory.'}</p>
+ <div class="stats3"><div><b>${due}</b><span>${es?'para hoy':'due today'}</span></div><div><b>${tracked}</b><span>${es?'en seguimiento':'tracked'}</span></div><div><b>${S.mastered}</b><span>${es?'dominadas':'mastered'}</span></div></div>
+ <button class="btn pri wide" data-go="review" ${due?'':'disabled'}>${due?(es?`Repasar ${Math.min(due,15)} preguntas`:`Review ${Math.min(due,15)} questions`):(es?'Nada pendiente hoy 👍':'Nothing due today 👍')}</button></section>
+ <section class="card"><h2>🏅 ${es?'Insignias':'Badges'} (${Object.keys(st.badges||{}).length}/${BDG.length})</h2><div class="bgrid">${BDG.map(b=>{const got=(st.badges||{})[b[0]];return`<div class="bdg ${got?'on':''}"><span>${b[1]}</span><b>${esc(es?b[3]:b[2])}</b></div>`}).join('')}</div></section>
+ <section class="card"><h2>⏰ ${es?'Recordatorio diario':'Daily reminder'}</h2><p class="help">${es?'Pon un aviso diario en el calendario del móvil para tu lección del día. Funciona aunque la app esté cerrada.':'Add a daily alert to your phone calendar for your lesson of the day. It works even when the app is closed.'}</p>
+ <label>${es?'Hora':'Time'}<select id="rtime">${[7,8,9,12,13,18,19,20,21,22].map(h=>`<option value="${h}" ${(st.rtime||20)===h?'selected':''}>${String(h).padStart(2,'0')}:00</option>`).join('')}</select></label>
+ <div class="row" style="margin-top:10px"><a class="btn pri" target="_blank" rel="noopener" href="ics/origins-${String(st.rtime||20).padStart(2,'0')}00.ics">📱 iPhone / ${es?'archivo':'file'}</a><a class="btn" target="_blank" rel="noopener" href="${gcalOrigins(st.rtime||20)}">🤖 Google ${es?'Calendar':'Calendar'}</a></div></section>
+ <section class="card"><h2>📈 ${es?'Por temas':'By topic'}</h2>${TOPICS.map(t=>{const r=t.ls.filter(l=>st.read[l.id]).length;return`<div class="trow"><span>${t.i} ${esc(t.n)}</span><b>${r}/${t.ls.length}</b></div><span class="pbar"><i style="width:${r/t.ls.length*100}%"></i></span>`}).join('')}</section>`}
+function gcalOrigins(h){const d=new Date(),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'),hh=String(h).padStart(2,'0');
+ return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(LANG==='es'?'📖 YIL Origins: lección del día':'📖 YIL Origins: lesson of the day')+'&details='+encodeURIComponent('https://stevenmitogo-nana.github.io/yil-origins/')+'&dates='+ds+'T'+hh+'0000/'+ds+'T'+hh+'1500&ctz=Europe/London&recur='+encodeURIComponent('RRULE:FREQ=DAILY')}
+function startReview(){const ids=shuffle(srDue()).slice(0,15),qs=ids.map(qById).filter(Boolean).map(x=>({q:x.q[0],o:shuffle(x.q[1]),c:x.q[1][0],e:x.q[2],l:x.l,id:x.id}));if(!qs.length)return;Qz={topic:null,review:true,qs,i:0,a:Array(qs.length).fill(null),done:false};tab='quiz';render()}
+document.addEventListener('change',e=>{if(e.target.id==='rtime'){st.rtime=+e.target.value;save();render()}});
+
 // "Ask" tab: offline search of the app's lessons + optional AI answers (Claude API key, shared with YIL Electrical)
 const AIK='yil-ai-key';
 const getKey=()=>{try{return localStorage.getItem(AIK)||''}catch(e){return''}};
@@ -2346,7 +2397,7 @@ function askV(){const es=LANG==='es',k=getKey();
  <section class="card"><button class="btn ghost wide" data-go="keytog">🔑 ${k?(es?'Clave de IA guardada – cambiar':'AI key saved – change'):(es?'Añadir clave de IA (opcional)':'Add AI key (optional)')}</button>
  ${keyOpen?`<p class="help">${es?'Usa una clave de la API de Anthropic (console.anthropic.com). Cada pregunta cuesta unos céntimos de tu cuenta. La clave solo se guarda en este teléfono y es la misma que en YIL Electrical.':'Use an Anthropic API key (console.anthropic.com). Each question costs a fraction of a penny from your account. The key is stored only on this phone, and is shared with YIL Electrical.'}</p>
  <input id="akey" type="password" autocomplete="off" placeholder="sk-ant-..." value="${esc(k)}"><div class="row" style="margin-top:8px"><button class="btn pri" data-go="keysave">${es?'Guardar':'Save'}</button>${k?`<button class="btn" data-go="keydel">${es?'Quitar':'Remove'}</button>`:''}</div>`:''}</section>`}
-async function sendQ(q){q=(q||'').trim();if(!q||asking)return;chat.push({r:'me',t:q});asking=true;render();scrollChat();
+async function sendQ(q){q=(q||'').trim();if(!q||asking)return;st.asked=true;save();chat.push({r:'me',t:q});asking=true;render();scrollChat();
  try{const a=getKey()?await askAI(q):offlineAnswer(q);chat.push({r:'ai',t:a.t,ls:a.ls,gs:findGuides(q)})}catch(e){chat.push({r:'ai',t:'⚠️ '+e.message+'\n\n'+offlineAnswer(q).t,ls:findLessons(q,3)})}
  asking=false;render();scrollChat()}
 function scrollChat(){const f=document.getElementById('askf');if(f)f.scrollIntoView({block:'end'})}
@@ -2381,7 +2432,7 @@ function dayLesson(){const d=new Date(),k=Math.floor((d-new Date(d.getFullYear()
 let tab='home',view=null,tlf='all',Qz=null;
 
 function homeV(){const n=Object.keys(st.read).length,dl=dayLesson();
- return`<section class="card hero"><div><div class="big">${n}/${ALL.length}</div><div class="sub">lessons read</div></div><div><div class="big">${st.streak.n?'🔥 '+st.streak.n:'👋'}</div><div class="sub">${st.streak.n?'day streak':'start today'}</div></div><div><div class="big">${st.hist.length?Math.round(st.hist.slice(0,10).reduce((a,h)=>a+h.r/h.n,0)/Math.min(10,st.hist.length)*100)+'%':'–'}</div><div class="sub">quiz average</div></div></section>
+ return`${levelCard()}<section class="card hero"><div><div class="big">${n}/${ALL.length}</div><div class="sub">lessons read</div></div><div><div class="big">${st.streak.n?'🔥 '+st.streak.n:'👋'}</div><div class="sub">${st.streak.n?'day streak':'start today'}</div></div><div><div class="big">${st.hist.length?Math.round(st.hist.slice(0,10).reduce((a,h)=>a+h.r/h.n,0)/Math.min(10,st.hist.length)*100)+'%':'–'}</div><div class="sub">quiz average</div></div></section>
  <section class="card"><h2>📖 Today's lesson</h2><button class="lrow big" data-les="${dl.id}"><span class="li">${dl.tp.i}</span><span><b>${esc(dl.t)}</b><span class="sub">${esc(dl.tp.n)} · ${esc(dl.era)}</span></span><span class="go">›</span></button>
  <button class="btn pri wide" data-go="quiz10">⚡ Quick quiz – 10 mixed questions</button><div class="row"><button class="btn" data-tab="ask">💬 Ask a question</button><button class="btn" data-tab="time">🗓️ Timeline</button></div></section>
  <section class="card"><h2>Topics</h2><div class="tgrid">${TOPICS.map(topicTile).join('')}</div></section>
@@ -2416,9 +2467,9 @@ function tlV(){const L=TL.filter(x=>tlf==='all'||x[1]===tlf);
  <div class="chips"><button class="chip ${tlf==='all'?'on':''}" data-tlf="all">All</button>${TOPICS.map(t=>`<button class="chip ${tlf===t.id?'on':''}" data-tlf="${t.id}">${t.i} ${esc(t.n)}</button>`).join('')}</div></section>
  <section class="card tl">${L.map(x=>`<div class="tli"><span class="dot">${TP(x[1]).i}</span><div><b>${esc(x[0])}</b><span>${esc(x[2])}</span></div></div>`).join('')}</section>`}
 
-function startQuiz(topic){const pool=ALL.filter(l=>!topic||l.tp.id===topic).flatMap(l=>l.q.map(q=>({q,l})));const qs=shuffle(pool).slice(0,10).map(x=>({q:x.q[0],o:shuffle(x.q[1]),c:x.q[1][0],e:x.q[2],l:x.l}));
+function startQuiz(topic){const pool=ALL.filter(l=>!topic||l.tp.id===topic).flatMap(l=>l.q.map((q,i)=>({q,l,id:l.id+'-'+i})));const qs=shuffle(pool).slice(0,10).map(x=>({q:x.q[0],o:shuffle(x.q[1]),c:x.q[1][0],e:x.q[2],l:x.l,id:x.id}));
  Qz={topic,qs,i:0,a:Array(qs.length).fill(null),done:false};tab='quiz';render()}
-function quizV(){if(!Qz)return`<section class="card center"><h2>❓ Quiz</h2><p class="help">10 questions with explanations. Pick mixed or one topic.</p><button class="btn pri wide" data-go="quiz10">Mixed quiz</button></section>
+function quizV(){if(!Qz)return`${srDue().length?`<button class="btn pri wide" data-go="review">🔁 ${LANG==='es'?'Repaso inteligente':'Smart review'} (${srDue().length})</button>`:''}<section class="card center"><h2>❓ Quiz</h2><p class="help">10 questions with explanations. Pick mixed or one topic.</p><button class="btn pri wide" data-go="quiz10">Mixed quiz</button></section>
  <section class="card"><h2>By topic</h2>${TOPICS.map(t=>{const s=st.score[t.id];return`<button class="lrow" data-qt="${t.id}"><span class="li">${t.i}</span><span><b>${esc(t.n)}</b><span class="sub">${t.ls.length*2} questions${s!=null?` · best ${s}%`:''}</span></span><span class="go">›</span></button>`}).join('')}</section>`;
  if(Qz.done){const r=Qz.qs.filter((q,i)=>Qz.a[i]===q.c).length;return`<section class="card center"><h2>${r>=8?'🏆':r>=5?'👍':'📚'} ${r} / ${Qz.qs.length}</h2><p class="help">${r>=8?'Excellent!':r>=5?'Good – review the ones you missed.':'Keep reading – the lessons have all the answers.'}</p><button class="btn pri wide" data-go="again">Try another</button><button class="btn wide" data-go="qhome">Back to quizzes</button></section>
   ${Qz.qs.map((q,i)=>Qz.a[i]===q.c?'':`<section class="card"><p class="qn">${esc(q.q)}</p><p class="exp">✅ ${esc(q.c)} – ${esc(q.e)}</p><button class="btn ghost" data-les="${q.l.id}">Read: ${esc(q.l.t)} ›</button></section>`).join('')}`}
@@ -2449,33 +2500,35 @@ function shareV(){return`<section class="card center"><h2>Share YIL Origins</h2>
 
 function trUI(root){if(LANG!=='es')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const r=UI(n.nodeValue);if(r!=null)n.nodeValue=r}}
 function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
- $('view').innerHTML=tab==='home'?homeV():tab==='learn'?learnV():tab==='time'?tlV():tab==='quiz'?quizV():tab==='guides'?guidesV():tab==='ask'?askV():shareV();trUI($('view'));trUI(document.querySelector('nav'));scrollTo(0,0)}
+ $('view').innerHTML=tab==='home'?homeV():tab==='learn'?learnV():tab==='time'?tlV():tab==='quiz'?quizV():tab==='guides'?guidesV():tab==='ask'?askV():tab==='prog'?progV():shareV();trUI($('view'));trUI(document.querySelector('nav'));scrollTo(0,0)}
 function rerender(){const y=scrollY;render();scrollTo(0,y)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab){tab=d.tab;if(tab==='learn')view=null;if(tab==='guides')gview=null;if(tab==='quiz'&&Qz&&Qz.done)Qz=null;render();return}
  if(d.topic){tab='learn';view={topic:d.topic};render();return}
  if(d.les){tab='learn';view={topic:byId(d.les).tp.id,les:d.les};render();return}
- if(d.rd){if(st.read[d.rd])delete st.read[d.rd];else{st.read[d.rd]=today();bump();toast('✓ Marked as read')}save();rerender();return}
+ if(d.rd){if(st.read[d.rd])delete st.read[d.rd];else{st.read[d.rd]=today();bump();xp(10);toast('✓ Marked as read')}save();rerender();return}
  if(d.sv){if(st.saved[d.sv])delete st.saved[d.sv];else{st.saved[d.sv]=1;toast('★ Saved')}save();rerender();return}
- if(d.mq){mini[d.mq+'p']=+d.j;const l=byId(view.les);if(!st.read[l.id]&&l.q.every((q,i)=>mini[l.id+'-'+i+'p']!=null)){st.read[l.id]=today();bump();save();toast('✓ Lesson marked as read')}rerender();return}
+ if(d.mq){if(mini[d.mq+'p']!=null)return;mini[d.mq+'p']=+d.j;const l=byId(view.les),qi=+d.mq.slice(d.mq.lastIndexOf('-')+1),ok=mini[d.mq][+d.j]===l.q[qi][1][0];srMark(d.mq,ok);if(ok)xp(5);if(!st.read[l.id]&&l.q.every((q,i)=>mini[l.id+'-'+i+'p']!=null)){st.read[l.id]=today();bump();xp(10);toast('✓ Lesson marked as read')}save();rerender();return}
  if(d.tlf){tlf=d.tlf;rerender();return}
  if(d.gd){tab='guides';gview=d.gd;render();return}
  if(d.gs){st.gck=st.gck||{};const m=st.gck[d.gs]=st.gck[d.gs]||{};if(m[d.i])delete m[d.i];else m[d.i]=1;save();rerender();return}
  if(d.gr){if(st.gck)delete st.gck[d.gr];save();rerender();return}
- if(d.gdone){st.gdone=st.gdone||{};if(st.gdone[d.gdone])delete st.gdone[d.gdone];else{st.gdone[d.gdone]=today();bump();toast('✓ Skill learned')}save();rerender();return}
+ if(d.gdone){st.gdone=st.gdone||{};if(st.gdone[d.gdone])delete st.gdone[d.gdone];else{st.gdone[d.gdone]=today();bump();xp(20);toast('✓ Skill learned')}save();rerender();return}
  if(d.qt){startQuiz(d.qt);return}
- if(d.qa!=null){Qz.a[Qz.i]=d.qa;rerender();return}
+ if(d.qa!=null){if(Qz.a[Qz.i]!=null)return;Qz.a[Qz.i]=d.qa;const q=Qz.qs[Qz.i],ok=d.qa===q.c;srMark(q.id,ok);if(ok)xp(5);save();rerender();return}
  const g=d.go;if(!g)return;
  if(g==='gback'){gview=null;render()}
  else if(g==='sharev'){tab='share';render()}
  else if(g==='back'){view=view&&view.les?{topic:view.topic}:null;render()}
  else if(g==='quiz10')startQuiz(null);
- else if(g==='qnext'){if(Qz.i<Qz.qs.length-1){Qz.i++;render()}else{Qz.done=true;const r=Qz.qs.filter((q,i)=>Qz.a[i]===q.c).length;st.hist.unshift({d:today(),t:Qz.topic||'mix',n:Qz.qs.length,r});st.hist=st.hist.slice(0,100);if(Qz.topic){const p=Math.round(r/Qz.qs.length*100);st.score[Qz.topic]=Math.max(st.score[Qz.topic]||0,p)}bump();save();render()}}
- else if(g==='again')startQuiz(Qz.topic);
+ else if(g==='review')startReview();
+ else if(g==='qnext'){if(Qz.i<Qz.qs.length-1){Qz.i++;render()}else{Qz.done=true;const r=Qz.qs.filter((q,i)=>Qz.a[i]===q.c).length;if(r===10&&Qz.qs.length===10)st.perfect=true;if(Qz.review)xp(15);st.hist.unshift({d:today(),t:Qz.topic||'mix',n:Qz.qs.length,r});st.hist=st.hist.slice(0,100);if(Qz.topic){const p=Math.round(r/Qz.qs.length*100);st.score[Qz.topic]=Math.max(st.score[Qz.topic]||0,p)}bump();save();render()}}
+ else if(g==='again'){if(Qz.review)startReview();else startQuiz(Qz.topic)}
  else if(g==='qhome'){Qz=null;render()}
  else if(g==='reset'){if(d.sure){st=blank();save();render();toast('Progress reset')}else{d.sure=1;b.textContent='Tap again to reset everything'}}
  else if(g==='share'){navigator.share({title:'YIL Origins',url:'https://stevenmitogo-nana.github.io/yil-origins/'}).catch(()=>{})}});
 (function(){const h=document.querySelector('header');if(!h)return;const b=document.createElement('button');b.id='langb';b.textContent=LANG==='es'?'🇬🇧 EN':'🇪🇸 ES';b.onclick=()=>{try{localStorage.setItem('yil-origins-lang',LANG==='es'?'en':'es')}catch(e){}location.reload()};h.appendChild(b)})();
+try{checkBadges()}catch(e){}
 render();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//YIL Origins//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:yil-origins-daily-18@yil-origins
+DTSTAMP:20261206T000000Z
+DTSTART:20261207T180000
+DURATION:PT15M
+RRULE:FREQ=DAILY
+SUMMARY:📖 YIL Origins – lesson of the day / lección del día
+DESCRIPTION:https://stevenmitogo-nana.github.io/yil-origins/
+URL:https://stevenmitogo-nana.github.io/yil-origins/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:YIL Origins
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
