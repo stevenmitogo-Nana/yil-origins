@@ -1,0 +1,29 @@
+{
+  "name": "YIL Origins",
+  "short_name": "YIL Origins",
+  "description": "Where everything began: rebuilding civilisation, politics, war, spies, religion, money and science \u2013 short lessons, timeline and quizzes, offline",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#3b2a1a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

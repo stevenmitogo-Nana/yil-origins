@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b2a1a">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YIL Origins">
+<meta name="description" content="Where everything began: rebuilding civilisation, politics, war, spies, religion, money and science – short lessons, timeline and quizzes, offline">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>YIL Origins</title>
+<style>
+:root{--c:#3b2a1a;--c2:#b8862b;--bg:#f4f5f7;--card:#fff;--ink:#14171c;--mute:#5d6470;--line:#e2e5ea;--g:#1f9d55;--a:#d98a00;--r:#d23c3c}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--ink:#eef0f3;--mute:#9aa2ad;--line:#2a2f37}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{background:var(--c);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header img{width:34px;height:34px;border-radius:9px}header h1{font-size:19px;margin:0;flex:1}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.card h2{font-size:18px;margin:0 0 8px}.help{color:var(--mute);font-size:14.5px;margin:4px 0 10px}.center{text-align:center}.sub{color:var(--mute);font-size:13px;display:block}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px system-ui,sans-serif;border-radius:12px;padding:12px 14px;min-height:46px;cursor:pointer}
+.btn.pri{background:var(--c);border-color:var(--c);color:#fff}.btn.wide{display:block;width:100%;margin:8px 0}.btn:disabled{opacity:.45}.btn.ghost{background:none;border:none;color:var(--mute)}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.row .btn{flex:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+label{font-size:14px;color:var(--mute)}select,input[type=number],input[type=text],input[type=date],input[type=time],textarea{display:block;width:100%;margin-top:4px;font:16px system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:600 12px system-ui,sans-serif;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button span{font-size:22px}nav button.on{color:var(--c2)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;transition:.25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.g{color:var(--g)}.a{color:var(--a)}.r{color:var(--r)}
+.qr{width:220px;max-width:70%;background:#fff;padding:10px;border-radius:12px}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px}.big{font-size:24px;font-weight:800}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;font:inherit;cursor:pointer}
+.tile .ti{font-size:28px}.tile b{font-size:15.5px;line-height:1.2}
+.pbar{display:block;width:100%;height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}.pbar i{display:block;height:100%;background:var(--c2)}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:12px 2px;font:inherit;cursor:pointer}
+.lrow:last-of-type{border-bottom:0}.lrow .li{font-size:24px;width:32px;text-align:center;flex:none}.lrow>span:nth-child(2){flex:1}.lrow .go{color:var(--mute);font-size:24px}
+.lrow.big{background:color-mix(in srgb,var(--c2) 10%,transparent);border-radius:12px;padding:12px;border:0}
+.les p{font-size:17px;line-height:1.6;margin:0 0 12px}.les h2{font-size:23px;line-height:1.25;margin:4px 0 12px}
+.era{color:var(--c2);font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.03em}
+.key{background:color-mix(in srgb,var(--c2) 12%,transparent);border-left:4px solid var(--c2);border-radius:10px;padding:10px 14px;margin:14px 0}.key ul{margin:6px 0 0;padding-left:20px}.key li{margin:4px 0}
+.qn{font-weight:700;font-size:17px;margin:4px 0 10px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;margin:6px 0;font:16px system-ui,sans-serif;cursor:pointer}
+.opt.ok{border-color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent)}.opt.no{border-color:var(--r);background:color-mix(in srgb,var(--r) 12%,transparent)}.opt:disabled{cursor:default;opacity:1}
+.exp{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px;margin:8px 0}
+.mq{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.mq:first-of-type{border-top:0;margin-top:0}
+.row.sp{justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 12px;font:600 14px system-ui,sans-serif;cursor:pointer}.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.tl{padding-left:12px}.tli{display:flex;gap:12px;position:relative;padding:8px 0 14px}.tli:before{content:"";position:absolute;left:15px;top:38px;bottom:-4px;width:2px;background:var(--line)}.tli:last-child:before{display:none}
+.tli .dot{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px}
+.tli b{display:block;color:var(--c2);font-size:14px}.tli span{font-size:15.5px}
+</style></head>
+<body><header><img src="icon-192.png" alt=""><h1>YIL Origins</h1></header>
+<main id="view"></main><nav><button data-tab="home"><span>🏠</span>Home</button><button data-tab="learn"><span>📚</span>Learn</button><button data-tab="time"><span>🗓️</span>Timeline</button><button data-tab="quiz"><span>❓</span>Quiz</button><button data-tab="share"><span>📤</span>Share</button></nav><div id="toast" role="status"></div>
+<script>// YIL Origins – lesson content (original text). L(title, era, [paragraphs], [key facts], [[question,[correct,wrong,wrong,wrong],why],...])
+const TOPICS=[];
+let _T=null;
+function T(id,i,n,d){_T={id,i,n,d,ls:[]};TOPICS.push(_T)}
+function L(t,era,body,key,q){_T.ls.push({id:_T.id+(_T.ls.length+1),t,era,body,key,q})}
+
+// ============ 1. REBUILD FROM ZERO ============
+T('re','🔥','Rebuild from zero','If everything collapsed tomorrow – what knowledge would you need, and in what order?');
+L('The first 72 hours: water, shelter, fire','Survival basics',[
+'After any disaster, people die in a predictable order: from cold or heat in hours, from lack of water in about three days, and from hunger in about three weeks. That is why survivors think "shelter, water, fire, food" – not the other way round.',
+'Water is the first real job. Moving water is safer than still water, but any water can carry germs. Boiling it for a minute kills almost everything. Without fuel, leaving clear water in a clear plastic bottle in strong sun for a full day (solar disinfection) also works. A simple filter of cloth, sand and charcoal removes dirt but not all germs, so filter first, then boil.',
+'Fire gives warmth, safe water, cooked food, light and protection. Humans have controlled fire for hundreds of thousands of years. Without matches, you need friction (a bow drill), a spark (flint striking steel) or focused sunlight, plus dry tinder, small kindling, then larger fuel.'],
+['Rule of threes: ~3 hours without shelter in harsh weather, ~3 days without water, ~3 weeks without food.','Filter (cloth, sand, charcoal) removes dirt; boiling kills germs.','Fire needs heat, fuel and oxygen – the "fire triangle".'],
+[['Roughly how long can a person survive without water?',['About 3 days','About 3 hours','About 3 weeks','About 3 months'],'Dehydration kills far sooner than hunger.'],
+ ['Which method actually kills germs in water?',['Boiling it','Pouring it through sand','Letting it settle','Adding salt'],'Sand and cloth filters remove dirt; heat kills microbes.']]);
+L('Food: from gathering to farming','c. 10,000 BCE onwards',[
+'For over 95% of human history, everyone lived by hunting, fishing and gathering. A band of 20–50 people needed a large area and moved with the seasons. Knowing which plants are safe is life-or-death knowledge passed down by elders.',
+'Farming began independently in several places: the Fertile Crescent (wheat, barley, lentils, sheep, goats) around 10,000 BCE, China (rice and millet), New Guinea, Mesoamerica (maize, beans, squash) and the Andes (potatoes). Farming feeds far more people per field, so villages could stay in one place.',
+'To restart farming after a collapse, the key ideas are: save the best seeds from each harvest, rotate crops so the soil is not exhausted (beans and peas put nitrogen back), return manure and compost to fields, and store grain dry so it does not rot or feed rats.'],
+['Farming started around 10,000 BCE in the Fertile Crescent – and separately in at least 4–6 other regions.','Legumes (beans, peas, lentils) restore nitrogen to the soil.','Grain storage created surplus – and surplus created cities, kings and tax.'],
+[['Where did farming first begin, as far as we know?',['The Fertile Crescent (Middle East)','Northern Europe','Australia','Siberia'],'Wheat, barley, sheep and goats were domesticated there around 10,000 BCE.'],
+ ['Why do farmers rotate crops with beans or peas?',['They put nitrogen back into the soil','They scare birds away','They grow faster in winter','They need no water'],'Legume roots host bacteria that fix nitrogen from the air.']]);
+L('Materials: stone, clay, metal','Stone Age to Iron Age',[
+'Humans used stone tools for over 3 million years. Flint and obsidian break with sharp edges, which made knives, scrapers and spear points.',
+'Fired clay was a revolution: pottery stores water, grain and oil and keeps out pests. Bricks made from mud and straw – first sun-dried, later kiln-fired – built the first cities.',
+'Metals came next. Copper can be hammered cold, but smelting copper ore in a hot charcoal fire (around 5000 BCE) made it far more useful. Mixing copper with tin made bronze, which is harder – giving the Bronze Age (from about 3300 BCE). Iron needs even hotter furnaces and skilled smiths, but iron ore is found almost everywhere, so once the Hittites and others mastered it (around 1200 BCE) metal tools became cheap for ordinary farmers and soldiers.',
+'If you had to restart, charcoal is the key: burning wood with little air makes charcoal, which burns much hotter than wood and is the fuel that unlocks pottery kilns, metal smelting and glass.'],
+['Stone Age → Bronze Age (c. 3300 BCE) → Iron Age (c. 1200 BCE) in the Middle East.','Bronze = copper + tin.','Charcoal burns hotter than wood – it unlocks kilns and metalworking.'],
+[['Bronze is an alloy of copper and:',['Tin','Iron','Gold','Lead'],'Usually about 90% copper and 10% tin.'],
+ ['Why did iron spread more widely than bronze?',['Iron ore is common almost everywhere','Iron is softer','Iron needs no fire','Iron was cheaper to mine from the sea'],'Tin was rare and traded over long distances; iron ore is everywhere.']]);
+L('Health: the cheapest life-savers','From ancient remedies to germ theory',[
+'For most of history, more people died from infections than from war. The biggest life-savers are simple: clean water, keeping sewage away from drinking water, washing hands with soap, and safe childbirth.',
+'Soap is made by boiling fat with an alkali (lye) – which you can get from wood ash soaked in water. The Babylonians were making soap-like mixtures around 2800 BCE.',
+'Ancient doctors knew a lot from experience. Egyptian papyri (like the Edwin Smith papyrus, about 1600 BCE) describe treating wounds and broken bones. The Greek Hippocrates (around 400 BCE) taught that disease has natural causes, not curses. But germs were only proven in the 1800s (Pasteur and Koch). Knowing germ theory from day one would save millions of lives in any rebuilt society.',
+'Oral rehydration – clean water with a pinch of salt and a little sugar – saves people with diarrhoea, one of the biggest killers of children even today.'],
+['Separating sewage from drinking water is the biggest public-health step ever taken.','Soap = fat + alkali (lye from wood ash).','Germ theory was only proven in the 1860s–1880s.'],
+[['Which simple mix treats dehydration from diarrhoea?',['Clean water, a little salt and sugar','Salt water only','Strong tea','Alcohol'],'Oral rehydration solution has saved millions of lives.'],
+ ['Who argued around 400 BCE that diseases have natural causes?',['Hippocrates','Julius Caesar','Hammurabi','Confucius'],'He is called the father of Western medicine.']]);
+L('Energy: muscle, water, wind','Ancient to medieval',[
+'For thousands of years, energy came from muscle – human and animal. Taming the horse (around 3500 BCE on the steppes of Central Asia) and the ox gave farmers and armies far more power. The plough, pulled by oxen, let one family farm much more land.',
+'The next step was capturing nature: the water wheel (Greek and Roman, from around the 3rd century BCE) ground grain, and later sawed wood and powered hammers. Windmills appear in Persia by around the 9th century CE and in Europe by the 1100s.',
+'Steam power – the key to the industrial revolution – came much later (1700s), but the ideas behind it (heat makes steam, steam pushes) were known to Hero of Alexandria, who built a spinning steam toy in the 1st century CE. Knowledge without the need, the money or the materials often goes unused.'],
+['The ox-drawn plough multiplied what one farmer could grow.','Water wheels: from about 3rd century BCE. Windmills: Persia, about 9th century CE.','Hero of Alexandria made a steam device ~1,700 years before the steam engine.'],
+[['Who built an early steam-powered spinning device in the 1st century CE?',['Hero of Alexandria','Archimedes','Leonardo da Vinci','James Watt'],'His aeolipile spun using jets of steam – but it was treated as a curiosity.'],
+ ['Where were horses first domesticated?',['The steppes of Central Asia','Ancient Egypt','Britain','South America'],'Around 3500 BCE, on the grasslands of modern Kazakhstan and Ukraine.']]);
+L('Keeping knowledge alive','Libraries, writing and the scientific method',[
+'Civilisations can lose knowledge. After the Western Roman Empire fell, Europe forgot how to make Roman concrete for centuries. When the Bronze Age collapsed (around 1177 BCE), Greece even lost writing for about 400 years.',
+'What protects knowledge? Writing it down in many copies, in many places, and teaching it. The Library of Alexandria was famous, but much ancient knowledge survived because monks, Islamic scholars in Baghdad and Byzantine scribes kept copying it.',
+'The most valuable thing to keep is not any single fact but a method: the scientific method – observe, guess an explanation, test it, and change your mind when the evidence says so. With that, a society can rediscover almost everything else.'],
+['The Bronze Age collapse (c. 1177 BCE) wiped out writing in Greece for ~400 years.','Many copies in many places beats one great library.','The scientific method is the "master key" to rebuilding knowledge.'],
+[['What happened to writing in Greece after the Bronze Age collapse?',['It was lost for about 400 years','It became more common','It switched to Chinese','Nothing changed'],'Linear B disappeared; Greeks later adopted the Phoenician alphabet.'],
+ ['What is the best single thing to preserve to rebuild knowledge?',['The scientific method','A list of kings','Gold reserves','One big library'],'A method lets you rediscover facts that were lost.']]);
+
+// ============ 2. FIRST CIVILISATIONS ============
+T('ci','🏛️','First civilisations','How did small farming villages become cities, states and empires?');
+L('What makes a "civilisation"?','From c. 3500 BCE',[
+'Historians usually call a society a civilisation when it has cities, a surplus of food, specialised jobs (priests, scribes, potters, soldiers), a ruling class, monumental buildings, and often writing.',
+'The key was surplus. Once farmers grew more than they needed, some people could do other work. Someone had to store, count and protect the surplus – and that someone gained power.',
+'The first civilisations grew up along great rivers, which gave water, fertile soil and transport: the Tigris and Euphrates (Mesopotamia), the Nile (Egypt), the Indus (Pakistan/India) and the Yellow River (China). In the Americas, civilisations rose in Mesoamerica and the Andes without contact with the Old World.'],
+['Food surplus → specialists → rulers → cities.','The first civilisations grew along rivers: Tigris–Euphrates, Nile, Indus, Yellow River.','Mesoamerica and the Andes developed civilisation independently.'],
+[['What made specialised jobs possible in early societies?',['A food surplus','Money','Iron tools','The wheel'],'If farmers grow extra food, others can be priests, scribes or soldiers.'],
+ ['Which river did ancient Egyptian civilisation depend on?',['The Nile','The Tigris','The Indus','The Yellow River'],'Its yearly flood left rich black soil.']]);
+L('Sumer: the first cities','c. 4000–2000 BCE, Mesopotamia (Iraq)',[
+'Mesopotamia means "land between the rivers". In the south, the Sumerians built some of the world\'s first true cities. Uruk may have had 40,000–80,000 people by around 3000 BCE.',
+'Each city had a patron god and a temple, later a stepped tower called a ziggurat. Temples stored grain and controlled land, and their record-keeping led to writing.',
+'Sumerians gave us a lot that we still use: writing (cuneiform), the 60-based number system (60 minutes, 360 degrees), early wheels, the plough with a seed drill, and the Epic of Gilgamesh – one of the oldest stories in the world.',
+'Around 2334 BCE, Sargon of Akkad conquered the Sumerian cities and created what is often called the first empire.'],
+['Uruk was one of the first true cities.','Base-60 counting from Sumer gives us 60 minutes and 360 degrees.','Sargon of Akkad (c. 2334 BCE) built the first known empire.'],
+[['Why do we have 60 minutes in an hour?',['Sumerians counted in base 60','Romans liked the number','Egyptians had 60 gods','It was decided in 1900'],'Babylonians inherited base 60 from Sumer and used it in astronomy.'],
+ ['Who is often credited with creating the first empire?',['Sargon of Akkad','Julius Caesar','Ramses II','Alexander the Great'],'Around 2334 BCE he united the Sumerian city-states.']]);
+L('Egypt: kings who were gods','c. 3100–30 BCE',[
+'Around 3100 BCE, Upper and Lower Egypt were united under one king – tradition names him Narmer or Menes. The Egyptian state lasted, with breaks, for about 3,000 years.',
+'The pharaoh was seen as a living god who kept ma\'at – cosmic order, truth and justice. In return, the people paid taxes in grain and labour.',
+'The Great Pyramid of Giza was built for King Khufu around 2560 BCE. Evidence from workers\' villages shows it was built by paid, fed teams of Egyptian labourers – not slaves in chains, as the old story claimed.',
+'Egypt shows how religion, farming and government can be woven together: the Nile flood fed everyone, priests tracked it with a calendar, scribes recorded taxes, and the king claimed to keep it all in balance.'],
+['Egypt united around 3100 BCE and lasted about 3,000 years.','Ma\'at = order, truth, justice – the pharaoh\'s duty.','The Great Pyramid (c. 2560 BCE) was built by organised, paid workers.'],
+[['What was "ma\'at" in ancient Egypt?',['Cosmic order, truth and justice','A type of boat','The god of war','A grain tax'],'Keeping ma\'at was the pharaoh\'s main duty.'],
+ ['Who built the Great Pyramid, according to the evidence?',['Organised teams of paid Egyptian workers','Captured foreign slaves only','Greek engineers','Romans'],'Archaeologists found the workers\' town, bakeries and tombs.']]);
+L('The Indus and China','c. 2600 BCE onwards',[
+'The Indus Valley civilisation (in today\'s Pakistan and north-west India) built planned cities like Mohenjo-daro and Harappa around 2600–1900 BCE, with grid streets, standard bricks, and covered drains for nearly every house. Their writing has still not been deciphered.',
+'In China, the Shang dynasty (about 1600–1046 BCE) left oracle bones – animal bones with questions to the ancestors carved on them – the earliest Chinese writing. The Zhou dynasty that followed introduced the idea of the Mandate of Heaven.',
+'In 221 BCE, Qin Shi Huang united China, standardised writing, coins, weights and even axle widths, and began linking walls that later became the Great Wall. His tomb is guarded by the famous Terracotta Army.'],
+['Indus cities had advanced drains – and their script is still undeciphered.','Oracle bones (Shang dynasty) are the earliest Chinese writing.','Qin Shi Huang unified China in 221 BCE.'],
+[['Which civilisation\'s writing has still not been deciphered?',['The Indus Valley','Egyptian','Sumerian','Chinese'],'Short Indus inscriptions exist but no one can read them yet.'],
+ ['Who first unified China in 221 BCE?',['Qin Shi Huang','Confucius','Kublai Khan','Sun Tzu'],'The name "China" probably comes from Qin.']]);
+L('The Americas: separate beginnings','c. 1500 BCE – 1500 CE',[
+'Civilisation also arose with no contact with Asia or Europe. The Olmecs (Mexico, about 1500–400 BCE) carved giant stone heads and are often called the "mother culture" of Mesoamerica.',
+'The Maya built cities like Tikal, created a full writing system, a very accurate calendar and the concept of zero. The Aztecs built Tenochtitlan on a lake – with up to 200,000 people it was larger than most European cities when the Spanish arrived in 1519.',
+'In the Andes, the Inca ran a huge empire with no writing in the usual sense, keeping records on knotted cords called quipu, and connecting it with about 40,000 km of roads.',
+'That different peoples invented farming, cities and writing independently suggests these steps are natural ones for human societies to take.'],
+['The Olmecs (c. 1500 BCE) were Mesoamerica\'s first major civilisation.','The Maya independently developed writing and zero.','The Inca kept records on knotted strings called quipu.'],
+[['What were quipu?',['Knotted cords used by the Inca to keep records','Maya temples','Aztec weapons','Olmec heads'],'Different knots and colours recorded numbers and possibly words.'],
+ ['Which Mesoamerican people independently developed the concept of zero?',['The Maya','The Romans','The Vikings','The Celts'],'Babylonians and Indians also had zero concepts separately.']]);
+
+// ============ 3. POLITICS & POWER ============
+T('po','👑','Politics & power','Who rules, why people obey, and how governments were invented.');
+L('From bands to states','Prehistory to c. 3000 BCE',[
+'Anthropologists describe four broad stages. Bands (dozens of people) are mostly equal and decide together. Tribes (hundreds) are linked by family ties and elders. Chiefdoms (thousands) have a hereditary chief who collects and shares out goods. States (tens of thousands or more) have a ruler, officials, laws, taxes and an army with a monopoly on force.',
+'Why would free people accept a ruler? Common answers: protection from enemies, managing irrigation and grain stores, settling disputes, and religious belief that the ruler was chosen by the gods. Often it was also simple force.',
+'The German sociologist Max Weber later defined the state as the body that successfully claims the only legitimate right to use violence in a territory. Early kings were the first to make that claim.'],
+['Band → tribe → chiefdom → state.','People accepted rulers for protection, order, religion – or by force.','Weber: the state claims the monopoly of legitimate violence.'],
+[['What usually defines a state compared with a chiefdom?',['Officials, laws, taxes and a monopoly on force','A single family','No leader','Nomadic life'],'States have permanent institutions beyond one person.'],
+ ['Who defined the state as holding the monopoly on legitimate violence?',['Max Weber','Plato','Hammurabi','Karl Marx'],'From his 1919 lecture "Politics as a Vocation".']]);
+L('The first laws','c. 2100–1750 BCE',[
+'The oldest known law code is from Ur-Nammu of Ur (about 2100 BCE). It already used fines as punishment for many crimes.',
+'The most famous is the Code of Hammurabi, king of Babylon (about 1754 BCE). Its 282 laws were carved on a tall black stone so everyone could see the rules. It covers trade, wages, property, family, theft and injury.',
+'Hammurabi\'s laws include "an eye for an eye" – but punishments depended on social class: hurting a noble cost more than hurting a slave. The big idea was that laws were written, public and the same every time, rather than depending on the mood of the ruler.',
+'Written law is one of the foundations of civilisation: it makes power more predictable, and it means the ruler can (in theory) be held to his own word.'],
+['Ur-Nammu\'s code (c. 2100 BCE) is the oldest known.','Hammurabi\'s Code (c. 1754 BCE): 282 laws on a public stone.','Punishments depended on social class.'],
+[['Why was carving laws on a public stone important?',['Rules became fixed and known to all','It looked nice','Stone was cheap','Only priests could read it'],'Public written law limits arbitrary judgement.'],
+ ['In Hammurabi\'s Code, punishment depended on:',['The social class of the people involved','The weather','The victim\'s age only','Nothing – all equal'],'Nobles, commoners and slaves were treated differently.']]);
+L('Mandate of Heaven','China, c. 1046 BCE onwards',[
+'When the Zhou overthrew the Shang around 1046 BCE, they needed to explain why. Their answer was the Mandate of Heaven: Heaven gives the right to rule to a just ruler, and takes it away from a cruel or incompetent one.',
+'Floods, famine and rebellions could be read as signs the mandate had been lost. A successful rebel could claim Heaven had passed the mandate to him. This idea justified Chinese dynasties for 3,000 years.',
+'Confucius (551–479 BCE) added that rulers should govern by moral example, rituals and caring for the people, not just fear. His ideas shaped Chinese government and its exam-based civil service for centuries.'],
+['The Mandate of Heaven: Heaven backs just rulers and removes bad ones.','It made rebellion acceptable if the ruler failed.','Confucius: rule by virtue and example.'],
+[['Under the Mandate of Heaven, a ruler could lose the right to rule by:',['Ruling unjustly or failing the people','Losing a chess game','Marrying a foreigner','Having no sons'],'Disasters were read as signs Heaven had withdrawn support.'],
+ ['When did Confucius live?',['551–479 BCE','100 CE','1200 CE','3000 BCE'],'He was roughly contemporary with the Buddha.']]);
+L('Athens invents democracy','508 BCE',[
+'In 508 BCE, Cleisthenes reorganised Athens so that power belonged to the citizens. "Democracy" means "rule of the people" (demos + kratos).',
+'All adult male citizens could speak and vote in the Assembly. Many officials were chosen by lot, not election, to stop the rich and famous controlling everything. Citizens could vote to exile a dangerous politician for ten years by writing his name on a piece of pottery – ostracism.',
+'But "citizen" excluded women, slaves and foreigners – perhaps only 10–20% of the people living in Athens. Even so, the idea that ordinary people could govern themselves became one of the most powerful in history.',
+'Greek philosophers argued about it. Plato distrusted democracy (it had executed his teacher Socrates in 399 BCE) and wanted philosopher-kings. Aristotle compared constitutions and favoured a mixed system.'],
+['Cleisthenes founded Athenian democracy in 508 BCE.','Ostracism: voting to exile someone for 10 years.','Only adult male citizens could vote.'],
+[['What was ostracism in Athens?',['Voting to exile a politician for 10 years','A type of tax','A military rank','A temple festival'],'Names were scratched on pottery shards (ostraka).'],
+ ['Why did Plato distrust democracy?',['Democratic Athens had executed his teacher Socrates','He was Persian','He never lived in Athens','He wanted a pharaoh'],'Socrates was sentenced to death in 399 BCE.']]);
+L('Rome: republic to empire','509 BCE – 476 CE',[
+'Rome threw out its last king in 509 BCE and became a republic (res publica, "the public thing"). Two consuls were elected each year so no one held power alone, the Senate advised, and assemblies of citizens voted on laws. The Twelve Tables (450 BCE) put Roman law in writing.',
+'As Rome conquered the Mediterranean, generals with loyal armies grew too strong. Julius Caesar crossed the Rubicon in 49 BCE, became dictator and was assassinated in 44 BCE. His heir Octavian became Augustus, the first emperor, in 27 BCE – keeping the republic\'s titles but holding real power.',
+'Rome\'s legacy in politics is huge: the idea of checks and balances, a senate, citizenship that could be extended to conquered peoples, and Roman law, which underlies the legal systems of much of Europe and Latin America.'],
+['Roman Republic began in 509 BCE: two consuls, a Senate, assemblies.','Caesar was killed in 44 BCE; Augustus became first emperor in 27 BCE.','Roman law shaped many modern legal systems.'],
+[['Why did Rome elect two consuls instead of one?',['So no single person held supreme power','For two different cities','One for war, one for religion only','Because of a tie'],'Each consul could veto the other.'],
+ ['Who became Rome\'s first emperor?',['Augustus (Octavian)','Julius Caesar','Nero','Romulus'],'Caesar was dictator but never emperor; Augustus took power in 27 BCE.']]);
+L('Thinkers on power','Kautilya, Plato, Machiavelli',[
+'Across the world, thinkers wrote handbooks on ruling. In India, Kautilya (also called Chanakya), adviser to Chandragupta Maurya around 300 BCE, is traditionally named as author of the Arthashastra – a very practical guide to economics, law, diplomacy, war and spying. It advises the king that his happiness lies in the happiness of his subjects – but also how to use spies and deception against enemies.',
+'Plato\'s Republic (about 375 BCE) asked what justice is and imagined a state run by wise philosopher-rulers.',
+'Much later, Niccolò Machiavelli\'s The Prince (written 1513) argued that a ruler must sometimes act ruthlessly to keep the state safe, and that it is safer to be feared than loved if you cannot be both. "Machiavellian" now means cunning and unscrupulous.',
+'These books ask the same questions as today: should power serve the people or the ruler? When is force justified? How do you stop rulers abusing power?'],
+['Arthashastra (Kautilya, c. 300 BCE): statecraft, economics and espionage.','Plato\'s Republic: rule by philosopher-kings.','Machiavelli\'s The Prince (1513): better feared than loved, if you can\'t be both.'],
+[['The Arthashastra is an ancient Indian guide to:',['Statecraft, economics, war and spying','Cooking','Astronomy only','Poetry'],'Traditionally attributed to Kautilya, adviser to Chandragupta Maurya.'],
+ ['Machiavelli argued that if a ruler cannot be both, it is safer to be:',['Feared than loved','Loved than feared','Ignored','Poor'],'From The Prince, chapter 17.']]);
+
+// ============ 4. WAR ============
+T('wa','⚔️','War & warfare','Why humans fight, and how armies, weapons and strategy developed.');
+L('The oldest wars','c. 13,000 BCE onwards',[
+'Violence between groups is very old. At Jebel Sahaba in Sudan, a cemetery about 13,000 years old contains dozens of people, many with stone arrowheads in their bones. At Nataruk in Kenya, about 10,000 years ago, a group of hunter-gatherers was massacred.',
+'Farming made war more common and larger. Villages had stored food, land and animals worth stealing or defending. Jericho had a stone wall and tower around 8000 BCE.',
+'Common causes of ancient war still sound familiar: land, water, food, revenge, prestige, religion and the ambitions of rulers.'],
+['Jebel Sahaba (Sudan, ~13,000 years ago) is one of the oldest war sites.','Farming created wealth to raid – and walls to defend it.','Jericho had walls around 8000 BCE.'],
+[['Why did farming tend to make war more common?',['Stored food, land and animals were worth fighting over','Farmers had more free time','Farms had no walls','People forgot hunting'],'Surplus is both a target and a reason to defend.'],
+ ['Jebel Sahaba is important because:',['It shows organised violence ~13,000 years ago','It was the first city','It is the oldest temple','It is a Roman fort'],'Many skeletons have embedded stone points.']]);
+L('Chariots and the first great battles','c. 2000–1200 BCE',[
+'Light, spoke-wheeled horse chariots spread across the Middle East after about 2000 BCE. A driver and an archer on a fast chariot dominated battlefields for centuries.',
+'The Battle of Kadesh (1274 BCE) between Ramses II of Egypt and the Hittite king Muwatalli II involved perhaps 5,000–6,000 chariots – maybe the largest chariot battle ever. Both sides claimed victory. Afterwards, around 1259 BCE, they signed one of the earliest known peace treaties; a copy hangs at the United Nations.',
+'The Assyrians (around 900–612 BCE) built the first great professional army: iron weapons, cavalry, engineers, siege towers and battering rams – and deliberate terror against cities that resisted.'],
+['Chariots dominated warfare c. 2000–1200 BCE.','Kadesh (1274 BCE): Egypt vs Hittites; later one of the oldest peace treaties.','Assyria created a professional army with siege engineers.'],
+[['Which two powers fought at Kadesh in 1274 BCE?',['Egypt and the Hittites','Rome and Carthage','Greece and Persia','China and Mongolia'],'Ramses II faced Muwatalli II in today\'s Syria.'],
+ ['What followed the conflict between Egypt and the Hittites?',['One of the earliest known peace treaties','A 1,000-year war','The fall of Rome','The first Olympics'],'Signed around 1259 BCE.']]);
+L('Greek hoplites and the Persian Wars','490–479 BCE',[
+'Greek city-states fought with hoplites – citizen soldiers with a large round shield, spear and bronze armour – packed in a phalanx, a wall of overlapping shields many rows deep.',
+'When the Persian Empire invaded, the Athenians won at Marathon (490 BCE). Ten years later, 300 Spartans and several thousand allies held the pass at Thermopylae (480 BCE) for days before being outflanked. The Greek fleet then defeated the Persians at Salamis, using narrow waters to cancel out the Persians\' bigger numbers.',
+'The lesson repeated through history: terrain, discipline and morale can beat bigger armies.'],
+['Hoplites fought in a phalanx – a shield wall.','Marathon 490 BCE; Thermopylae and Salamis 480 BCE.','Narrow ground cancels out larger numbers.'],
+[['What was a phalanx?',['A tight formation of shields and spears','A Greek warship','A Persian king','A catapult'],'Each soldier\'s shield partly covered the man to his left.'],
+ ['Why did the Greeks fight at Salamis in narrow waters?',['To cancel out the bigger Persian fleet','Because the sea was calm','To go fishing','The Persians chose it'],'In tight straits the larger fleet could not manoeuvre.']]);
+L('Alexander and Rome\'s legions','336 BCE – 3rd century CE',[
+'Alexander the Great of Macedon (king 336–323 BCE) conquered from Greece to Egypt and India in about 11 years, without losing a major battle. He combined a long-pike phalanx to hold the enemy with heavy cavalry (the Companions) to strike the decisive blow.',
+'Rome\'s legion was more flexible: units called maniples, and later cohorts, could move separately. Legionaries were professional from about 107 BCE, trained hard, and built a fortified camp every night on the march. Roman engineers built roads and bridges so armies could move quickly.',
+'Rome\'s real secret was persistence and logistics: it lost battles – like Cannae in 216 BCE against Hannibal, one of history\'s greatest defeats – but kept raising new armies until it won the war.'],
+['Alexander: phalanx holds, cavalry strikes.','Roman legions were flexible, drilled and built camps every night.','Cannae (216 BCE): Hannibal\'s famous victory – but Rome still won the war.'],
+[['How long did it take Alexander to build his empire?',['About 11 years','About 100 years','About 2 years','About 40 years'],'He died at 32 in 323 BCE.'],
+ ['What did Roman armies build every night on campaign?',['A fortified camp','A temple','A theatre','A bridge'],'A ditch and wooden wall made every camp a fort.']]);
+L('The Art of War','China, c. 5th century BCE',[
+'The Art of War, traditionally credited to Sun Tzu (Sunzi), a Chinese general, is the most famous book on strategy ever written. It has 13 short chapters.',
+'Its key ideas: all warfare is based on deception; know the enemy and know yourself and you need not fear a hundred battles; the best victory is to win without fighting; avoid the enemy\'s strength and strike their weakness; and long wars ruin the state that fights them.',
+'Sun Tzu thought war should be a last resort, decided by careful calculation of strength, terrain, weather, leadership and discipline. Generals, business leaders and politicians still read it today.'],
+['13 chapters, traditionally by Sun Tzu.','"All warfare is based on deception."','The best victory is to win without fighting.'],
+[['According to The Art of War, the supreme skill is to:',['Defeat the enemy without fighting','Win every battle','Have the biggest army','Fight only in winter'],'Through strategy, diplomacy and breaking the enemy\'s plans.'],
+ ['"Know the enemy and know yourself" means:',['Good intelligence and honest self-assessment win wars','Make friends with enemies','Read history only','Fight alone'],'Ignorance of either side leads to defeat.']]);
+L('Logistics: armies march on their stomachs','Timeless',[
+'Most ancient armies were defeated by hunger, disease and desertion more than by enemy swords. An army of 10,000 men and their animals needs tonnes of food and water every day.',
+'Alexander planned his routes around water and harvest times. Rome built roads, supply depots and grain fleets. The Persian king Darius had a royal road with relay stations so messages could cross 2,500 km in about a week.',
+'Cutting supply lines, burning crops, and besieging cities until they starved were the most common ways to win. A line often attributed to Napoleon sums it up: an army marches on its stomach.'],
+['Hunger and disease killed more soldiers than battle.','Roads, depots and supply fleets won wars.','Persia\'s Royal Road carried messages ~2,500 km in about a week.'],
+[['What killed most soldiers in ancient wars?',['Hunger and disease','Arrows','Chariots','Elephants'],'Camp disease was the biggest killer until modern medicine.'],
+ ['Persia\'s Royal Road was famous for:',['Fast relay messengers','Gold paving','Being underground','Toll booths'],'Fresh horses waited at stations a day\'s ride apart.']]);
+
+// ============ 5. ESPIONAGE ============
+T('sp','🕵️','Spies & secrets','The second-oldest profession: intelligence, codes and deception in the ancient world.');
+L('Spies in the Bible and Bronze Age','c. 1800–1200 BCE',[
+'Clay letters from the city of Mari (Syria, about 1800 BCE) mention spies and messengers watching rival kings, and fire signals passed from hill to hill.',
+'Before the Battle of Kadesh (1274 BCE), two Bedouin "deserters" told Ramses II that the Hittite army was far away. They were Hittite spies feeding him false information – Ramses rushed ahead and was nearly destroyed. Only then did his scouts capture two real Hittite scouts who, after a beating, revealed the trap.',
+'The Hebrew Bible has spy stories too: Moses sends twelve men to scout the land of Canaan, and Joshua sends two spies into Jericho, who are hidden by Rahab.'],
+['The Mari letters (c. 1800 BCE) mention spies and signal fires.','At Kadesh, Hittite spies fooled Ramses II with false information.','The Bible includes the twelve scouts and the spies of Jericho.'],
+[['How did the Hittites trick Ramses II before Kadesh?',['Fake deserters told him the Hittite army was far away','They poisoned his food','They stole his chariots','They bribed his wife'],'A classic disinformation operation.'],
+ ['In the Bible, who hid Joshua\'s spies in Jericho?',['Rahab','Delilah','Esther','Ruth'],'Book of Joshua, chapter 2.']]);
+L('Sun Tzu\'s five kinds of spies','China, c. 5th century BCE',[
+'The last chapter of The Art of War is about spies. Sun Tzu says foreknowledge cannot come from gods or guesswork – only from people who know the enemy\'s situation.',
+'He names five types: local spies (people from the enemy\'s area), inside spies (enemy officials), converted spies (enemy spies turned to your side – the most valuable), doomed spies (given false information on purpose so the enemy is deceived), and surviving spies (who return with reports).',
+'He also says spies should be the best-rewarded people in the army, and that their work must be the most secret of all. These categories still describe intelligence work today: sources, double agents, disinformation and field officers.'],
+['Five spies: local, inside, converted (double agents), doomed, surviving.','Converted spies are the most important.','Foreknowledge comes from people, not omens.'],
+[['According to Sun Tzu, which spy is most valuable?',['The converted spy (double agent)','The local spy','The doomed spy','The surviving spy'],'They reveal enemy agents and can be used to deceive.'],
+ ['A "doomed spy" is one who:',['Is fed false information that will reach the enemy','Is too old to work','Is caught on purpose to start a war','Works for free'],'When caught or reporting, he passes on your deception.']]);
+L('Kautilya\'s secret service','India, c. 300 BCE',[
+'The Arthashastra describes perhaps the most detailed spy system of the ancient world, for the Mauryan Empire.',
+'It lists spies disguised as monks, merchants, students, householders and holy men; women agents; poisoners; and agents who test the loyalty of the king\'s own ministers by tempting them with bribes or plots.',
+'Information was to be confirmed by three independent sources before it was believed. Spies watched officials for corruption, measured public opinion and spread rumours in enemy kingdoms to divide them.',
+'Its approach – watch your own government as closely as the enemy, check sources, and use disguise – is very similar to modern intelligence agencies.'],
+['Spies disguised as monks, merchants and students.','Information confirmed by three independent sources.','Spies also tested the loyalty of the king\'s own ministers.'],
+[['How did the Arthashastra say information should be confirmed?',['By three independent sources','By a dream','By the king\'s horoscope','It never needed checking'],'Cross-checking sources is still basic intelligence practice.'],
+ ['Which empire was the Arthashastra written for?',['The Mauryan Empire (India)','The Roman Empire','The Persian Empire','The Aztec Empire'],'Chandragupta Maurya founded it around 321 BCE.']]);
+L('Secret writing: codes and hidden messages','Greece and Rome',[
+'Herodotus tells how Histiaeus shaved a slave\'s head, tattooed a message on his scalp, waited for the hair to grow back, then sent him – an early example of steganography (hiding that a message even exists). Demaratus warned Sparta of the Persian invasion by writing on the wood under a wax tablet and covering it with fresh wax.',
+'The Spartans used the scytale: a strip of leather wound around a stick of a certain thickness. The message was written along the stick; unwound, the letters were jumbled. Only someone with a stick of the same size could read it.',
+'Julius Caesar used a substitution cipher, shifting each letter three places along the alphabet (A becomes D). It is called the Caesar cipher. It is easy to break today, but most of his enemies could not read Latin at all, let alone in code.',
+'Codebreaking was transformed around 850 CE when the Arab scholar al-Kindi described frequency analysis – counting which letters appear most often to crack substitution ciphers.'],
+['Steganography hides that a message exists; cryptography hides its meaning.','Scytale (Sparta) and Caesar shift cipher (Rome).','Al-Kindi (c. 850 CE) invented frequency analysis to break codes.'],
+[['In the Caesar cipher with a shift of 3, the letter A becomes:',['D','C','Z','B'],'A→D, B→E, C→F…'],
+ ['Who first described frequency analysis to break codes?',['Al-Kindi','Julius Caesar','Herodotus','Sun Tzu'],'In Baghdad, around 850 CE.']]);
+L('Rome and Byzantium: spies of empire','1st – 10th century CE',[
+'Rome had no central spy agency at first. Generals used scouts (exploratores and speculatores). Later, the frumentarii – originally grain-supply officers who travelled the empire – became imperial informers and secret police. They were so hated that Emperor Diocletian abolished them around 300 CE, only to replace them with the agentes in rebus ("agents in things"), who did much the same job.',
+'The Byzantine Empire (the eastern Roman Empire, 330–1453) survived for a thousand years partly through diplomacy, bribery and intelligence. Its ambassadors gathered information, it paid enemies to fight each other, and its Office of Barbarians kept files on foreign peoples.',
+'Byzantium is famous for two stolen secrets: in about 552 CE monks smuggled silkworm eggs out of China in hollow canes, breaking China\'s silk monopoly; and Byzantium guarded its own secret weapon, "Greek fire", so well that its exact recipe is still unknown.'],
+['Frumentarii: Roman grain officers who became secret police.','Byzantium used diplomacy, bribes and intelligence to survive 1,000 years.','Silkworms were smuggled from China around 552 CE.'],
+[['Who were the Roman frumentarii?',['Grain officers who became imperial spies','Gladiators','Senators','Priests'],'Their travelling role made them ideal informers.'],
+ ['What secret did monks smuggle to Byzantium around 552 CE?',['Silkworm eggs','Gunpowder','Paper','The compass'],'Hidden in hollow walking canes, according to Procopius.']]);
+
+// ============ 6. RELIGION & BELIEF ============
+T('rl','🕯️','Religion & belief','How humans began to worship, and where the great religions came from. (Historical overview – each tradition has its own account of its origins.)');
+L('The first signs of belief','c. 100,000 – 9,000 BCE',[
+'Some of the earliest hints of belief are burials. Around 100,000 years ago, people in the Middle East buried their dead deliberately, sometimes with ochre or animal parts. Later burials include tools, shells and beads – suggesting ideas about an afterlife.',
+'Cave art, like Chauvet in France (over 30,000 years old), may have had spiritual meaning. Many scholars think the earliest beliefs were animism – the idea that animals, plants, rivers and places have spirits – and shamanism, where special people contact the spirit world.',
+'Göbekli Tepe in Turkey, around 9500 BCE, has huge carved stone pillars arranged in circles. It was built by hunter-gatherers before farming spread there – which suggests shared ritual may have helped bring people together, perhaps even before settled farming.'],
+['Deliberate burials go back ~100,000 years.','Animism: nature has spirits. Shamans contact them.','Göbekli Tepe (c. 9500 BCE) – monumental ritual site built by hunter-gatherers.'],
+[['What is animism?',['The belief that animals, plants and places have spirits','Worship of one god','A Roman religion','Belief in no gods'],'Common among hunter-gatherer peoples.'],
+ ['Why is Göbekli Tepe surprising?',['Hunter-gatherers built it before farming spread there','It is made of iron','It is in Australia','It was built in 1000 CE'],'It challenges the idea that temples came only after farming.']]);
+L('Gods of the first cities','Mesopotamia and Egypt, c. 3500–500 BCE',[
+'Early civilisations were polytheistic – they worshipped many gods. In Sumer, each city had a patron god who "owned" it: Enlil at Nippur, Inanna (later Ishtar) at Uruk. Priests ran the temple, which was also a bank, granary and employer.',
+'Mesopotamian myths include a great flood story in the Epic of Gilgamesh, and a creation story (the Enuma Elish) in which the god Marduk makes the world from the body of a sea monster.',
+'Egyptians believed in many gods – Ra the sun, Osiris god of the dead, Isis, Horus, Anubis – and in an afterlife where your heart was weighed against the feather of ma\'at. This is why they mummified bodies and filled tombs with goods.',
+'For about 17 years, the pharaoh Akhenaten (around 1350 BCE) tried to make Egypt worship only the sun-disc, the Aten – one of the earliest moves towards one-god worship. It was reversed after his death.'],
+['Polytheism: many gods, each with roles and cities.','Egypt: heart weighed against the feather of ma\'at.','Akhenaten (c. 1350 BCE) briefly imposed worship of one god, the Aten.'],
+[['In Egyptian belief, what was weighed in the afterlife?',['The heart, against the feather of ma\'at','Gold','The brain','The body'],'A heart heavy with wrongdoing was eaten by the monster Ammit.'],
+ ['Which pharaoh tried to make Egypt worship only the Aten?',['Akhenaten','Ramses II','Tutankhamun','Khufu'],'His son Tutankhamun restored the old gods.']]);
+L('Hinduism and Zoroastrianism','c. 1500–500 BCE',[
+'Hinduism has no single founder. Its oldest texts, the Vedas, were composed in Sanskrit from about 1500 BCE and passed down orally for centuries. Later the Upanishads explored ideas like Brahman (ultimate reality), atman (the soul), karma (actions have consequences) and samsara (the cycle of rebirth). It is often called the oldest living major religion.',
+'In ancient Iran, the prophet Zarathustra (Zoroaster), whose dates are debated (perhaps 1500–1000 BCE, some say later), taught that one supreme wise god, Ahura Mazda, is in a cosmic struggle against evil, and that humans must choose good thoughts, good words and good deeds.',
+'Zoroastrianism was the main religion of the Persian empires. Many scholars think its ideas – a final judgement, heaven and hell, angels and a saviour figure – influenced later Judaism, Christianity and Islam.'],
+['Vedas: composed from c. 1500 BCE – roots of Hinduism.','Karma, rebirth and Brahman come from Hindu thought.','Zoroastrianism: good vs evil, good thoughts, words and deeds.'],
+[['What are the Vedas?',['The oldest Hindu scriptures','Persian laws','Greek plays','Chinese poems'],'Composed in Sanskrit from about 1500 BCE.'],
+ ['Zoroastrianism teaches a struggle between:',['Good and evil','Sun and moon','Rich and poor','North and south'],'Ahura Mazda against the destructive spirit.']]);
+L('Judaism: one God','c. 1200 BCE onwards',[
+'Judaism traces its origin to the covenant between God and Abraham, and the giving of the law (Torah) to Moses at Mount Sinai. Historians date the early Israelites to the hill country of Canaan around 1200 BCE.',
+'Over time, Israel\'s religion came to worship one God only – monotheism – who is the creator of everything, acts in history, and demands justice and care for the poor, the widow and the stranger.',
+'After Babylon destroyed the First Temple in Jerusalem (586 BCE) and took many into exile, the scriptures were collected and studied, and Jewish identity centred on the Torah, the Sabbath and community – which allowed it to survive without a homeland or temple.',
+'Judaism\'s idea of one God and its scriptures became the foundation for both Christianity and Islam. The three are often called the Abrahamic religions.'],
+['Monotheism: one God, creator and lawgiver.','The Babylonian exile (586 BCE) shaped the scriptures and identity.','Judaism, Christianity and Islam are the Abrahamic religions.'],
+[['Which religions are called "Abrahamic"?',['Judaism, Christianity and Islam','Hinduism, Buddhism and Jainism','Shinto and Taoism','Greek and Roman religion'],'All trace their faith back to Abraham.'],
+ ['What happened in 586 BCE?',['Babylon destroyed the First Temple in Jerusalem','Rome was founded','Buddha was born','The Great Pyramid was built'],'Many Judeans were exiled to Babylon.']]);
+L('The Axial Age','c. 800–200 BCE',[
+'The philosopher Karl Jaspers called the centuries around 800–200 BCE the "Axial Age", because so many of the world\'s great traditions of thought appeared at about the same time, in different places.',
+'In India, Siddhartha Gautama, the Buddha (around 5th century BCE), taught that suffering comes from craving and can be ended by following the Eightfold Path. Mahavira taught Jainism and non-violence.',
+'In China, Confucius taught ethics, family duty and good government, and Laozi is traditionally credited with the Tao Te Ching, the root of Daoism – living in harmony with the Way.',
+'In Israel, the prophets called for justice and loyalty to one God. In Greece, philosophers like Socrates, Plato and Aristotle asked how to live well using reason.',
+'One idea appears in many of them: a version of the Golden Rule – treat others as you would want to be treated.'],
+['Axial Age: c. 800–200 BCE – Buddha, Confucius, Laozi, Hebrew prophets, Greek philosophers.','Buddhism: craving causes suffering; the Eightfold Path ends it.','The Golden Rule appears in many traditions.'],
+[['Who named the "Axial Age"?',['Karl Jaspers','Sun Tzu','Herodotus','Plato'],'In his 1949 book on the origin and goal of history.'],
+ ['According to the Buddha, the cause of suffering is:',['Craving and attachment','The gods','Bad luck','Poverty only'],'This is the second of the Four Noble Truths.']]);
+L('Christianity and Islam','1st and 7th centuries CE',[
+'Christianity began with the followers of Jesus of Nazareth, a Jewish teacher in Roman-ruled Judea who was crucified around 30–33 CE. His followers proclaimed that he had risen from the dead and was the Messiah (Christ). Paul\'s missionary journeys spread the faith across the Roman world. It was persecuted at times, legalised by Emperor Constantine in 313 CE, and became Rome\'s official religion in 380 CE.',
+'Islam began in Arabia. Muslims believe the angel Gabriel began revealing the Qur\'an to the Prophet Muhammad in Mecca in 610 CE. Facing opposition, Muhammad and his followers moved to Medina in 622 CE – the Hijra, which begins the Islamic calendar. By his death in 632, much of Arabia was united, and within a century Islamic rule stretched from Spain to Central Asia.',
+'Both religions built on Jewish monotheism and grew into global faiths. Together with Judaism, they share figures such as Abraham and Moses.'],
+['Jesus was crucified c. 30–33 CE; Constantine legalised Christianity in 313 CE.','The Qur\'an\'s revelation began in 610 CE; the Hijra in 622 CE starts the Islamic calendar.','Both grew from the Abrahamic tradition.'],
+[['What does the Hijra (622 CE) mark?',['Muhammad\'s move from Mecca to Medina – start of the Islamic calendar','The building of the Kaaba','The fall of Rome','The birth of Jesus'],'Islamic years are counted from the Hijra (AH).'],
+ ['Which Roman emperor legalised Christianity in 313 CE?',['Constantine','Nero','Augustus','Caligula'],'Through the Edict of Milan.']]);
+
+// ============ 7. MONEY & TRADE ============
+T('mo','💰','Money & trade','From grain loans to coins: how wealth, debt and trade were invented.');
+L('Before money: gifts and credit','Prehistory – c. 3000 BCE',[
+'The classic story is that people first bartered (my cow for your grain) and invented money to make it easier. But anthropologists rarely find societies that ran on barter. Inside communities, people more often used gifts and favours – a system of trust and memory: "I help you now, you help me later."',
+'In Mesopotamian temples, scribes recorded debts in units of barley and silver. A farmer might borrow seed and repay at harvest, with interest. So credit and debt are older than coins.',
+'Debt could become a crisis: Mesopotamian kings sometimes declared "clean slate" amnesties cancelling debts and freeing debt-slaves, to stop society collapsing. The Hebrew Bible later describes a Jubilee year with a similar idea.'],
+['Credit and debt records are older than coins.','Barter economies are rare in the evidence; trust-based gift systems are common.','Mesopotamian kings sometimes cancelled all debts.'],
+[['What came first in Mesopotamia?',['Recorded debts in barley and silver','Paper money','Coins','Banks with ATMs'],'Temple records show loans long before coins existed.'],
+ ['Why did some ancient kings cancel debts?',['To stop debt-slavery and social collapse','To punish merchants','To start a war','They forgot the amounts'],'These amnesties restored farmers and soldiers to freedom.']]);
+L('The first coins','Lydia, c. 630–600 BCE',[
+'Coins were invented in Lydia (western Turkey) around 630–600 BCE. The first ones were lumps of electrum – a natural mix of gold and silver – stamped with a lion\'s head to guarantee their weight and value.',
+'King Croesus of Lydia (who gave us the phrase "as rich as Croesus") later issued separate pure gold and silver coins. The Greeks quickly copied the idea; every city stamped its own symbol – the owl of Athens was the "dollar" of its day.',
+'In China, coins developed separately, often shaped like small spades or knives, later round with a square hole so they could be strung together.',
+'Coins made trade easier, let rulers pay soldiers, and made taxes simpler to collect – which is why money and empires grew together.'],
+['First coins: Lydia, c. 630–600 BCE, made of electrum.','"As rich as Croesus" – the Lydian king who issued gold and silver coins.','Chinese round coins had a square hole for stringing.'],
+[['Where were the first coins made?',['Lydia (western Turkey)','Egypt','Rome','Britain'],'Around 630–600 BCE.'],
+ ['What was electrum?',['A natural mix of gold and silver','A type of copper','Paper money','An electric metal'],'It was found in Lydia\'s rivers.']]);
+L('Merchants of the ancient world','Phoenicians, Silk Road, Indian Ocean',[
+'The Phoenicians (based in cities like Tyre and Sidon in today\'s Lebanon, c. 1500–300 BCE) were the great sea-traders of the Mediterranean. They traded cedar wood, glass and a famous purple dye made from sea snails. They founded Carthage around 814 BCE. To keep accounts simply, they used an alphabet of about 22 letters – the ancestor of the Greek, Latin and our own alphabet.',
+'The Silk Road was a network of land routes linking China with Persia, India and the Mediterranean from about the 2nd century BCE. Silk, spices and paper went west; horses, glass, gold and ideas – including Buddhism – travelled along it too.',
+'Monsoon winds let ships cross the Indian Ocean: out to India one season, back the next. Roman gold coins have been found in southern India.'],
+['Phoenicians spread the alphabet through trade.','Silk Road linked China and the Mediterranean from c. 2nd century BCE.','Monsoon winds powered Indian Ocean trade.'],
+[['Which people spread the alphabet that led to ours?',['The Phoenicians','The Egyptians','The Chinese','The Aztecs'],'The Greeks adapted it and added vowels.'],
+ ['Besides goods, what else travelled along the Silk Road?',['Ideas and religions like Buddhism','Nothing','Only soldiers','Only silk'],'Trade routes carry beliefs, diseases and inventions.']]);
+L('Taxes and the state','From grain to coin',[
+'The first written records are mostly about tax and debt. Ancient states taxed grain at harvest, took labour (people had to work on canals, temples or in the army for a set time – called corvée), and taxed trade at city gates and ports.',
+'Egypt sent officials to measure fields after each Nile flood to set the grain tax. Rome counted its people in a census to know who owed tax and military service.',
+'Tax is one of the main reasons states exist – and one of the main reasons people rebel against them. From Egypt\'s first recorded strikes (workers at Deir el-Medina around 1157 BCE stopped work when their grain rations were late) to tax revolts across history, money and power have always been linked.'],
+['Ancient taxes: grain, labour (corvée) and trade duties.','A census tells the state who owes tax and service.','The first known strike: Deir el-Medina, Egypt, c. 1157 BCE.'],
+[['What was corvée?',['Forced labour owed to the state for a period','A type of coin','A temple','A grain store'],'Used to build canals, roads and monuments.'],
+ ['Why did the workers at Deir el-Medina go on strike around 1157 BCE?',['Their grain rations were late','They wanted holidays','The king died','They lost a war'],'It is the earliest recorded labour strike.']]);
+
+// ============ 8. KNOWLEDGE & SCIENCE ============
+T('kn','📜','Knowledge & science','Writing, numbers, inventions and the great thinkers who started science.');
+L('The invention of writing','c. 3200 BCE',[
+'Writing was invented independently at least three or four times: in Mesopotamia (about 3200 BCE), Egypt (about the same time), China (by about 1200 BCE) and Mesoamerica (by about 600 BCE).',
+'In Mesopotamia it started as tokens and pictures for counting goods – sheep, barley, beer. Scribes pressed a reed into wet clay, making wedge-shaped marks: cuneiform. Gradually signs came to stand for sounds, so any word could be written.',
+'Learning hundreds of signs took years, so scribes were an elite. The big breakthrough for ordinary people was the alphabet: around 1800 BCE workers in Egypt\'s Sinai mines created simple letters based on sounds, which developed into the Phoenician alphabet and from there into Greek, Latin, Hebrew and Arabic scripts.'],
+['Writing was invented separately in Mesopotamia, Egypt, China and Mesoamerica.','Cuneiform began as accounting with wedge marks in clay.','The alphabet (c. 1800 BCE) made reading easier to learn.'],
+[['What was cuneiform first used for?',['Recording goods and accounts','Love poetry','Religious hymns only','Maps'],'Most early tablets are receipts and lists.'],
+ ['Why was the alphabet a breakthrough?',['A few dozen letters were easier to learn than hundreds of signs','It was prettier','It used numbers','It was secret'],'Literacy could spread beyond professional scribes.']]);
+L('Numbers and mathematics','Babylon, Egypt, India',[
+'Babylonians used base 60 and a place-value system. A clay tablet called Plimpton 322 (about 1800 BCE) lists sets of numbers related to right-angled triangles – over 1,000 years before Pythagoras.',
+'Egyptians used maths to re-measure fields after floods and to build pyramids with remarkable accuracy. The Rhind papyrus (about 1550 BCE) is a maths textbook with fractions, areas and volumes.',
+'The number system we use today – digits 0 to 9 with place value – came from India. The Indian mathematician Brahmagupta (628 CE) gave rules for using zero as a number. The system passed to the Islamic world and then to Europe, where it is called "Arabic numerals". Al-Khwarizmi (Baghdad, about 820 CE) wrote the book that gave us the word "algebra" – and his name gives us "algorithm".'],
+['Plimpton 322: Babylonian triangle maths ~1,000 years before Pythagoras.','Our digits 0–9 come from India, via the Arab world.','Al-Khwarizmi gave us the words algebra and algorithm.'],
+[['Where does our 0–9 number system come from?',['India, passed on through the Arab world','Rome','Greece','China'],'Europeans call them Arabic numerals.'],
+ ['The word "algorithm" comes from the name of:',['Al-Khwarizmi','Archimedes','Euclid','Aristotle'],'A Persian scholar in Baghdad\'s House of Wisdom.']]);
+L('Greek thinkers: reason and proof','6th – 3rd century BCE',[
+'Greek philosophers tried to explain nature without myths. Thales (about 600 BCE) predicted an eclipse and proposed that everything is made of water – wrong, but a natural explanation. Democritus suggested everything is made of tiny indivisible atoms.',
+'Euclid\'s Elements (about 300 BCE) built geometry from a few basic rules using logical proof; it was used as a textbook for over 2,000 years. Archimedes worked out the law of the lever, buoyancy ("Eureka!") and a close value for pi.',
+'Eratosthenes measured the Earth around 240 BCE. At noon in Syene the sun was directly overhead, while in Alexandria it cast a shadow at about 7°. Since 7° is about 1/50 of a circle, the Earth\'s circumference was 50 times the distance between the cities – he got very close to the real value of about 40,000 km.'],
+['Democritus proposed atoms around 400 BCE.','Euclid\'s Elements: geometry by proof, used for 2,000 years.','Eratosthenes measured Earth\'s size using shadows (~240 BCE).'],
+[['How did Eratosthenes measure the Earth?',['Comparing noon shadows in two cities a known distance apart','Sailing around it','From a tower','Using a telescope'],'Simple geometry and observation – a classic scientific method.'],
+ ['Who first proposed that everything is made of tiny atoms?',['Democritus','Plato','Hammurabi','Confucius'],'Atomos means "uncuttable" in Greek.']]);
+L('Libraries and the House of Wisdom','3rd century BCE – 13th century CE',[
+'The Library of Alexandria in Egypt, founded around 300 BCE, tried to collect every book in the world. Ships entering the harbour had their scrolls copied. It declined over centuries through fires, war and lack of funding, rather than one single disaster.',
+'In Baghdad, the Abbasid caliphs supported the House of Wisdom (from about 800 CE), where scholars translated Greek, Persian and Indian works into Arabic and added their own discoveries in maths, astronomy, medicine and optics. Ibn al-Haytham (about 1000 CE) used experiments to study light and is often called a pioneer of the scientific method. Ibn Sina (Avicenna) wrote The Canon of Medicine, used in Europe for 600 years.',
+'Much Greek knowledge reached medieval Europe through Arabic translations made in Spain and Sicily.'],
+['The Library of Alexandria declined slowly – no single fire destroyed it.','Baghdad\'s House of Wisdom translated and advanced world knowledge.','Ibn al-Haytham pioneered experimental science; Ibn Sina\'s Canon of Medicine.'],
+[['What did the House of Wisdom in Baghdad do?',['Translated and advanced Greek, Persian and Indian knowledge','Train soldiers','Mint coins','Store weapons'],'It was a centre of scholarship from about 800 CE.'],
+ ['How did much Greek knowledge reach medieval Europe?',['Through Arabic translations','It was never lost','From China','From the Vikings'],'Translation centres in Toledo and Sicily were key.']]);
+L('Chinese inventions that changed the world','Han to Song dynasty',[
+'China gave the world the "Four Great Inventions". Paper: refined by the official Cai Lun around 105 CE from bark, hemp and rags. The compass: magnetic lodestones were used in China for divination, then for navigation by about the 11th century CE.',
+'Gunpowder was discovered by alchemists searching for an elixir of life, probably in the 9th century CE, and used in fire-arrows and bombs. Printing: woodblock printing by the 7th–8th century (the Diamond Sutra of 868 CE is the oldest dated printed book), and movable type invented by Bi Sheng around 1040 CE – 400 years before Gutenberg.',
+'China also developed cast iron, the wheelbarrow, seismographs (Zhang Heng, 132 CE) and the stern-post rudder. Many of these reached Europe centuries later and helped transform it.'],
+['Four Great Inventions: paper, compass, gunpowder, printing.','Cai Lun refined paper c. 105 CE.','Bi Sheng invented movable type c. 1040 CE, 400 years before Gutenberg.'],
+[['Which of these is NOT one of China\'s "Four Great Inventions"?',['The steam engine','Paper','Gunpowder','The compass'],'The fourth is printing.'],
+ ['What is the oldest dated printed book?',['The Diamond Sutra (868 CE)','The Gutenberg Bible','The Qur\'an','The Iliad'],'Found in caves at Dunhuang, China.']]);
+
+// ============ TIMELINE ============
+const TL=[
+['c. 3.3 million years ago','re','Oldest known stone tools (Kenya)'],
+['c. 300,000 years ago','re','Earliest Homo sapiens (Jebel Irhoud, Morocco)'],
+['c. 100,000 BCE','rl','Earliest deliberate burials'],
+['c. 30,000 BCE','rl','Chauvet cave paintings, France'],
+['c. 13,000 BCE','wa','Jebel Sahaba – early evidence of group violence'],
+['c. 9500 BCE','rl','Göbekli Tepe built by hunter-gatherers'],
+['c. 10,000–9000 BCE','re','Farming begins in the Fertile Crescent'],
+['c. 8000 BCE','wa','Walls of Jericho'],
+['c. 4000 BCE','ci','First cities grow in Sumer (Uruk)'],
+['c. 3500 BCE','re','Horse domesticated on the steppes; wheel in use'],
+['c. 3300 BCE','re','Bronze Age begins in the Middle East'],
+['c. 3200 BCE','kn','Writing invented in Mesopotamia (cuneiform)'],
+['c. 3100 BCE','ci','Egypt unified'],
+['c. 2600 BCE','ci','Indus Valley cities flourish'],
+['c. 2560 BCE','ci','Great Pyramid of Giza'],
+['c. 2334 BCE','ci','Sargon of Akkad builds the first empire'],
+['c. 2100 BCE','po','Code of Ur-Nammu – oldest known law code'],
+['c. 1800 BCE','kn','First alphabet (Sinai)'],
+['c. 1754 BCE','po','Code of Hammurabi'],
+['c. 1600 BCE','ci','Shang dynasty China – oracle bones'],
+['c. 1500 BCE','rl','Vedas composed (roots of Hinduism)'],
+['c. 1500 BCE','ci','Olmec civilisation in Mexico'],
+['1274 BCE','wa','Battle of Kadesh – Egypt vs Hittites'],
+['c. 1200 BCE','re','Iron Age begins; Bronze Age collapse (c. 1177 BCE)'],
+['c. 1046 BCE','po','Zhou dynasty – Mandate of Heaven'],
+['c. 814 BCE','mo','Phoenicians found Carthage'],
+['c. 630–600 BCE','mo','First coins in Lydia'],
+['586 BCE','rl','Babylon destroys the First Temple in Jerusalem'],
+['c. 5th century BCE','rl','The Buddha teaches in India'],
+['551–479 BCE','po','Confucius'],
+['509 BCE','po','Roman Republic founded'],
+['508 BCE','po','Democracy in Athens (Cleisthenes)'],
+['c. 5th century BCE','wa','The Art of War (Sun Tzu)'],
+['490 & 480 BCE','wa','Marathon, Thermopylae and Salamis'],
+['399 BCE','po','Trial and death of Socrates'],
+['336–323 BCE','wa','Alexander the Great\'s conquests'],
+['c. 300 BCE','sp','Arthashastra (Kautilya) – India\'s spy manual'],
+['c. 300 BCE','kn','Euclid\'s Elements; Library of Alexandria founded'],
+['c. 240 BCE','kn','Eratosthenes measures the Earth'],
+['221 BCE','ci','Qin Shi Huang unifies China'],
+['216 BCE','wa','Battle of Cannae'],
+['c. 2nd century BCE','mo','Silk Road links China and the West'],
+['44 BCE','po','Julius Caesar assassinated'],
+['27 BCE','po','Augustus becomes first Roman emperor'],
+['c. 30–33 CE','rl','Crucifixion of Jesus'],
+['c. 105 CE','kn','Cai Lun refines paper in China'],
+['313 CE','rl','Constantine legalises Christianity'],
+['476 CE','po','End of the Western Roman Empire'],
+['c. 552 CE','sp','Silkworms smuggled to Byzantium'],
+['610 CE','rl','Revelation of the Qur\'an begins'],
+['622 CE','rl','The Hijra – start of the Islamic calendar'],
+['628 CE','kn','Brahmagupta\'s rules for zero'],
+['c. 800 CE','kn','House of Wisdom in Baghdad'],
+['c. 850 CE','sp','Al-Kindi invents frequency analysis'],
+['868 CE','kn','Diamond Sutra – oldest dated printed book'],
+['c. 1040 CE','kn','Bi Sheng invents movable type'],
+['1453 CE','po','Fall of Constantinople – end of the Byzantine Empire']
+];
+
+// YIL Origins app
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='yil-origins-v1';
+const blank=()=>({read:{},saved:{},hist:[],streak:{last:null,n:0},score:{}});
+let st;try{st=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){st=blank()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ALL=[];TOPICS.forEach(t=>t.ls.forEach((l,i)=>ALL.push(Object.assign(l,{tp:t,n:i}))));
+const byId=id=>ALL.find(l=>l.id===id);
+const TP=id=>TOPICS.find(t=>t.id===id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function bump(){const t=today(),s=st.streak;if(s.last===t)return;const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');s.n=s.last===ys?s.n+1:1;s.last=t}
+function dayLesson(){const d=new Date(),k=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);const un=ALL.filter(l=>!st.read[l.id]);const pool=un.length?un:ALL;return pool[k%pool.length]}
+
+let tab='home',view=null,tlf='all',Qz=null;
+
+function homeV(){const n=Object.keys(st.read).length,dl=dayLesson();
+ return`<section class="card hero"><div><div class="big">${n}/${ALL.length}</div><div class="sub">lessons read</div></div><div><div class="big">${st.streak.n?'🔥 '+st.streak.n:'👋'}</div><div class="sub">${st.streak.n?'day streak':'start today'}</div></div><div><div class="big">${st.hist.length?Math.round(st.hist.slice(0,10).reduce((a,h)=>a+h.r/h.n,0)/Math.min(10,st.hist.length)*100)+'%':'–'}</div><div class="sub">quiz average</div></div></section>
+ <section class="card"><h2>📖 Today's lesson</h2><button class="lrow big" data-les="${dl.id}"><span class="li">${dl.tp.i}</span><span><b>${esc(dl.t)}</b><span class="sub">${esc(dl.tp.n)} · ${esc(dl.era)}</span></span><span class="go">›</span></button>
+ <button class="btn pri wide" data-go="quiz10">⚡ Quick quiz – 10 mixed questions</button></section>
+ <section class="card"><h2>Topics</h2><div class="tgrid">${TOPICS.map(topicTile).join('')}</div></section>
+ <p class="help center">Short lessons on where everything came from – written as a starting point, not the last word. Dates for ancient events are often approximate (c. = "about").</p>`}
+function topicTile(t){const r=t.ls.filter(l=>st.read[l.id]).length;return`<button class="tile" data-topic="${t.id}"><span class="ti">${t.i}</span><b>${esc(t.n)}</b><span class="sub">${r}/${t.ls.length} read</span><span class="pbar"><i style="width:${r/t.ls.length*100}%"></i></span></button>`}
+
+function learnV(){if(view&&view.les)return lessonV(byId(view.les));if(view&&view.topic)return topicV(TP(view.topic));
+ const sv=Object.keys(st.saved).map(byId).filter(Boolean);
+ return`<section class="card"><h2>All topics</h2><div class="tgrid">${TOPICS.map(topicTile).join('')}</div></section>
+ ${sv.length?`<section class="card"><h2>⭐ Saved</h2>${sv.map(lrow).join('')}</section>`:''}`}
+function lrow(l){return`<button class="lrow" data-les="${l.id}"><span class="li">${st.read[l.id]?'✅':l.tp.i}</span><span><b>${esc(l.t)}</b><span class="sub">${esc(l.era)}</span></span><span class="go">›</span></button>`}
+function topicV(t){return`<button class="btn ghost" data-go="back">‹ All topics</button><section class="card"><h2>${t.i} ${esc(t.n)}</h2><p class="help">${esc(t.d)}</p>${t.ls.map(lrow).join('')}
+ <button class="btn pri wide" data-qt="${t.id}">Quiz on this topic</button></section>`}
+function lessonV(l){const t=l.tp,nx=t.ls[l.n+1],pv=t.ls[l.n-1];
+ return`<button class="btn ghost" data-go="back">‹ ${esc(t.n)}</button>
+ <article class="card les"><div class="era">${t.i} ${esc(t.n)} · ${esc(l.era)}</div><h2>${esc(l.t)}</h2>${l.body.map(p=>`<p>${esc(p)}</p>`).join('')}
+ <div class="key"><b>🔑 Remember</b><ul>${l.key.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
+ <div class="row"><button class="btn" data-sv="${l.id}">${st.saved[l.id]?'★ Saved':'☆ Save'}</button><button class="btn ${st.read[l.id]?'':'pri'}" data-rd="${l.id}">${st.read[l.id]?'✓ Read':'Mark as read'}</button></div></article>
+ <section class="card"><h2>❓ Check yourself</h2>${l.q.map((q,i)=>miniQ(l,q,i)).join('')}</section>
+ <div class="row">${pv?`<button class="btn" data-les="${pv.id}">‹ Previous</button>`:''}${nx?`<button class="btn pri" data-les="${nx.id}">Next ›</button>`:`<button class="btn pri" data-qt="${t.id}">Topic quiz</button>`}</div>`}
+const mini={};
+function miniQ(l,q,i){const k=l.id+'-'+i,opts=mini[k]||(mini[k]=shuffle(q[1])),pick=mini[k+'p'];
+ return`<div class="mq"><p class="qn">${esc(q[0])}</p>${opts.map((o,j)=>{const c=pick!=null&&o===q[1][0]?'ok':pick===j&&o!==q[1][0]?'no':'';return`<button class="opt ${c}" data-mq="${k}" data-j="${j}" ${pick!=null?'disabled':''}>${esc(o)}</button>`}).join('')}${pick!=null?`<p class="exp">${opts[pick]===q[1][0]?'✅ Correct. ':'❌ '}${esc(q[2])}</p>`:''}</div>`}
+
+function tlV(){const L=TL.filter(x=>tlf==='all'||x[1]===tlf);
+ return`<section class="card"><h2>🗓️ Timeline</h2><p class="help">From the first stone tools to the fall of Constantinople. Tap a topic to filter.</p>
+ <div class="chips"><button class="chip ${tlf==='all'?'on':''}" data-tlf="all">All</button>${TOPICS.map(t=>`<button class="chip ${tlf===t.id?'on':''}" data-tlf="${t.id}">${t.i} ${esc(t.n)}</button>`).join('')}</div></section>
+ <section class="card tl">${L.map(x=>`<div class="tli"><span class="dot">${TP(x[1]).i}</span><div><b>${esc(x[0])}</b><span>${esc(x[2])}</span></div></div>`).join('')}</section>`}
+
+function startQuiz(topic){const pool=ALL.filter(l=>!topic||l.tp.id===topic).flatMap(l=>l.q.map(q=>({q,l})));const qs=shuffle(pool).slice(0,10).map(x=>({q:x.q[0],o:shuffle(x.q[1]),c:x.q[1][0],e:x.q[2],l:x.l}));
+ Qz={topic,qs,i:0,a:Array(qs.length).fill(null),done:false};tab='quiz';render()}
+function quizV(){if(!Qz)return`<section class="card center"><h2>❓ Quiz</h2><p class="help">10 questions with explanations. Pick mixed or one topic.</p><button class="btn pri wide" data-go="quiz10">Mixed quiz</button></section>
+ <section class="card"><h2>By topic</h2>${TOPICS.map(t=>{const s=st.score[t.id];return`<button class="lrow" data-qt="${t.id}"><span class="li">${t.i}</span><span><b>${esc(t.n)}</b><span class="sub">${t.ls.length*2} questions${s!=null?` · best ${s}%`:''}</span></span><span class="go">›</span></button>`}).join('')}</section>`;
+ if(Qz.done){const r=Qz.qs.filter((q,i)=>Qz.a[i]===q.c).length;return`<section class="card center"><h2>${r>=8?'🏆':r>=5?'👍':'📚'} ${r} / ${Qz.qs.length}</h2><p class="help">${r>=8?'Excellent!':r>=5?'Good – review the ones you missed.':'Keep reading – the lessons have all the answers.'}</p><button class="btn pri wide" data-go="again">Try another</button><button class="btn wide" data-go="qhome">Back to quizzes</button></section>
+  ${Qz.qs.map((q,i)=>Qz.a[i]===q.c?'':`<section class="card"><p class="qn">${esc(q.q)}</p><p class="exp">✅ ${esc(q.c)} – ${esc(q.e)}</p><button class="btn ghost" data-les="${q.l.id}">Read: ${esc(q.l.t)} ›</button></section>`).join('')}`}
+ const q=Qz.qs[Qz.i],a=Qz.a[Qz.i];
+ return`<section class="card"><div class="row sp"><span class="sub">${Qz.i+1} / ${Qz.qs.length}</span><span class="sub">${q.l.tp.i} ${esc(q.l.tp.n)}</span></div><p class="qn">${esc(q.q)}</p>
+ ${q.o.map(o=>`<button class="opt ${a!=null&&o===q.c?'ok':a===o&&o!==q.c?'no':''}" data-qa="${esc(o)}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}
+ ${a!=null?`<p class="exp">${a===q.c?'✅ Correct. ':'❌ '}${esc(q.e)}</p><button class="btn pri wide" data-go="qnext">${Qz.i===Qz.qs.length-1?'See score':'Next ›'}</button>`:''}</section>`}
+
+function shareV(){return`<section class="card center"><h2>Share YIL Origins</h2><img src="qr.svg" alt="QR code" class="qr"><p class="help">Scan to open, then Add to Home Screen.<br>stevenmitogo-nana.github.io/yil-origins/</p>${navigator.share?'<button class="btn pri" data-go="share">Share link</button>':''}</section>
+ <section class="card"><h2>About</h2><p class="help">${ALL.length} lessons across ${TOPICS.length} topics, ${TL.length} timeline events and ${ALL.length*2} quiz questions. Works offline; your progress stays on this phone. Ancient dates are often approximate, and historians still debate many details – treat this as a starting point. Religious history is told from a historical view; each faith has its own account of its origins.</p>
+ <p class="help"><b>Want to go deeper?</b> Good next reads: <i>The Knowledge</i> (Lewis Dartnell) on rebuilding from scratch; <i>Guns, Germs, and Steel</i> (Jared Diamond); <i>Sapiens</i> (Yuval Noah Harari); <i>The Art of War</i> (Sun Tzu); <i>The Histories</i> (Herodotus); <i>A History of God</i> (Karen Armstrong).</p>
+ <button class="btn ghost wide" data-go="reset">Reset my progress</button></section>`}
+
+function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ $('view').innerHTML=tab==='home'?homeV():tab==='learn'?learnV():tab==='time'?tlV():tab==='quiz'?quizV():shareV();scrollTo(0,0)}
+function rerender(){const y=scrollY;render();scrollTo(0,y)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;if(tab==='learn')view=null;if(tab==='quiz'&&Qz&&Qz.done)Qz=null;render();return}
+ if(d.topic){tab='learn';view={topic:d.topic};render();return}
+ if(d.les){tab='learn';view={topic:byId(d.les).tp.id,les:d.les};render();return}
+ if(d.rd){if(st.read[d.rd])delete st.read[d.rd];else{st.read[d.rd]=today();bump();toast('✓ Marked as read')}save();rerender();return}
+ if(d.sv){if(st.saved[d.sv])delete st.saved[d.sv];else{st.saved[d.sv]=1;toast('★ Saved')}save();rerender();return}
+ if(d.mq){mini[d.mq+'p']=+d.j;const l=byId(view.les);if(!st.read[l.id]&&l.q.every((q,i)=>mini[l.id+'-'+i+'p']!=null)){st.read[l.id]=today();bump();save();toast('✓ Lesson marked as read')}rerender();return}
+ if(d.tlf){tlf=d.tlf;rerender();return}
+ if(d.qt){startQuiz(d.qt);return}
+ if(d.qa!=null){Qz.a[Qz.i]=d.qa;rerender();return}
+ const g=d.go;if(!g)return;
+ if(g==='back'){view=view&&view.les?{topic:view.topic}:null;render()}
+ else if(g==='quiz10')startQuiz(null);
+ else if(g==='qnext'){if(Qz.i<Qz.qs.length-1){Qz.i++;render()}else{Qz.done=true;const r=Qz.qs.filter((q,i)=>Qz.a[i]===q.c).length;st.hist.unshift({d:today(),t:Qz.topic||'mix',n:Qz.qs.length,r});st.hist=st.hist.slice(0,100);if(Qz.topic){const p=Math.round(r/Qz.qs.length*100);st.score[Qz.topic]=Math.max(st.score[Qz.topic]||0,p)}bump();save();render()}}
+ else if(g==='again')startQuiz(Qz.topic);
+ else if(g==='qhome'){Qz=null;render()}
+ else if(g==='reset'){if(d.sure){st=blank();save();render();toast('Progress reset')}else{d.sure=1;b.textContent='Tap again to reset everything'}}
+ else if(g==='share'){navigator.share({title:'YIL Origins',url:'https://stevenmitogo-nana.github.io/yil-origins/'}).catch(()=>{})}});
+render();
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body></html>
