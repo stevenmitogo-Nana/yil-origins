@@ -37,7 +37,7 @@ nav button span{font-size:22px}nav button.on{color:var(--c2)}
 .lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:12px 2px;font:inherit;cursor:pointer}
 .lrow:last-of-type{border-bottom:0}.lrow .li{font-size:24px;width:32px;text-align:center;flex:none}.lrow>span:nth-child(2){flex:1}.lrow .go{color:var(--mute);font-size:24px}
 .lrow.big{background:color-mix(in srgb,var(--c2) 10%,transparent);border-radius:12px;padding:12px;border:0}
-.les p{font-size:17px;line-height:1.6;margin:0 0 12px}.les h2{font-size:23px;line-height:1.25;margin:4px 0 12px}
+.les p{font-size:var(--fs,17px);line-height:1.6;margin:0 0 12px}.les h2{font-size:23px;line-height:1.25;margin:4px 0 12px}
 .era{color:var(--c2);font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.03em}
 .key{background:color-mix(in srgb,var(--c2) 12%,transparent);border-left:4px solid var(--c2);border-radius:10px;padding:10px 14px;margin:14px 0}.key ul{margin:6px 0 0;padding-left:20px}.key li{margin:4px 0}
 .qn{font-weight:700;font-size:17px;margin:4px 0 10px}
@@ -76,9 +76,20 @@ nav button span{font-size:22px}nav button.on{color:var(--c2)}
 a.btn{text-decoration:none;text-align:center}
 
 .deep{margin:14px 0;padding:12px 14px;border-left:4px solid var(--a,#b8862b);background:rgba(184,134,43,.08);border-radius:10px}.deep summary{cursor:pointer;margin-bottom:6px}
+
+#lvchip{display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:4px 10px 4px 4px;font:700 13px system-ui;cursor:pointer}
+.lvdot{width:24px;height:24px;border-radius:50%;background:var(--c2);display:flex;align-items:center;justify-content:center;font-size:13px}
+.goalc{display:flex;align-items:center;gap:14px}.goalc b{display:block}.ring{width:64px;height:64px;flex:none}.rbg{fill:none;stroke:var(--line);stroke-width:7}.rfg{fill:none;stroke:var(--c2);stroke-width:7;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .6s}.ring text{font:800 15px system-ui;fill:var(--ink)}
+.cont{margin-bottom:12px;border:1px solid var(--line)!important}.cont .sub{display:block}
+.wk{display:flex;gap:8px;height:130px;align-items:flex-end;margin-top:10px}.wkc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}.wkc i{display:block;width:100%;max-width:30px;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--c2) 45%,transparent)}.wkc i.now{background:var(--c2)}.wkv{font-size:11px;color:var(--mute);min-height:14px}.wkd{font-size:12px;color:var(--mute);font-weight:700}
+.ltools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}.ltools .chip{padding:6px 10px}
+#srch{width:100%;margin:0;font-size:16px}#sres .lrow:first-child{margin-top:6px}
+.lvup{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;animation:fi .25s}.lvupc{background:var(--card);color:var(--ink);border-radius:20px;padding:24px;text-align:center;max-width:340px;width:100%}.lvupc h2{margin:4px 0 8px}
+.pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{0%{transform:scale(.2)}100%{transform:scale(1)}}@keyframes fi{from{opacity:0}}
+nav button{font-size:11px}
 </style></head>
 <body><header><img src="icon-192.png" alt=""><h1>YIL Origins</h1></header>
-<main id="view"></main><nav><button data-tab="home"><span>🏠</span>Home</button><button data-tab="learn"><span>📚</span>Learn</button><button data-tab="guides"><span>🛠️</span>Guides</button><button data-tab="ask"><span>💬</span>Ask</button><button data-tab="quiz"><span>❓</span>Quiz</button></nav><div id="toast" role="status"></div>
+<main id="view"></main><nav><button data-tab="home"><span>🏠</span>Home</button><button data-tab="learn"><span>📚</span>Learn</button><button data-tab="guides"><span>🛠️</span>Guides</button><button data-tab="ask"><span>💬</span>Ask</button><button data-tab="quiz"><span>❓</span>Quiz</button><button data-tab="prog"><span>🏅</span>Progress</button></nav><div id="toast" role="status"></div>
 <script>// ===== Spanish: language setup, topics, UI, diagram labels =====
 let LANG='en';try{LANG=localStorage.getItem('yil-origins-lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){}
 const ESL={},ESG={},ESTL={},ESDYK={};
@@ -99,7 +110,7 @@ mw:["El mundo moderno","Del Renacimiento al smartphone: cómo se construyó el m
 we:["Riqueza e impuestos","Cómo se crea de verdad la riqueza y cómo funcionan los impuestos: lo que a mucha gente nunca le enseñan. Normas del Reino Unido 2026/27; no es asesoramiento financiero y las normas cambian."],
 br:["Cerebro e inteligencia","Cómo funciona el cerebro: neuronas, memoria, emociones, inteligencia, pensamientos y acciones."]};
 // UI strings (exact text) and patterns
-const ESU={"Ask":"Preguntar","💬 Ask a question":"💬 Hacer una pregunta","🗓️ Timeline":"🗓️ Cronología","💬 Ask":"💬 Preguntar","Home":"Inicio","Learn":"Aprender","Guides":"Guías","Timeline":"Cronología","Quiz":"Test",
+const ESU={"Progress":"Progreso","Ask":"Preguntar","💬 Ask a question":"💬 Hacer una pregunta","🗓️ Timeline":"🗓️ Cronología","💬 Ask":"💬 Preguntar","Home":"Inicio","Learn":"Aprender","Guides":"Guías","Timeline":"Cronología","Quiz":"Test",
 "lessons read":"lecciones leídas","day streak":"días seguidos","start today":"empieza hoy","quiz average":"media en tests",
 "📖 Today's lesson":"📖 Lección de hoy","⚡ Quick quiz – 10 mixed questions":"⚡ Test rápido – 10 preguntas variadas","Topics":"Temas",
 "🛠️ Practical guides":"🛠️ Guías prácticas","Step-by-step: safe water, fire, food, soap, first aid, navigation, shelter and more.":"Paso a paso: agua segura, fuego, comida, jabón, primeros auxilios, orientación, refugio y más.",
@@ -2475,7 +2486,7 @@ function srMastered(){return Object.values(st.sr||{}).filter(v=>v.b>=3).length}
 // XP & levels
 const LVLN={en:['Apprentice','Scribe','Scholar','Sage','Philosopher','Master','Elder','Keeper of Knowledge'],es:['Aprendiz','Escriba','Erudito','Sabio','Filósofo','Maestro','Anciano','Guardián del Saber']};
 const LVLX=[0,150,400,800,1400,2200,3300,5000];
-function xp(n,why){st.xp=(st.xp||0)+n;const lv=level();if(lv.i>(st.lvl||0)){st.lvl=lv.i;setTimeout(()=>toast((LANG==='es'?'🎉 ¡Nuevo nivel: ':'🎉 Level up: ')+lv.name+'!'),900)}checkBadges()}
+function xp(n,why){st.xp=(st.xp||0)+n;const lv=level();if(lv.i>(st.lvl||0))st.lvl=lv.i;checkBadges()}
 function level(){const x=st.xp||0;let i=0;LVLX.forEach((v,k)=>{if(x>=v)i=k});const nx=LVLX[i+1];return{i,name:LVLN[LANG==='es'?'es':'en'][i],x,next:nx,pct:nx?Math.round((x-LVLX[i])/(nx-LVLX[i])*100):100}}
 // badges
 const BDG=[
@@ -2494,6 +2505,7 @@ function progV(){const es=LANG==='es',lv=level(),S=bstats(),due=srDue().length,t
  return`<button class="btn ghost" data-tab="home">‹ ${es?'Inicio':'Home'}</button>
  <section class="card center"><div class="lvbig">${lv.i+1}</div><h2>${esc(lv.name)}</h2><p class="help">${lv.x} XP${lv.next?' · '+(lv.next-lv.x)+(es?' XP para el nivel ':' XP to level ')+(lv.i+2):''}</p><span class="pbar"><i style="width:${lv.pct}%"></i></span>
  <p class="help" style="margin-top:10px">${es?'Ganas XP: lección leída +10 · respuesta correcta +5 · habilidad aprendida +20 · repaso completado +15':'Earn XP: lesson read +10 · correct answer +5 · skill learned +20 · review finished +15'}</p></section>
+ ${goalPick()}${weekV()}
  <section class="card"><h2>🔁 ${es?'Repaso inteligente':'Smart review'}</h2><p class="help">${es?'Las preguntas que respondes vuelven a los 1, 3, 7, 30 y 90 días; si fallas, vuelven mañana. Así se fija en la memoria a largo plazo.':'Questions you answer come back after 1, 3, 7, 30 and 90 days; miss one and it returns tomorrow. This is how things move into long-term memory.'}</p>
  <div class="stats3"><div><b>${due}</b><span>${es?'para hoy':'due today'}</span></div><div><b>${tracked}</b><span>${es?'en seguimiento':'tracked'}</span></div><div><b>${S.mastered}</b><span>${es?'dominadas':'mastered'}</span></div></div>
  <button class="btn pri wide" data-go="review" ${due?'':'disabled'}>${due?(es?`Repasar ${Math.min(due,15)} preguntas`:`Review ${Math.min(due,15)} questions`):(es?'Nada pendiente hoy 👍':'Nothing due today 👍')}</button></section>
@@ -2506,6 +2518,63 @@ function gcalOrigins(h){const d=new Date(),ds=d.getFullYear()+String(d.getMonth(
  return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(LANG==='es'?'📖 YIL Origins: lección del día':'📖 YIL Origins: lesson of the day')+'&details='+encodeURIComponent('https://stevenmitogo-nana.github.io/yil-origins/')+'&dates='+ds+'T'+hh+'0000/'+ds+'T'+hh+'1500&ctz=Europe/London&recur='+encodeURIComponent('RRULE:FREQ=DAILY')}
 function startReview(){const ids=shuffle(srDue()).slice(0,15),qs=ids.map(qById).filter(Boolean).map(x=>({q:x.q[0],o:shuffle(x.q[1]),c:x.q[1][0],e:x.q[2],l:x.l,id:x.id}));if(!qs.length)return;Qz={topic:null,review:true,qs,i:0,a:Array(qs.length).fill(null),done:false};tab='quiz';render()}
 document.addEventListener('change',e=>{if(e.target.id==='rtime'){st.rtime=+e.target.value;save();render()}});
+
+// YIL Origins – extras: XP catch-up, daily goal, weekly chart, level-up screen, listen, text size, search, continue reading
+const ES_=()=>LANG==='es';
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function readToday(){const t=today();return Object.values(st.read).filter(v=>v===t).length}
+function goalN(){return st.goal||2}
+// wrap xp: daily log, goal bonus, level-up screen
+const _xp0=xp;
+xp=function(n){const before=level().i;st.dx=st.dx||{};const t=today();st.dx[t]=(st.dx[t]||0)+n;
+ const ks=Object.keys(st.dx).sort();if(ks.length>60)ks.slice(0,ks.length-60).forEach(k=>delete st.dx[k]);
+ st.lvl=Math.max(st.lvl||0,before);_xp0(n);
+ if(st.goalDay!==t&&readToday()>=goalN()){st.goalDay=t;st.goalsHit=(st.goalsHit||0)+1;st.xp+=25;st.dx[t]+=25;setTimeout(()=>toast(ES_()?'🎯 ¡Meta diaria cumplida! +25 XP':'🎯 Daily goal reached! +25 XP'),2400)}
+ const after=level().i;if(after>before)setTimeout(()=>lvlUp(level()),700);
+ if(st.streak&&st.streak.n>(st.bestStreak||0))st.bestStreak=st.streak.n;chip()};
+// catch up XP for progress made before levels existed
+function plusInit(){applyFs();(function(){if(st.xpv2)return;const base=Object.keys(st.read).length*10+Object.keys(st.gdone||{}).length*20+(st.hist||[]).reduce((a,h)=>a+(h.r||0)*5,0);
+ st.xp=Math.max(st.xp||0,base);st.lvl=level().i;st.xpv2=1;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}})();chip()}
+function lvlUp(lv){const es=ES_(),o=document.createElement('div');o.className='lvup';
+ o.innerHTML=`<div class="lvupc"><div class="lvbig pop">${lv.i+1}</div><p class="sub">${es?'¡Nuevo nivel!':'Level up!'}</p><h2>${esc(lv.name)}</h2><p class="help">${lv.next?(es?`Siguiente: ${LVLN.es[lv.i+1]} a ${lv.next} XP`:`Next: ${LVLN.en[lv.i+1]} at ${lv.next} XP`):(es?'¡Has llegado al nivel más alto!':'You reached the top level!')}</p><button class="btn pri wide">${es?'¡Genial!':'Great!'}</button></div>`;
+ o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o)}
+// header chip
+function chip(){let c=document.getElementById('lvchip');const h=document.querySelector('header');if(!h)return;
+ if(!c){c=document.createElement('button');c.id='lvchip';c.dataset.tab='prog';h.insertBefore(c,document.getElementById('langb'))}
+ const lv=level();c.innerHTML=`<span class="lvdot">${lv.i+1}</span>${st.streak&&st.streak.n?'🔥'+st.streak.n:'⭐'+lv.x}`;c.title=lv.name}
+// home cards
+function goalCard(){const es=ES_(),n=readToday(),g=goalN(),p=Math.min(1,n/g),R=26,C=2*Math.PI*R;
+ return`<section class="card goalc"><svg viewBox="0 0 64 64" class="ring"><circle cx="32" cy="32" r="${R}" class="rbg"/><circle cx="32" cy="32" r="${R}" class="rfg" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/><text x="32" y="37" text-anchor="middle">${n>=g?'✓':n+'/'+g}</text></svg>
+ <div><b>${n>=g?(es?'¡Meta de hoy cumplida! 🎉':'Today\'s goal done! 🎉'):(es?`Meta de hoy: ${g} lecciones`:`Today's goal: ${g} lessons`)}</b><span class="sub">${n>=g?(es?'Sigue leyendo si quieres – todo suma XP.':'Keep going if you like – everything earns XP.'):(es?`Te faltan ${g-n}. Cumplir la meta da +25 XP.`:`${g-n} to go. Hitting your goal gives +25 XP.`)}</span></div></section>`}
+function contCard(){const l=st.last&&byId(st.last);if(!l||st.read[l.id])return'';const es=ES_();
+ return`<button class="lrow big cont" data-les="${l.id}"><span class="li">▶️</span><span><span class="sub">${es?'Seguir leyendo':'Continue reading'}</span><b>${esc(l.t)}</b></span><span class="go">›</span></button>`}
+// weekly chart
+function weekV(){const es=ES_(),days=[],d=new Date();for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);days.push(x)}
+ const v=days.map(x=>(st.dx||{})[dstr(x)]||0),m=Math.max(50,...v),tot=v.reduce((a,b)=>a+b,0),wd=es?['D','L','M','X','J','V','S']:['S','M','T','W','T','F','S'];
+ return`<section class="card"><div class="row sp"><h2 style="margin:0">📊 ${es?'Últimos 7 días':'Last 7 days'}</h2><b>${tot} XP</b></div><div class="wk">${v.map((x,i)=>`<div class="wkc"><span class="wkv">${x||''}</span><i style="height:${Math.max(3,x/m*100)}%" class="${i===6?'now':''}"></i><span class="wkd">${wd[days[i].getDay()]}</span></div>`).join('')}</div></section>`}
+function goalPick(){const es=ES_();return`<section class="card"><h2>🎯 ${es?'Meta diaria':'Daily goal'}</h2><p class="help">${es?'¿Cuántas lecciones al día? Empieza poco: lo que cuenta es la constancia.':'How many lessons a day? Start small – being steady matters more than doing a lot.'}</p><div class="chips">${[1,2,3,5].map(n=>`<button class="chip ${goalN()===n?'on':''}" data-goal="${n}">${n} ${es?(n===1?'lección':'lecciones'):(n===1?'lesson':'lessons')}</button>`).join('')}</div>
+ <div class="stats3" style="margin-top:12px"><div><b>${st.goalsHit||0}</b><span>${es?'metas cumplidas':'goals hit'}</span></div><div><b>${st.streak.n}</b><span>${es?'racha actual':'current streak'}</span></div><div><b>${Math.max(st.bestStreak||0,st.streak.n)}</b><span>${es?'mejor racha':'best streak'}</span></div></div></section>`}
+// listen (text-to-speech, works offline)
+function speakLesson(id){const s=window.speechSynthesis;if(!s){toast(ES_()?'Tu móvil no puede leer en voz alta':'Your phone cannot read aloud');return}
+ if(s.speaking){s.cancel();lsBtn(false);return}const l=byId(id),D=(LANG==='es'&&ESDEEP[id])?ESDEEP[id]:(DEEP[id]||[]);
+ const parts=[l.t,...l.body,(ES_()?'Para recordar. ':'Remember. ')+l.key.join('. '),...(D.length?[(ES_()?'Leer más. ':'Read more. '),...D]:[])];
+ const vs=s.getVoices(),lg=ES_()?'es':'en',v=vs.find(x=>x.lang.toLowerCase().startsWith(lg+(lg==='en'?'-gb':'-es')))||vs.find(x=>x.lang.toLowerCase().startsWith(lg));
+ parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang=ES_()?'es-ES':'en-GB';if(v)u.voice=v;u.rate=st.rate||1;if(i===parts.length-1)u.onend=()=>lsBtn(false);s.speak(u)});lsBtn(true)}
+function lsBtn(on){const b=document.querySelector('[data-ls]');if(b)b.textContent=on?(ES_()?'⏹ Parar':'⏹ Stop'):(ES_()?'🔊 Escuchar':'🔊 Listen')}
+function lessonTools(l){const es=ES_(),words=[...l.body,...((LANG==='es'&&ESDEEP[l.id])||DEEP[l.id]||[])].join(' ').split(/\s+/).length,min=Math.max(1,Math.round(words/200));
+ return`<div class="ltools"><span class="sub">${l.n+1}/${l.tp.ls.length} · ⏱️ ${min} min</span><span class="row" style="gap:6px;margin:0"><button class="chip" data-ls="${l.id}">${es?'🔊 Escuchar':'🔊 Listen'}</button><button class="chip" data-fs="-1" aria-label="smaller">A−</button><button class="chip" data-fs="1" aria-label="bigger">A+</button></span></div>`}
+function applyFs(){document.documentElement.style.setProperty('--fs',(17+(st.fs||0)*2)+'px')}
+// search
+function searchBox(){const es=ES_();return`<section class="card"><input id="srch" type="search" placeholder="${es?'🔎 Buscar en todas las lecciones…':'🔎 Search all lessons…'}" autocomplete="off"><div id="sres"></div></section>`}
+function doSearch(q){const r=$('sres');if(!r)return;q=q.trim().toLowerCase();if(q.length<2){r.innerHTML='';return}
+ const ws=q.split(/\s+/),hits=ALL.map(l=>{const t=l.t.toLowerCase(),b=(l.body.join(' ')+' '+l.key.join(' ')+' '+(((LANG==='es'&&ESDEEP[l.id])||DEEP[l.id]||[]).join(' '))).toLowerCase();let s=0;for(const w of ws){if(t.includes(w))s+=5;else if(b.includes(w))s+=1;else return null}return{l,s}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,12);
+ r.innerHTML=hits.length?hits.map(h=>lrow(h.l)).join(''):`<p class="help">${ES_()?'Nada encontrado. Prueba otra palabra o usa 💬 Preguntar.':'Nothing found. Try another word or use 💬 Ask.'}</p>`}
+document.addEventListener('input',e=>{if(e.target.id==='srch')doSearch(e.target.value)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.goal){st.goal=+d.goal;save();rerender();e.stopImmediatePropagation()}
+ else if(d.ls){speakLesson(d.ls);e.stopImmediatePropagation()}
+ else if(d.fs){st.fs=Math.max(-1,Math.min(4,(st.fs||0)+ +d.fs));applyFs();save();e.stopImmediatePropagation()}
+ else if(d.tab||d.les||d.go||d.topic){try{speechSynthesis.cancel()}catch(x){}}},true);
 
 // "Ask" tab: offline search of the app's lessons + optional AI answers (Claude API key, shared with YIL Electrical)
 const AIK='yil-ai-key';
@@ -2575,7 +2644,7 @@ function dayLesson(){const d=new Date(),k=Math.floor((d-new Date(d.getFullYear()
 let tab='home',view=null,tlf='all',Qz=null;
 
 function homeV(){const n=Object.keys(st.read).length,dl=dayLesson();
- return`${levelCard()}<section class="card hero"><div><div class="big">${n}/${ALL.length}</div><div class="sub">lessons read</div></div><div><div class="big">${st.streak.n?'🔥 '+st.streak.n:'👋'}</div><div class="sub">${st.streak.n?'day streak':'start today'}</div></div><div><div class="big">${st.hist.length?Math.round(st.hist.slice(0,10).reduce((a,h)=>a+h.r/h.n,0)/Math.min(10,st.hist.length)*100)+'%':'–'}</div><div class="sub">quiz average</div></div></section>
+ return`${levelCard()}${contCard()}${goalCard()}<section class="card hero"><div><div class="big">${n}/${ALL.length}</div><div class="sub">lessons read</div></div><div><div class="big">${st.streak.n?'🔥 '+st.streak.n:'👋'}</div><div class="sub">${st.streak.n?'day streak':'start today'}</div></div><div><div class="big">${st.hist.length?Math.round(st.hist.slice(0,10).reduce((a,h)=>a+h.r/h.n,0)/Math.min(10,st.hist.length)*100)+'%':'–'}</div><div class="sub">quiz average</div></div></section>
  <section class="card"><h2>📖 Today's lesson</h2><button class="lrow big" data-les="${dl.id}"><span class="li">${dl.tp.i}</span><span><b>${esc(dl.t)}</b><span class="sub">${esc(dl.tp.n)} · ${esc(dl.era)}</span></span><span class="go">›</span></button>
  <button class="btn pri wide" data-go="quiz10">⚡ Quick quiz – 10 mixed questions</button><div class="row"><button class="btn" data-tab="ask">💬 Ask a question</button><button class="btn" data-tab="time">🗓️ Timeline</button></div></section>
  <section class="card"><h2>Topics</h2><div class="tgrid">${TOPICS.map(topicTile).join('')}</div></section>
@@ -2586,14 +2655,14 @@ function topicTile(t){const r=t.ls.filter(l=>st.read[l.id]).length;return`<butto
 
 function learnV(){if(view&&view.les)return lessonV(byId(view.les));if(view&&view.topic)return topicV(TP(view.topic));
  const sv=Object.keys(st.saved).map(byId).filter(Boolean);
- return`<div class="row" style="margin-bottom:12px"><button class="btn" data-tab="time">🗓️ Timeline</button><button class="btn" data-tab="ask">💬 Ask</button></div><section class="card"><h2>All topics</h2><div class="tgrid">${TOPICS.map(topicTile).join('')}</div></section>
+ return`${searchBox()}<div class="row" style="margin-bottom:12px"><button class="btn" data-tab="time">🗓️ Timeline</button><button class="btn" data-tab="ask">💬 Ask</button></div><section class="card"><h2>All topics</h2><div class="tgrid">${TOPICS.map(topicTile).join('')}</div></section>
  ${sv.length?`<section class="card"><h2>⭐ Saved</h2>${sv.map(lrow).join('')}</section>`:''}`}
 function lrow(l){return`<button class="lrow" data-les="${l.id}"><span class="li">${st.read[l.id]?'✅':l.tp.i}</span><span><b>${esc(l.t)}</b><span class="sub">${esc(l.era)}</span></span><span class="go">›</span></button>`}
 function topicV(t){return`<button class="btn ghost" data-go="back">‹ All topics</button><section class="card"><h2>${t.i} ${esc(t.n)}</h2><p class="help">${esc(t.d)}</p>${t.ls.map(lrow).join('')}
  <button class="btn pri wide" data-qt="${t.id}">Quiz on this topic</button></section>`}
-function lessonV(l){const t=l.tp,nx=t.ls[l.n+1],pv=t.ls[l.n-1];
+function lessonV(l){if(st.last!==l.id){st.last=l.id;save()}const t=l.tp,nx=t.ls[l.n+1],pv=t.ls[l.n-1];
  return`<button class="btn ghost" data-go="back">‹ ${esc(t.n)}</button>
- <article class="card les"><div class="era">${t.i} ${esc(t.n)} · ${esc(l.era)}</div><h2>${esc(l.t)}</h2>${l.body.map(p=>`<p>${esc(p)}</p>`).join('')}
+ <article class="card les"><div class="era">${t.i} ${esc(t.n)} · ${esc(l.era)}</div><h2>${esc(l.t)}</h2>${lessonTools(l)}${l.body.map(p=>`<p>${esc(p)}</p>`).join('')}
  ${(IMG[l.id]||[]).map(k=>DG[k]||'').join('')}
  <div class="key"><b>🔑 Remember</b><ul>${l.key.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
  ${deepV(l.id)}
@@ -2645,7 +2714,7 @@ function shareV(){return`<section class="card center"><h2>Share YIL Origins</h2>
 
 function trUI(root){if(LANG!=='es')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const r=UI(n.nodeValue);if(r!=null)n.nodeValue=r}}
 function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
- $('view').innerHTML=tab==='home'?homeV():tab==='learn'?learnV():tab==='time'?tlV():tab==='quiz'?quizV():tab==='guides'?guidesV():tab==='ask'?askV():tab==='prog'?progV():shareV();trUI($('view'));trUI(document.querySelector('nav'));scrollTo(0,0)}
+ $('view').innerHTML=tab==='home'?homeV():tab==='learn'?learnV():tab==='time'?tlV():tab==='quiz'?quizV():tab==='guides'?guidesV():tab==='ask'?askV():tab==='prog'?progV():shareV();trUI($('view'));trUI(document.querySelector('nav'));chip();scrollTo(0,0)}
 function rerender(){const y=scrollY;render();scrollTo(0,y)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab){tab=d.tab;if(tab==='learn')view=null;if(tab==='guides')gview=null;if(tab==='quiz'&&Qz&&Qz.done)Qz=null;render();return}
@@ -2673,6 +2742,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(g==='reset'){if(d.sure){st=blank();save();render();toast('Progress reset')}else{d.sure=1;b.textContent='Tap again to reset everything'}}
  else if(g==='share'){navigator.share({title:'YIL Origins',url:'https://stevenmitogo-nana.github.io/yil-origins/'}).catch(()=>{})}});
 (function(){const h=document.querySelector('header');if(!h)return;const b=document.createElement('button');b.id='langb';b.textContent=LANG==='es'?'🇬🇧 EN':'🇪🇸 ES';b.onclick=()=>{try{localStorage.setItem('yil-origins-lang',LANG==='es'?'en':'es')}catch(e){}location.reload()};h.appendChild(b)})();
+try{plusInit()}catch(e){console.error(e)}
 try{checkBadges()}catch(e){}
 render();
 </script>
