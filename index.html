@@ -3282,7 +3282,8 @@ document.addEventListener('click',e=>{const p=e.target.closest('.les p[data-hi]'
  else if(g==='bkcopy'){const t=bkData();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(bkDone).catch(()=>{const x=$('bktext');if(x){x.value=t;x.select()}})}
  else if(g==='bkpaste'){const x=$('bktext');if(x&&x.value.trim())bkRestore(x.value.trim())}
  else if(g==='tobackup'){tab='prog';render();setTimeout(()=>{const el=$('backup');if(el)el.scrollIntoView({behavior:'smooth'})},50)}},true);
-function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+let DLNS=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(x=>DLNS=x).catch(()=>{})}catch(e){}
+function dl(name,txt,type){if(DLNS){DLNS.save({filename:name,data:txt}).catch(()=>{});return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 
 // "Ask" tab: offline search of the app's lessons + optional AI answers (Claude API key, shared with YIL Electrical)
 const AIK='yil-ai-key';
