@@ -9426,6 +9426,118 @@ G('ow24','🧶','Knit your first scarf',OWY,'Knitting kept families warm for cen
 ['None – but mind sharp needle points around small children.'],[]);
 Object.assign(LG,{od2:['ow10','ow9','ow19'],od3:['od1','ow1','ow2','ow3','ow4','ow5','ow6','ow14','ow15','ow16','ow17','ow20'],od13:['ow8','ow23','ow24'],od33:['ow13','iv24','ow6','ow21','tp6'],od41:['ow12','ow18'],od42:['ow1','ow2','ow3','ow4','ow7','ow8','iv20','iv23','tp1','tp2','tp5','tp9'],od32:['iv20','iv28','tp2','tp3','tp4']});
 
+// Satellite messenger + more self-reliance inventions + vitamin meal planner
+Object.assign(DG,{
+satm:SV(480,230,`<circle cx="400" cy="35" r="18" fill="${GRY}" stroke="${INK}"/><rect x="360" y="28" width="22" height="14" fill="${BLUE}"/><rect x="418" y="28" width="22" height="14" fill="${BLUE}"/>${tx(300,75,'Iridium satellite (780 km up)')}<rect x="30" y="140" width="70" height="60" rx="10" fill="#333"/>${tx(32,215,'your phone')}<rect x="160" y="140" width="80" height="60" fill="${GRN}" stroke="${INK}"/>${tx(172,175,'ESP32',`fill="#fff"`)}<rect x="270" y="140" width="90" height="60" fill="${ACC}" stroke="${INK}"/>${tx(276,175,'RockBLOCK')}<path d="M100 170 L160 170" stroke="${BLUE}" stroke-dasharray="4 3"/>${tx(100,160,'Bluetooth')}<path d="M240 170 L270 170" stroke="${INK}" stroke-width="3"/>${tx(232,215,'serial')}<path d="M315 140 L395 55" stroke="${RED}" stroke-dasharray="6 4" stroke-width="2"/>${tx(372,120,'up to 340 bytes')}`,'DIY satellite messenger: phone → Bluetooth → ESP32 → Iridium modem → satellite → email/phone anywhere')
+});
+G('sv1','🛰️','Build your own satellite text messenger (no internet, no mobile signal)',IV5,'Send and receive short text messages and your GPS position from anywhere on Earth with a view of the sky – mountains, sea, or during a total network outage – using the Iridium satellite network. You build the device; Iridium carries the messages. It is the closest thing to building your own satellite phone legally.','1–2 days',
+['RockBLOCK 9603 Iridium modem with antenna (about £240) – it contains the certified Iridium 9603 transceiver','ESP32 development board (Bluetooth + Wi-Fi), GPS module (e.g. u-blox NEO-M8N)','LiPo battery 2,000 mAh+, charger board, 5 V boost converter (the modem draws bursts of current), waterproof box','Iridium airtime: line rental about £13 per month only in months you use it, plus credits (1 credit per 50 bytes) from the RockBLOCK management system','Phone with a Bluetooth serial / BLE terminal app (or a simple web page served by the ESP32)'],
+['Register the RockBLOCK on the Ground Control (RockBLOCK) management website, buy a month of line rental and some credits, and set where incoming messages are delivered (email address or web address).',
+ 'Wire the RockBLOCK to the ESP32 serial pins (TX/RX, ground, 5 V and the sleep pin) following the RockBLOCK datasheet; power it from a supply that can handle its short current bursts.',
+ 'Wire the GPS module to a second serial port.',
+ 'Install the IridiumSBD Arduino library and a GPS library; upload a sketch that: reads text you type on your phone over Bluetooth, adds GPS latitude/longitude, and sends it with sendSBDText(). Keep messages short – an Iridium SBD message from the device can be up to 340 bytes.',
+ 'Take it outside with a clear view of the sky. A send can take from under a minute to several minutes while it finds a satellite.',
+ 'Messages arrive at your chosen email. To reply, family send a message through the RockBLOCK website or its web API; the device checks for incoming messages each time it connects (set it to check every 15–30 minutes to save battery and credits).',
+ 'Add an SOS button that sends your position every 10 minutes when pressed, and a battery-level report.'],
+['This is not an emergency beacon: for life-threatening emergencies carry a registered PLB (personal locator beacon) or use 999/112, and tell people your plans.','Use only the certified modem – never modify its radio or antenna; transmitting on satellite frequencies with home-built radios is illegal without a licence.','Credits cost money – keep messages short and limit automatic sends.'],['satm']);
+G('sv2','📻','Emergency radio station: get your amateur (ham) radio licence',IV5,'When phones and internet fail, licensed radio amateurs can talk across town, the country – and even through amateur satellites and the International Space Station’s amateur radio when it passes over. In the UK the entry-level Foundation licence lets you build your own radio equipment.','A few weeks of study',
+['RSGB Foundation course book or a free online course (many clubs teach it)','Foundation exam (booked through the RSGB, can be taken online)','A dual-band (2 m / 70 cm) handheld radio and a better antenna to start','Notebook for your log; later a home-built antenna'],
+['Find a local amateur radio club through the Radio Society of Great Britain (RSGB) – clubs help beginners and run practical assessments.',
+ 'Study for the Foundation exam: safety, licence rules, basic electronics, antennas and operating practice. Your electrical training gives you a head start.',
+ 'Pass the exam and apply to Ofcom for your licence and call sign (the licence is free; you revalidate it online regularly).',
+ 'Start on local repeaters and simplex channels; join a weekly club “net”.',
+ 'Build a simple antenna (a 2 m J-pole or a dipole) – a great first build.',
+ 'Join RAYNET, the UK amateur radio emergency communications volunteer network, to help in real emergencies.',
+ 'Later, learn to work amateur satellites and the ISS during passes with a handheld and a directional antenna.'],
+['Transmitting without a licence is illegal.','Antennas near power lines can kill – never put them where they could touch overhead cables.','Follow RF exposure guidance for your power and antenna.'],[]);
+G('sv3','🥗','Plan a vitamin-rich week from real food',OWY,'Use this checklist to make sure your normal meals cover every vitamin – from food, the way it was done before pills. Based on NHS guidance.','30 minutes planning',
+['A notebook or this app’s notes','Your usual shopping list'],
+['Every day: at least 5 portions of fruit and vegetables in different colours – something orange (carrot, sweet potato – vitamin A), something green (broccoli, spinach – folate, K), something red or citrus (pepper, orange, kiwi – vitamin C).',
+ 'Every day: a wholegrain (oats, wholemeal bread – B1, B6, E) and a protein (eggs, dairy, fish, meat, beans or lentils – B vitamins).',
+ 'Most days: a handful of nuts or seeds and some plant oil (vitamin E).',
+ 'Once a week at least: oily fish such as sardines, mackerel or salmon (vitamin D, A, B12). Eggs and dairy add B12 and A.',
+ 'April–September: 15–30 minutes outdoors with arms and face uncovered on most days, without burning (vitamin D). October–March: follow NHS advice on vitamin D.',
+ 'If you eat no animal foods: include B12-fortified foods daily or follow NHS/BDA advice.',
+ 'Cook vegetables briefly (steam), store milk out of sunlight, and eat fruit fresh. Grow microgreens for very fresh greens.'],
+['Pregnancy, children under 5, older age and medical conditions have special vitamin advice – follow your GP, midwife or health visitor.','Don’t eat liver more than once a week; avoid it in pregnancy.'],[]);
+G('sv4','🏺','Ceramic pot water filter',IV5,'Invented by Guatemalan chemist Fernando Mazariegos in 1981 and spread worldwide by Potters for Peace, the ceramic pot filter is made from clay and sawdust fired into a porous pot. It removes most bacteria and parasites from water, using only gravity.','2–3 days (with drying and firing)',
+['Clay and fine sawdust or rice husks (roughly equal by volume – test batches)','Plaster or press mould for a pot (about 10 L)','Kiln capable of about 850–900 °C (pottery studio or community kiln)','Plastic bucket with a tap to hold the pot; optional colloidal silver solution used by filter makers'],
+['Mix clay, sawdust and water into a firm dough; the sawdust burns out in firing, leaving tiny pores.',
+ 'Press or shape into a pot with even walls (about 1–1.5 cm).',
+ 'Dry slowly for several days, then fire to around 850–900 °C.',
+ 'Test the flow rate: a good filter lets through about 1–3 litres per hour. Too fast means cracks or pores too big – reject it.',
+ 'Set the pot in a bucket with a tap. Pour water into the pot; clean water drips into the bucket.',
+ 'Scrub the inside gently when the flow slows, and never touch the outside or the clean water side with dirty hands.'],
+['Ceramic filters remove most bacteria and protozoa but not all viruses or chemicals – boil or disinfect water when in doubt, especially for babies.','Test filters – a cracked one gives a false sense of safety.','Kilns are extremely hot – use trained guidance.'],[]);
+G('sv5','🌾','Home seed vault: keep seeds alive for years',IV5,'The Svalbard Global Seed Vault in Norway (opened 2008) stores over a million seed samples at –18 °C as humanity’s backup. You can make a small version so your family always has seeds to grow food.','Half a day',
+['Open-pollinated seeds you have grown and saved, or bought','Silica gel sachets (with colour indicator) or dried rice','Airtight glass jars, paper envelopes, labels','Fridge or freezer space'],
+['Dry seeds thoroughly at room temperature in a dry, airy place for 1–2 weeks (never in an oven).',
+ 'Put seeds in labelled paper envelopes (variety, date, place grown).',
+ 'Place envelopes in a glass jar with a silica gel sachet – roughly equal weight of gel to seed – and seal.',
+ 'Store cold: a fridge (about 5 °C) or, if very dry, a freezer. A useful rule of thumb (Harrington’s rules): each 1% less seed moisture or 5 °C cooler roughly doubles storage life, within limits.',
+ 'Let jars warm to room temperature before opening, so moisture does not condense on cold seeds.',
+ 'Test germination every few years: place 10 seeds on damp paper towel and count how many sprout.',
+ 'Grow out and replace old stock regularly.'],
+['Some seeds (e.g. treated commercial seed) are coated in chemicals – keep away from children and food.','Moisture is the main enemy – keep jars sealed.'],[]);
+
+// Batch: Vitamins from real food (checked against NHS, NHS Wales/NI Direct and British Dietetic Association guidance, Dec 2026)
+ADD('bo');
+L('Vitamins from food, not pills','Nutrition',[
+'Vitamins are tiny amounts of natural substances the body needs but mostly cannot make itself. For most people, a varied diet – vegetables, fruit, wholegrains, pulses, nuts, seeds, eggs, dairy, fish and some meat – provides almost every vitamin. The NHS says most people should be able to get the vitamins they need from a varied, balanced diet.',
+'Vitamins come in two groups. Fat-soluble ones (A, D, E, K) are stored in the body, so you don’t need them every day – and too much can build up. Water-soluble ones (C and the B group) are not stored much, so you need them regularly.',
+'There are honest exceptions where food alone is often not enough: vitamin D in UK autumn and winter, folic acid before and in early pregnancy, and vitamin B12 for people who eat no animal foods. The next lessons explain each one.'],
+['A varied diet gives most vitamins.','A, D, E, K are stored; C and B group needed regularly.','Exceptions: winter vitamin D, pregnancy folic acid, B12 for vegans.'],
+[['Which vitamins are fat-soluble?',['A, D, E and K','C and B12','B1 and B2','Only C'],'They are stored in the body.'],['Which vitamins need topping up regularly?',['Vitamin C and the B group','Vitamin A only','Vitamin K only','None'],'They are water-soluble.']]);
+L('Vitamin A: eyes, skin and immunity','Nutrition',[
+'Vitamin A helps vision in dim light, keeps skin and linings (like the nose) healthy, and supports the immune system. Adults need about 700 µg a day (men) and 600 µg (women).',
+'Natural sources of ready-made vitamin A (retinol): cheese, eggs, oily fish, milk and yoghurt, and liver. Plants give beta-carotene, which the body turns into vitamin A: carrots, sweet potatoes, spinach and other leafy greens, red peppers, mango, papaya and apricots.',
+'Liver is extremely rich in vitamin A – having it more than once a week can be too much, and pregnant women should avoid liver and liver pâté because too much vitamin A can harm an unborn baby.'],
+['700 µg men / 600 µg women daily.','Retinol: eggs, cheese, oily fish; beta-carotene: carrots, sweet potato, greens.','Liver is very high – limit it; avoid in pregnancy.'],
+[['Which plant nutrient does the body turn into vitamin A?',['Beta-carotene','Vitamin C','Fibre','Iron'],'Orange and green vegetables.'],['Who should avoid liver?',['Pregnant women','Athletes','Children over 10 only','Nobody'],'Too much vitamin A can harm the baby.']]);
+L('The B vitamins from everyday food','Nutrition',[
+'B vitamins help release energy from food and keep the nervous system and blood healthy. Thiamin (B1) comes from peas, bananas, oranges, nuts and wholegrain bread. Riboflavin (B2) from milk, eggs, mushrooms and plain yoghurt – keep these out of sunlight, as UV light destroys riboflavin.',
+'Niacin (B3) comes from meat, fish, wheat flour and eggs; B6 from poultry, fish, peanuts, soya beans, wheatgerm, oats, bananas and milk (your gut bacteria also make some B6). Pantothenic acid (B5) and biotin (B7) are found in so many foods that deficiency is rare.',
+'Folate (B9) is in broccoli, Brussels sprouts, spinach and leafy greens, chickpeas, kidney beans and other pulses. Folate is easily destroyed by long boiling, so steam or lightly cook greens.'],
+['B1: peas, nuts, wholegrains; B2: milk, eggs, mushrooms.','B3 and B6: meat, fish, oats, bananas, soya.','Folate: greens and pulses – steam, don’t over-boil.'],
+[['What destroys riboflavin (B2)?',['UV light','Cold','Salt','Freezing'],'Store milk out of sunlight.'],['How should you cook greens to keep folate?',['Steam or cook lightly','Boil for a long time','Fry until crisp','Microwave for 30 minutes'],'Folate is fragile.']]);
+L('Vitamin B12: the honest truth','Nutrition',[
+'Vitamin B12 keeps blood and nerves healthy. Adults need about 1.5 µg a day. It is naturally found in animal foods: meat, fish, shellfish, eggs, milk and cheese. Someone who eats these regularly normally gets enough from food alone.',
+'Plant foods do not naturally contain reliable vitamin B12. Seaweed, spirulina and mushrooms are not dependable sources. The NHS and British Dietetic Association advise people on vegan diets to eat B12-fortified foods (some cereals, soya drinks, yeast extract or nutritional yeast) and the BDA suggests a supplement of around 10 µg a day – this is one case where avoiding all “laboratory” products is not safe.',
+'Deficiency can cause tiredness, anaemia, pins and needles and nerve damage that may be permanent. Older people and anyone with stomach or gut conditions can also absorb less – a GP blood test can check levels.'],
+['1.5 µg a day; found naturally in animal foods.','Plants are not reliable sources – vegans need fortified foods or a supplement.','Deficiency can damage nerves – get tested if worried.'],
+[['Where is vitamin B12 found naturally?',['Animal foods like meat, fish, eggs and dairy','Apples','Rice','Potatoes'],'Plants are not reliable.'],['What do the NHS and BDA advise for vegans?',['B12-fortified foods or a supplement','Eat more seaweed only','Nothing – plants have plenty','Only sunlight'],'Around 10 µg a day (BDA).']]);
+L('Vitamin C: daily fresh food','Nutrition',[
+'Vitamin C protects cells, keeps skin, blood vessels, bones and cartilage healthy, helps wounds heal and helps the body absorb iron from plant foods. Adults need 40 mg a day – the body cannot store it, so eat some daily.',
+'Great sources: oranges and other citrus, kiwi, strawberries, blackcurrants, peppers, broccoli, Brussels sprouts and potatoes. Rosehips were used in Britain in WWII because they are so rich in it.',
+'Vitamin C is destroyed by heat, air and long storage. Eat fruit fresh, cook vegetables briefly, and eat vitamin C foods with iron-rich plant foods (beans, lentils, greens) to boost iron absorption. Scurvy, caused by lack of vitamin C, killed many sailors before citrus was carried at sea.'],
+['40 mg a day; not stored – eat daily.','Citrus, kiwi, berries, peppers, broccoli, potatoes.','Heat destroys it; pair with plant iron.'],
+[['How much vitamin C do adults need daily?',['40 mg','4 g','400 mg','4 mg'],'Not stored – daily intake.'],['Which disease is caused by lack of vitamin C?',['Scurvy','Rickets','Beriberi','Pellagra'],'Sailors suffered it.']]);
+L('Vitamin D: sunlight and food','Nutrition',[
+'Vitamin D helps the body absorb calcium for strong bones, teeth and muscles. In the UK, from about late March/early April to the end of September most people make enough from sunlight on their skin when outdoors. You cannot overdose on vitamin D from sunlight.',
+'Food sources are few: oily fish (salmon, sardines, herring, mackerel, trout), egg yolks, red meat and liver (avoid liver in pregnancy). UK cows’ milk is generally not a good source.',
+'Honest point: from October to early March the UK sun is not strong enough, and few people eat enough oily fish to cover the gap. The NHS advises everyone to consider 10 µg a day in autumn and winter, and all year for people with dark skin, who cover most skin outdoors or are rarely outdoors. Too much from supplements can be harmful (adult maximum 100 µg a day).'],
+['Sunlight from about April to September makes enough.','Food: oily fish, eggs, red meat.','Oct–Mar the UK sun is too weak – NHS advises considering 10 µg.'],
+[['When can most people in the UK make enough vitamin D from sunlight?',['About late March/April to September','October to March','All year at night','Never'],'Winter sun is too weak.'],['Which food is a good natural source of vitamin D?',['Oily fish like sardines and salmon','Cucumber','White rice','Lettuce'],'Plus egg yolks.']]);
+L('Vitamins E and K','Nutrition',[
+'Vitamin E protects cell membranes and supports skin, eyes and immunity. Adults need about 4 mg (men) and 3 mg (women) a day. Sources: plant oils (sunflower, olive, rapeseed), nuts and seeds (sunflower seeds, almonds, peanuts) and wheatgerm.',
+'Vitamin K is needed for blood clotting and wound healing, and may help bones. Adults need about 1 µg per kg of body weight daily (75 µg if you weigh 75 kg). Sources: green leafy vegetables like broccoli and spinach, vegetable oils and cereal grains, with small amounts in meat and dairy. Gut bacteria also make some.',
+'Both are stored, so you do not need them every day. People taking blood-thinning medicine such as warfarin should keep their intake of leafy greens steady and follow their doctor’s advice.'],
+['E: oils, nuts, seeds, wheatgerm (4 mg men, 3 mg women).','K: leafy greens, oils, grains (~1 µg per kg).','Both stored; warfarin users keep greens consistent.'],
+[['How much vitamin K does a 70 kg adult need daily?',['About 70 µg','About 70 mg','About 7 g','None'],'Roughly 1 µg per kg.'],['Which foods are rich in vitamin E?',['Nuts, seeds and plant oils','Sugar','White bread','Water'],'Sunflower seeds, almonds.']]);
+L('A vitamin-rich day of real food','Putting it together',[
+'Breakfast: porridge oats with milk (or fortified soya drink), a handful of berries or a sliced banana, and a sprinkle of seeds – B vitamins, vitamin C, vitamin E.',
+'Lunch: a wholegrain sandwich with egg or sardines, spinach and tomato, plus an orange or a red pepper – vitamins A, B, C, D, K. Dinner: salmon or lentils with steamed broccoli, carrots and a jacket potato – vitamins A, B6, folate, C, D, K. Snacks: nuts, yoghurt, kiwi, raw carrot sticks.',
+'Tips: “eat a rainbow” of colours; aim for at least 5 portions of fruit and vegetables a day; have oily fish once a week if you eat fish; cook vegetables briefly; grow microgreens and sprouts for very fresh greens. Pregnant women and people with medical conditions should follow their midwife’s or GP’s advice, which may include specific supplements.'],
+['Oats, berries, seeds; eggs or sardines; salmon or lentils with veg.','Eat a rainbow; 5 a day; oily fish weekly.','Pregnancy and medical conditions: follow professional advice.'],
+[['What does “eat a rainbow” mean?',['Eat fruit and vegetables of many colours','Eat only red food','Eat sweets','Eat once a day'],'Different colours, different nutrients.'],['How often does the NHS suggest oily fish?',['At least once a week (if you eat fish)','Never','Three times a day','Once a year'],'Part of two portions of fish a week.']]);
+L('When food alone is not enough','Safety first',[
+'Being honest keeps you safe. Folic acid: the NHS advises women who could get pregnant to take 400 µg of folic acid daily from before pregnancy until 12 weeks, because food alone does not reliably prevent neural tube defects such as spina bifida.',
+'Vitamin D: in UK autumn and winter, and all year for some groups (dark skin, covered skin, rarely outdoors, babies and young children). Vitamin B12: for vegans, and some older people or those with gut conditions. Babies and children aged 6 months to 5 years: the NHS recommends vitamins A, C and D drops (unless drinking 500 ml or more of formula).',
+'These recommendations come from decades of evidence – choosing “natural only” in these cases can cause real harm. For everyone else, real food first, and ask a GP or pharmacist before taking high-dose supplements, as too much of some vitamins (A, D, B6) is harmful.'],
+['Folic acid 400 µg before pregnancy to 12 weeks.','Vitamin D in winter/for some groups; B12 for vegans; children’s drops.','Food first, but don’t refuse these – high doses can harm.'],
+[['How long does the NHS advise folic acid for pregnancy?',['From before pregnancy until 12 weeks','Only after birth','Only in the last month','Never'],'Prevents neural tube defects.'],['Why ask before taking high-dose supplements?',['Too much of some vitamins is harmful','They are illegal','They never work','They contain sugar only'],'Especially A, D and B6.']]);
+Object.assign(LG,{bo35:['tp6','ow20','sv3'],bo32:['tp6','ow4'],bo30:['tp5']});
+
 // "Read more" deep dives (English) – Rebuild
 const DEEP={},ESDEEP={};
 Object.assign(DEEP,{
