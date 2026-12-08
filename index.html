@@ -8912,6 +8912,337 @@ L('Pain: what it is for','Mind and body',[
 [['How long does pain last to be called chronic?',['More than three months','One day','One hour','Ten years'],'Nervous system sensitised.'],['What often helps chronic pain?',['Gentle movement and pacing','Complete bed rest forever','Ignoring sleep','Stronger painkillers only'],'Physio and psychology too.']]);
 TL.push(['1901 CE','bo','Landsteiner discovers the ABO blood groups']);
 
+// Level 5 – Exclusive inventions for self-reliance + Old ways (do it yourself)
+const IV5='🟣 Invent – Level 5 (exclusive self-reliance builds)',OWY='🧺 Old ways – do it yourself';
+Object.assign(DG,{
+ram:SV(480,230,`<rect x="10" y="30" width="90" height="40" fill="#cfe3f7" stroke="${INK}"/>${tx(14,24,'source (stream/pond)')}<path d="M100 60 L250 170" stroke="${INK}" stroke-width="8"/>${tx(60,150,'drive pipe (fall H)')}<rect x="245" y="160" width="40" height="30" fill="${GRY}" stroke="${INK}"/>${tx(225,210,'waste valve (clacks)')}<rect x="290" y="110" width="30" height="60" rx="10" fill="${ACC}" stroke="${INK}"/>${tx(325,140,'air chamber')}<path d="M305 110 L305 20 L390 20" stroke="${BLUE}" stroke-width="4" fill="none"/>${tx(320,15,'delivery – up to ~10× H')}`,'Hydraulic ram pump: falling water slams a valve shut and the pressure surge pushes some water far uphill – no power needed'),
+tlud:SV(470,230,`<rect x="140" y="50" width="120" height="160" fill="${GRY}" stroke="${INK}"/><rect x="155" y="90" width="90" height="110" fill="#c9a26b" stroke="${INK}"/>${tx(165,150,'fuel (pellets,')}${tx(165,166,'wood chips)')}<path d="M155 90 L245 90" stroke="${RED}" stroke-width="4"/>${tx(262,92,'flame front moves DOWN')}${tx(262,40,'secondary air burns the gas')}<circle cx="150" cy="60" r="4" fill="${BLUE}"/><circle cx="250" cy="60" r="4" fill="${BLUE}"/>${tx(10,226,'primary air (small holes)')}<path d="M110 200 L155 200" stroke="${BLUE}" stroke-width="3"/>`,'TLUD micro-gasifier: wood is turned to gas that burns cleanly on top, leaving biochar'),
+wal:SV(400,220,`<path d="M10 90 L390 90" stroke="${BRN}" stroke-width="3"/>${tx(12,84,'ground level')}<rect x="80" y="90" width="240" height="90" fill="#e9d8a6" stroke="${INK}"/>${tx(150,140,'beds 1.5–2.5 m below ground')}<path d="M70 60 L330 90" stroke="${BLUE}" stroke-width="4"/>${tx(110,55,'clear roof faces the winter sun')}<path d="M80 90 L80 60 L70 60" stroke="${INK}" stroke-width="6" fill="none"/>${tx(15,205,'earth keeps it near 10 °C all year – frost-free')}`,'Walipini (pit greenhouse): soil insulates, the sun heats – grow food through winter'),
+sah:SV(470,230,`<rect x="60" y="30" width="200" height="170" fill="#222" stroke="${INK}"/><rect x="70" y="40" width="180" height="150" fill="none" stroke="#666" stroke-dasharray="4 4"/>${tx(85,120,'black cans/downpipes',`fill="#fff"`)}<path d="M160 200 L160 215 L300 215" stroke="${BLUE}" stroke-width="4" fill="none"/>${tx(270,210,'cool room air in')}<path d="M160 30 L160 15 L300 15" stroke="${RED}" stroke-width="4" fill="none"/>${tx(270,30,'warm air out (+20–40 °C)')}${tx(275,110,'glazed box faces south')}`,'Solar air heater: sunlight heats black metal behind glass; air rises through and warms the room'),
+comp:SV(420,215,`<rect x="40" y="60" width="120" height="120" fill="${BRN}" stroke="${INK}"/>${tx(55,125,'bucket',`fill="#fff"`)}<rect x="30" y="40" width="140" height="20" fill="${GRY}" stroke="${INK}"/>${tx(40,35,'seat + lid')}<rect x="230" y="50" width="140" height="130" fill="#7a5" stroke="${INK}"/>${tx(245,120,'compost bay',`fill="#fff"`)}${tx(245,140,'12–24 months',`fill="#fff"`)}<path d="M170 120 L230 120" stroke="${INK}" stroke-width="3"/>${tx(30,200,'cover each use with sawdust; keep urine separate if you can')}`,'Composting toilet: no water, no smell when managed well – waste becomes safe compost after long composting'),
+mesh:SV(480,210,`${[[60,60],[200,40],[340,70],[120,160],[290,160]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="${ACC}" stroke="${INK}"/>`).join('')}<path d="M60 60 L200 40 L340 70 L290 160 L120 160 L60 60 M200 40 L120 160 M200 40 L290 160" stroke="${BLUE}" stroke-dasharray="5 4" fill="none"/>${tx(20,195,'each radio relays messages – no phone network (868 MHz)')}`,'LoRa mesh: small radios pass text messages from one to another across a town')
+});
+// ---------- LEVEL 5 INVENTIONS ----------
+G('iv20','💧','Hydraulic ram pump: lift water uphill with no electricity',IV5,'Patented in 1796 by Joseph-Michel Montgolfier – one of the two hot-air balloon brothers –, the ram pump uses the energy of falling water to pump a smaller amount much higher – day and night, for decades, with only two moving parts. Perfect for a garden, allotment or smallholding below a stream or spring.','1–2 days',
+['Drive pipe: rigid steel or thick HDPE, 25–50 mm, length about 5–10 × the fall (avoid soft hose)','Swing check valve (waste valve) and spring/flap check valve (delivery valve), same size as drive pipe','Pressure tank: sealed pipe section or old pressure vessel as an air chamber, with a Schrader valve to top up air','Fittings: tee, unions, ball valve, pressure gauge','Delivery pipe (smaller, e.g. 13–20 mm) to a storage tank uphill; intake screen'],
+['Find a source with a steady flow and a fall (H) of at least 1 m between the water surface and where the pump sits. Measure flow with a bucket and stopwatch.',
+ 'Rule of thumb: delivered water ≈ supply flow × H ÷ lift height × 0.6. E.g. 10 L/min with 2 m fall lifting 20 m gives about 0.6 L/min – over 850 L a day.',
+ 'Lay the drive pipe straight and firmly fixed, from a screened intake to the pump. Rigid pipe matters – the water hammer is the engine.',
+ 'Assemble: drive pipe → tee → waste valve (pointing up) and, on the side branch, delivery valve → air chamber → gauge → ball valve → delivery pipe.',
+ 'Open the intake. Push the waste valve down by hand a few times: water flows, the valve slams shut, the surge pushes water through the delivery valve. It should start clacking on its own about once a second.',
+ 'Adjust stroke length (waste valve weight or travel) for best delivery. Top up the air chamber pressure every few months (or include a snifter hole).',
+ 'Run the delivery pipe to a tank at the top; fit an overflow back to the stream.'],
+['Waste water must return to the stream – check you have the right to use it (abstraction rules apply above 20 m³/day in England).','Water hammer is powerful – use pressure-rated parts and wear eye protection when testing.','Not for drinking without treatment.'],['ram']);
+G('iv21','🔥','TLUD micro-gasifier stove that makes biochar',IV5,'A “Top-Lit UpDraft” stove turns wood chips, pellets, nutshells or dry twigs into gas that burns with a clean blue-yellow flame – far less smoke than a fire. What is left is biochar, which improves garden soil for centuries.','3–4 hours',
+['Two steel cans: an inner fuel can (e.g. 1 L paint tin, unused) and an outer can about 3–4 cm wider','Drill with metal bits, tin snips, gloves','Pot stand (bent steel bars) and a heat-proof base','Dry fuel: wood pellets, chips or twigs under 2 cm, moisture under 15%'],
+['Drill a ring of small primary air holes (6 mm) in the base of the inner can.',
+ 'Drill a ring of secondary air holes (8–10 mm) around the TOP of the inner can, just under the rim.',
+ 'Cut large air inlets near the bottom of the outer can; fit the inner can inside so air flows up the gap.',
+ 'Make a top “concentrator” ring (lid with a 6–8 cm hole) to mix gas and secondary air.',
+ 'Fill the inner can with fuel up to the secondary holes. Light the TOP with a little kindling. The flame front moves DOWN through the fuel, making gas that burns above.',
+ 'Cook on the pot stand. When the flames die, the fuel is char – tip it into a metal bucket and quench with water (or snuff it with a lid).',
+ 'Crush the biochar, soak it in diluted urine or compost tea for a week (“charging”), then mix into garden beds.'],
+['Use outdoors only – carbon monoxide.','Never use galvanised or painted cans – heated zinc and paint give toxic fumes.','Keep a fire extinguisher or water nearby; let it cool fully.'],['tlud']);
+G('iv22','❄️','Ultra-efficient fridge from a chest freezer',IV5,'A chest freezer has thick insulation and keeps cold air in when you open it (cold air sinks). Converted to a fridge with an external thermostat, many use only a fraction of the energy of an upright fridge – ideal for solar or off-grid living.','1 hour',
+['A new or good chest freezer (A-rated, small–medium)','External plug-in thermostat controller with a probe (rated for the freezer’s current)','Baskets or crates for organising','Fridge thermometer'],
+['Plug the thermostat into the socket and the freezer into the thermostat.',
+ 'Feed the probe into the freezer through the seal (flat cable) and tape it halfway down, away from the walls.',
+ 'Set to about 4 °C with a 1–2 °C differential (switch on at 5, off at 3).',
+ 'Use crates so you can lift food out; keep drinks at the bottom where it is coldest.',
+ 'Check with a fridge thermometer for a few days. Measure energy with a plug-in meter – you may see well under 0.3 kWh a day.',
+ 'Wipe out condensation weekly (a small towel at the bottom helps).'],
+['Keep food at or below 5 °C (Food Standards Agency).','Check the thermostat is rated for the compressor’s starting current.','Do not modify the freezer’s internal wiring.'],[]);
+G('iv23','📡','Off-grid text messaging network (LoRa mesh / Meshtastic)',IV5,'When phone networks fail, small LoRa radios can pass text messages and GPS positions between family and neighbours for several kilometres – each one relaying the others. No SIM, no subscription, low power, and legal licence-free use in the UK at 868 MHz.','2–3 hours',
+['2 or more LoRa boards with 868 MHz radio (e.g. Heltec V3, LILYGO T-Beam, RAK WisBlock)','Matching 868 MHz antennas (never power on without the antenna)','USB-C cables and a phone with the Meshtastic app','Small LiPo batteries or USB power banks; optional small solar panel for a rooftop relay','Waterproof box for an outdoor relay node'],
+['Flash the Meshtastic firmware using the official web flasher in a Chrome browser over USB.',
+ 'Pair each radio to a phone by Bluetooth in the Meshtastic app. Set the region to EU_868.',
+ 'Create a private channel with your own encryption key and share it (QR code) with family radios.',
+ 'Send test messages across the house, then the street. Note how far it reaches.',
+ 'For range, put one node high up (loft, roof, hill) running on a power bank or solar as a “router/repeater”.',
+ 'Agree a family emergency plan: channel name, check-in times, meeting point.'],
+['Respect UK limits: 868 MHz licence-exempt rules (duty cycle and power) – use the default EU_868 settings.','Do not climb roofs without proper safety – use a pole or a professional.','Encrypt your private channel; the default public channel is readable by others.'],['mesh']);
+G('iv24','🌱','Walipini: an underground greenhouse for year-round food',IV5,'Developed for the cold high plains of Bolivia, a walipini is a greenhouse dug into the ground. The surrounding earth stays at a steady temperature, so it stays frost-free in winter and cooler in summer – growing salads, herbs and seedlings all year.','2–4 weekends',
+['A sunny site with good drainage and no high water table','Digging tools or a mini-digger; timber or blocks for retaining walls','Polycarbonate twin-wall sheet for the roof; timber frame','Drainage gravel, pipe; insulation board for the north wall; thermometer','Optional: water barrels painted black as a heat store'],
+['Check the water table by digging a test hole in winter – it must stay dry. Check planning rules for larger structures.',
+ 'Orient the long side east–west so the roof faces south.',
+ 'Dig 1.5–2 m deep (less in wet ground). Shore the walls with blocks, sleepers or rammed earth; slope the south wall slightly.',
+ 'Lay drainage gravel and a perforated pipe to a soakaway.',
+ 'Build the roof frame angled roughly to the winter sun (latitude + 15° from horizontal works well in the UK). Fit polycarbonate.',
+ 'Insulate the north wall above ground; add black water barrels against it to store heat.',
+ 'Add steps, a door and vents for summer. Grow winter salads, kale, herbs and start seedlings early.'],
+['Deep holes can collapse – shore the sides and never work alone in a trench.','Plan drainage carefully; flooding ruins it.','Check for buried cables and pipes before digging.'],['wal']);
+G('iv25','☀️','Solar air heater for a room or workshop',IV5,'A glazed box with blackened metal faces the sun and heats air that flows into the room. On a sunny winter day it can add free heat for hours – no fuel, no bills.','1–2 days',
+['Timber box about 2 m × 1 m, 100 mm deep, with insulation board at the back','Black-painted aluminium cans (tops/bottoms cut out) or aluminium downpipes, high-temperature matt black paint','Polycarbonate or toughened glass cover','Two vents/ducts to the room (low inlet, high outlet); optional small USB/solar fan and a backflow flap'],
+['Mount on a south-facing wall below a window or with ducts through the wall.',
+ 'Insulate the back and sides; paint everything inside matt black.',
+ 'Stack cans into columns (glue with high-temperature silicone) or fit downpipes vertically between top and bottom manifolds.',
+ 'Connect a low inlet duct from the room to the bottom and a high outlet duct from the top back into the room.',
+ 'Seal the glazing well. Fit a one-way flap so warm room air does not flow out at night.',
+ 'Add a small fan powered by a solar panel – it runs only when the sun shines, exactly when heat is available.'],
+['Use only clean, food-grade cans; let paint fully cure before use (fumes).','Check wall penetrations are sealed against damp and pests.','Keep combustible materials clear of hot surfaces.'],['sah']);
+G('iv26','🍲','Box solar oven that really cooks',IV5,'On a sunny day a well-made box solar cooker reaches 100–150 °C – enough to cook rice, stews, bread and to pasteurise water – using no fuel at all.','3–4 hours',
+['Two cardboard boxes (one inside the other, 5 cm gap), or plywood','Insulation (newspaper, wool, polystyrene) for the gap','Black inner tray, glass or oven bag for the window','Reflector lid lined with aluminium foil or mirror film','Dark, thin pots with lids; oven thermometer'],
+['Line the inner box with foil and put a black tray in the bottom.',
+ 'Fill the gap between boxes with insulation.',
+ 'Make a lid with a clear window (glass or a double layer of oven bag) sealed tightly.',
+ 'Attach a foil reflector flap above to bounce extra sunlight into the window; prop it with a stick.',
+ 'Point at the sun and re-aim every 30–60 minutes. Use dark pots with lids.',
+ 'Cook slow foods: rice (2 hours), stews (3–4 hours), eggs, bread. Water held at 65 °C for 6 minutes is pasteurised (a WAPI wax indicator helps).'],
+['Pots get very hot – use gloves.','Reflected sunlight can damage eyes – don’t stare into the reflector.','Keep cooked food hot (above 63 °C) or eat promptly.'],[]);
+G('iv27','🚽','Composting toilet for a cabin, allotment or emergency',IV5,'A composting toilet uses no water and, managed properly, does not smell. Over a long time, waste becomes safe compost for trees and ornamental plants.','1 day',
+['Sturdy wooden box with a toilet seat and lid','Two or more 20–25 L buckets with lids','Dry cover material: sawdust, wood shavings or coir','Optional urine-diverting insert','Compost bays (two or three) with lids, thermometer'],
+['Build a box to hold the bucket under the seat at normal toilet height; vent it to the outside if indoors.',
+ 'After each use, cover with a scoop of sawdust – this stops smell and flies.',
+ 'If possible, divert urine separately (it can be diluted 1:10 with water for watering grass and trees).',
+ 'Empty full buckets into a dedicated compost bay, covering with straw or sawdust. Never add to vegetable compost.',
+ 'Fill one bay for a year, then leave it to mature for at least another year while using the next bay.',
+ 'Use finished compost around trees and ornamentals rather than on food crops.'],
+['Wash hands with soap every time.','Keep compost well away from wells, streams and drinking water.','Check local rules before permanent installation; never empty into drains or watercourses.'],['comp']);
+G('iv28','🪴','Greywater reed bed: reuse shower and sink water',IV5,'Greywater from showers, baths and washing machines (not toilets) can water gardens instead of going down the drain. A small reed bed filters it naturally.','2–3 days',
+['Diverter valve on the waste pipe (switch back to drain in winter or when using harsh products)','Settling/grease tank with a filter','Lined trench or IBC with gravel and reeds (Phragmites or native wetland plants)','Perforated pipe, outlet to a mulched planting area'],
+['Use only plant-friendly soaps (low sodium, no bleach or boron).',
+ 'Fit a diverter so you can send water to the sewer when needed.',
+ 'Pass greywater through a settling tank to catch hair, lint and grease.',
+ 'Feed it into a lined gravel bed planted with reeds, entering below the gravel surface (no standing water).',
+ 'From the outlet, send filtered water to mulch basins around trees and shrubs – not on edible leaves.',
+ 'Clean the filter weekly; never store greywater for more than 24 hours.'],
+['Never use greywater for drinking or on salad crops.','Keep away from wells and boundaries; follow Building Regulations Part H and water company rules.','Never include toilet water (blackwater).'],[]);
+G('iv29','🐔','Solar automatic chicken coop door',IV5,'Opens at sunrise and closes at dusk by itself, protecting hens from foxes even when you are away or late home.','Half a day',
+['12 V linear actuator or small geared motor with a sliding door','Light sensor or a microcontroller (ESP32/Arduino) with an RTC module','10 W solar panel, 12 V charge controller, 7 Ah sealed battery','Limit switches, waterproof box, cable glands'],
+['Make a vertical sliding door in runners (aluminium or plastic) so it drops closed under gravity.',
+ 'Mount the actuator or motor with a cord to lift the door; add limit switches at top and bottom.',
+ 'Wire the solar panel → charge controller → battery → controller → motor driver.',
+ 'Program: open at sunrise (or light level up for 10 minutes), close 30 minutes after dusk so all hens are inside.',
+ 'Add a manual override button and a low-battery warning LED.',
+ 'Test for a week while watching that no hen gets trapped.'],
+['Make sure the door cannot crush a bird – use limit switches and low force.','Weatherproof all connections.','Foxes dig – secure the run too.'],[]);
+G('iv30','🔋','Stove-top thermoelectric charger',IV5,'A thermoelectric generator (TEG) turns heat difference directly into electricity – no moving parts. Placed on a wood stove, it can charge phones and run LED lights during a power cut.','2–3 hours',
+['Thermoelectric (TEG) modules rated for high temperature (e.g. SP1848 for up to ~150 °C)','Aluminium plate for the hot side, large heatsink (with small fan) for the cold side','Thermal paste, bolts','DC-DC boost/buck converter with USB output, voltmeter'],
+['Sandwich the TEG modules between the aluminium hot plate and the heatsink with thermal paste.',
+ 'Wire modules in series for more voltage.',
+ 'Connect to a USB converter with a wide input range.',
+ 'Place on a stove top or near the flue (not in a direct flame). The bigger the temperature difference, the more power – keep the cold side cool.',
+ 'Expect a few watts – enough for phones, LED lamps and a radio.'],
+['Never exceed the module temperature rating – they fail and can melt solder.','Hot surfaces – use gloves and keep children away.','Never block stove air supply or flue.'],[]);
+// ---------- OLD WAYS – DO IT YOURSELF ----------
+G('ow1','🍞','Bake bread without an oven',OWY,'For most of history people baked flatbreads on hot stones or in pots over a fire. You can make good bread with just a pan or a lidded pot.','1–3 hours',
+['500 g flour, 1 tsp salt, 300 ml warm water','7 g dried yeast (or sourdough starter) – or none for flatbreads','Heavy frying pan, or a cast-iron pot with lid for fire baking'],
+['Flatbread (no yeast): mix flour, salt, water and a spoon of oil into a soft dough; knead 5 minutes; rest 20 minutes.',
+ 'Divide into balls, roll thin, cook in a dry hot pan 1–2 minutes each side until puffed and spotted.',
+ 'Pot bread: mix dough with yeast, knead 10 minutes, let rise until doubled (1–2 hours).',
+ 'Shape, place on baking paper in a preheated cast-iron pot, cover with the lid.',
+ 'On a fire, put the pot on a bed of embers and shovel embers onto the lid (“Dutch oven”). Bake about 30–40 minutes, checking after 25.',
+ 'Bread is done when the base sounds hollow when tapped.'],
+['Use gloves – pots and embers are very hot.','Never use a pot with plastic handles in a fire.'],[]);
+G('ow2','🧈','Make butter, buttermilk and soft cheese',OWY,'Farm families turned milk into foods that keep longer. Butter and fresh cheese are easy at home.','30–60 minutes',
+['600 ml double cream (for butter)','2 litres whole milk and the juice of 2 lemons or 4 tbsp vinegar (for paneer-style cheese)','Jar with lid or mixer, sieve, clean muslin cloth, salt'],
+['Butter: let cream warm slightly; shake in a jar or whisk until it thickens, then suddenly splits into yellow butter and liquid (buttermilk).',
+ 'Pour off the buttermilk (great for scones and pancakes).',
+ 'Wash the butter in cold water, squeezing until the water runs clear – this makes it keep longer. Add salt if you like.',
+ 'Cheese: heat milk to just boiling, take off heat, stir in lemon juice until curds separate from greenish whey.',
+ 'Pour into a muslin-lined sieve, rinse, squeeze, then press under a weight for 1 hour.',
+ 'Keep cool and use within a few days; use the whey in bread or soups.'],
+['Use clean equipment; keep dairy chilled.','Raw milk carries risks – use pasteurised milk.'],[]);
+G('ow3','🥛','Make yoghurt at home',OWY,'Yoghurt was a way to keep milk safe for longer in hot countries for thousands of years. All you need is milk, a spoon of live yoghurt and warmth.','10 minutes + 8 hours',
+['1 litre milk','2 tbsp live natural yoghurt (starter)','Thermometer, clean jar, insulated box or towels'],
+['Heat milk to about 85 °C (steaming, just before boiling) and hold for a few minutes – this gives thicker yoghurt.',
+ 'Cool to 43–45 °C (you can keep a finger in it for 10 seconds).',
+ 'Stir in the starter yoghurt.',
+ 'Keep warm (around 40 °C) for 6–10 hours – in a haybox, wrapped in towels or in an oven with just the light on.',
+ 'Chill. Save two spoons as the starter for next time.',
+ 'For Greek-style, strain through muslin for a few hours.'],
+['If it smells bad or grows mould, throw it away.','Use clean jars.'],[]);
+G('ow4','🥬','Ferment vegetables (sauerkraut)',OWY,'Lacto-fermentation preserved cabbage through winters across Europe and Asia. Salt lets good bacteria make acid that keeps food safe for months.','30 minutes + 1–4 weeks',
+['1 kg cabbage','20 g salt (2% of the cabbage weight)','Large clean jar, weight (small jar of water), cloth'],
+['Shred the cabbage finely; weigh it and add 2% salt.',
+ 'Massage and squeeze for 5–10 minutes until it releases lots of liquid.',
+ 'Pack tightly into the jar, pressing until the liquid covers the cabbage.',
+ 'Weigh it down so everything stays under the brine; cover with a cloth.',
+ 'Leave at room temperature (18–22 °C) for 1–4 weeks, tasting from day 5. Bubbles are normal.',
+ 'When sour enough, close and keep cool. It keeps for months.'],
+['Keep vegetables under the brine – anything above can mould.','Throw away if slimy, pink-fuzzy or foul-smelling.'],[]);
+G('ow5','🥩','Salt-cure and smoke fish or meat',OWY,'Before fridges, salting and smoking kept meat and fish for months. A simple dry cure and cold-smoke is still the base of bacon, kippers and smoked salmon.','2–5 days',
+['Fresh fish fillets or pork belly','Cure: 2 parts salt to 1 part sugar (by weight)','Container, cling film, rack','Smoker or a lidded barbecue; hardwood chips (oak, beech, apple)'],
+['Cover the meat or fish completely in cure (about 50 g per kg for bacon-style, more for fish), wrap and refrigerate.',
+ 'Fish: 12–24 hours; pork belly: about 5–7 days, turning daily.',
+ 'Rinse, pat dry, and leave uncovered in the fridge overnight to form a tacky skin (pellicle).',
+ 'Hot-smoke at 70–80 °C until cooked through (fish 1–2 hours), or cold-smoke below 30 °C for flavour only (then cook before eating).',
+ 'Store chilled; hot-smoked fish keeps several days, bacon a couple of weeks.'],
+['Cold-smoked meat is not cooked – cook it before eating.','Commercial curing salts (nitrite) must be measured exactly – too much is toxic.','Keep everything chilled during curing.'],[]);
+G('ow6','🥔','Store potatoes and roots all winter (clamp and cellar)',OWY,'Farmers stored harvests for months in earth “clamps” and cellars without electricity.','2–3 hours',
+['Dry, undamaged potatoes, carrots, beetroot','Straw, soil, a spade','Or: wooden crates, sand, a cool dark shed'],
+['Harvest on a dry day; let potatoes dry on the surface for a few hours, then “cure” in a dark place for 2 weeks to toughen skins.',
+ 'Sort carefully – one rotten potato can spoil the lot.',
+ 'Clamp: on a well-drained spot, pile roots in a ridge on straw, cover with 15–20 cm of straw, then 15 cm of soil, leaving a straw “chimney” at the top for ventilation.',
+ 'Cellar/shed: pack carrots and beetroot in boxes of damp sand; keep potatoes in hessian or paper sacks in the dark at 5–10 °C.',
+ 'Check monthly and remove any that soften.'],
+['Green potatoes contain solanine – cut away green parts or discard.','Keep rodents out with mesh.'],[]);
+G('ow7','🔪','Sharpen knives, axes and tools with a whetstone',OWY,'Every household once knew how to keep a blade sharp. A sharp tool is safer – it cuts with less force and slips less.','20 minutes',
+['Combination whetstone (e.g. 400/1000 grit) and water or oil as the maker says','Cloth, a marker pen','Leather strop (optional)'],
+['Soak water stones for 10 minutes (oil stones need a few drops of oil).',
+ 'Colour the bevel edge with marker to see where you are grinding.',
+ 'Hold the blade at its angle – about 15–20° for kitchen knives, 25–30° for axes.',
+ 'Push the blade across the coarse side, edge first, in smooth strokes, until a tiny burr forms along the whole opposite side.',
+ 'Repeat on the other side, then move to the fine side and alternate single strokes.',
+ 'Strop on leather (edge trailing) and test by slicing paper.'],
+['Cut away from your body; keep fingers behind the edge.','Store sharp tools guarded.'],[]);
+G('ow8','🧵','Mend clothes: sew a button, patch and darn',OWY,'Clothes were once mended again and again. These three skills save money and waste.','30 minutes each',
+['Needles, strong thread, buttons','Fabric patches, darning wool, a darning mushroom (or a ladle)','Scissors, pins'],
+['Button: double thread, knot it. Go up through the fabric and button holes 6–8 times, leaving a little slack; wind thread around the stem underneath, then knot at the back.',
+ 'Patch: cut a patch 2 cm bigger than the hole, fold edges under, pin on the inside or outside, and stitch round with small whip stitches.',
+ 'Darn (socks, jumpers): stretch the hole over the darning mushroom. Sew parallel lines across the hole and 1 cm beyond.',
+ 'Then weave across them at right angles, over-under, like a tiny loom.',
+ 'Running stitch for seams that have come apart; back stitch for strength.'],
+['Mind needles and pins around children.'],[]);
+G('ow9','🧽','Make natural household cleaners',OWY,'Grandparents cleaned homes with vinegar, soda and soap – cheap and effective.','15 minutes',
+['White vinegar, bicarbonate of soda, washing soda (soda crystals)','Liquid castile soap or grated soap, lemons','Spray bottles, labels'],
+['All-purpose spray: 1 part white vinegar to 1 part water (not for stone or marble).',
+ 'Scrub paste: bicarbonate of soda with a little water and soap for sinks, ovens and pans.',
+ 'Glass: vinegar and water, wipe with newspaper.',
+ 'Limescale: soak kettles and taps in vinegar, or boil lemon slices in the kettle.',
+ 'Laundry booster: a spoon of soda crystals with soap flakes.',
+ 'Label every bottle clearly.'],
+['Never mix vinegar or acids with bleach – this makes toxic chlorine gas.','Soda crystals irritate skin – wear gloves.','Keep cleaners away from children.'],[]);
+G('ow10','🧺','Wash clothes by hand and dry them well',OWY,'Before washing machines, wash day was a skill. Knowing it helps in power cuts, camping or when a machine breaks.','1 hour',
+['Two buckets or a sink, washing soap or flakes','Washboard or a plunger (a clean sink plunger makes a good “posser”)','Washing line, pegs'],
+['Sort whites, colours and darks; soak heavy dirt in soapy water for an hour.',
+ 'Wash in warm soapy water, rubbing collars and cuffs on a washboard, or pump with a plunger for 5 minutes.',
+ 'Rinse twice in clean water until no soap remains.',
+ 'Wring by twisting, or roll in a towel and press. Wool: press, never wring.',
+ 'Hang in a breezy place, shaking out creases; dry woollens flat.'],
+['Lift wet laundry carefully – it is heavy.','Use gloves with strong soaps.'],[]);
+G('ow11','🛞','Fix a bicycle puncture',OWY,'For a century the bicycle has been the most efficient transport for ordinary people. Fixing a flat keeps you mobile.','20 minutes',
+['Tyre levers, puncture repair kit (patches, glue/sandpaper) or a spare tube','Pump, bowl of water, chalk or pen'],
+['Remove the wheel (open the brake if needed), let the air out fully.',
+ 'Hook a tyre lever under the bead opposite the valve and work round to free one side.',
+ 'Pull out the tube. Pump a little air in and find the hole by listening or in water.',
+ 'Roughen the area with sandpaper, apply glue thinly, wait until it is tacky, press the patch firmly for a minute.',
+ 'Run fingers carefully inside the tyre to find and remove the thorn or glass.',
+ 'Refit the tube, starting at the valve, push the bead back by hand, inflate to the pressure on the tyre wall.'],
+['Check brakes work before riding.','Feel inside the tyre carefully – sharp objects can cut fingers.'],[]);
+G('ow12','🌿','Forage safely: five easy wild foods',OWY,'People always gathered food from hedgerows. Start with plants that are easy to identify and hard to confuse.','A walk',
+['Gloves, bags or baskets, scissors','A good field guide; foraging only on land where you have permission'],
+['Nettles (spring): pick young tops with gloves; cooking removes the sting – soup or as spinach.',
+ 'Blackberries (late summer): unmistakable; pick above dog height and away from busy roads.',
+ 'Elderflowers (June) for cordial; elderberries (autumn) only cooked – raw ones can make you ill.',
+ 'Wild garlic (spring, woods): smells strongly of garlic – if it does not smell of garlic, do not pick it (lily of the valley looks similar and is poisonous).',
+ 'Apples, plums, hazelnuts and sweet chestnuts from hedges and old orchards.',
+ 'Take only a little from each place, never uproot plants without permission, and leave plenty for wildlife.'],
+['Never eat anything you cannot identify with 100% certainty.','Never forage wild mushrooms without an expert – some are deadly.','Avoid sprayed fields and polluted roadsides; wash everything.'],[]);
+G('ow13','🪵','Grow potatoes in a sack or bucket',OWY,'Potatoes saved Europe from famine many times. Even without a garden, a sack on a balcony can give a few kilos.','Spring planting, summer harvest',
+['Large sack, bucket or bin with drainage holes','Seed potatoes (chitted – with small shoots)','Compost, water'],
+['Chit seed potatoes in a light, cool place for 4–6 weeks before planting.',
+ 'Put 15 cm of compost in the sack, place 3–4 seed potatoes on it, cover with 10 cm of compost.',
+ 'As shoots grow, keep adding compost (“earthing up”) until the sack is nearly full – potatoes form along the buried stems.',
+ 'Water regularly, especially when flowering.',
+ 'Earlies are ready about 10–12 weeks after planting; tip the sack out and harvest.'],
+['Protect from frost – cover shoots if frost is forecast.','Don’t eat the leaves or green tubers.'],[]);
+G('ow14','🔥','Cook on an open fire safely',OWY,'For most of history all cooking was over fire. Cooking on embers, not flames, is the secret.','1–2 hours',
+['A safe fire pit away from trees and buildings','Dry hardwood, a grill rack or two logs to rest pots on','Cast-iron pot or pan, foil, long tongs, gloves, water bucket'],
+['Light the fire 45–60 minutes early and let it burn down to glowing embers.',
+ 'Rake embers to make zones: hot (searing), medium (simmering) and cool (keeping warm).',
+ 'Rest pots on a grill or on two parallel logs/stones over the embers.',
+ 'Bake potatoes or vegetables wrapped in foil in the edge of the embers (40–60 minutes, turning).',
+ 'Keep adding small pieces of wood at the side to feed the embers.',
+ 'Put the fire out completely with water and stir until cold to the touch.'],
+['Check local rules and fire risk; never light fires in dry, windy weather.','Keep children away; have water ready.','Never leave a fire unattended.'],[]);
+Object.assign(LG,{od1:['od2'],od2:['ow10','ow9'],od3:['od1','ow1','ow2','ow3','ow4','ow5','ow6','ow14'],od8:['ow13','ow6'],od13:['ow8']});
+
+// Batch: +15 Life in the old days – how people did things for themselves
+ADD('od');
+L('The village blacksmith','Medieval – 1900s',[
+'Almost every village had a smithy. The blacksmith heated iron in a coal or charcoal forge, blown hot with bellows, then hammered it on an anvil into horseshoes, nails, hinges, tools, ploughshares and cooking pots. Repairs mattered as much as new work.',
+'Farriers specialised in shoeing horses – a horse might need new shoes every 6–8 weeks. The smithy was also a meeting place where news was shared.',
+'Skills you can still use: heat treatment (hardening and tempering), forge welding and simple tool repair. Many colleges and craft centres run blacksmithing taster days.'],
+['Forge, bellows, anvil – tools, hinges, horseshoes.','Farriers shod horses every 6–8 weeks.','Repair culture; courses still teach it.'],
+[['What did farriers specialise in?',['Shoeing horses','Baking bread','Weaving','Thatching'],'Every 6–8 weeks.'],['What blew air into a forge to make it hotter?',['Bellows','A chimney only','A fan heater','Water'],'Hand or foot powered.']]);
+L('Wheelwrights, coopers and cobblers','1600s – 1900s',[
+'Wheelwrights built wooden cart wheels: an elm hub, oak spokes and ash rims (felloes), held together by an iron tyre fitted red-hot so it shrank tight as it cooled.',
+'Coopers made barrels from shaped oak staves held by hoops, watertight without glue – used for beer, salted fish, flour and nails. Cobblers made and, above all, repaired shoes: resoling and re-heeling kept a pair going for years.',
+'The lesson: things were built to be repaired. Today, choosing repairable goods and learning basic repair saves money and depends less on shops.'],
+['Wheels: elm hub, oak spokes, ash rims, hot iron tyre.','Coopers’ barrels watertight without glue.','Cobblers repaired shoes for years – build to repair.'],
+[['How did an iron tyre grip a wooden wheel?',['Fitted hot, it shrank tight as it cooled','Glued on','Nailed only','Tied with rope'],'Heat expansion.'],['What did coopers make?',['Barrels','Shoes','Wheels','Candles'],'From oak staves.']]);
+L('Thatchers and natural roofs','Medieval – today',[
+'For centuries most British country homes were roofed with thatch – water reed, long straw or combed wheat reed – laid thickly so rain runs off the surface. Each material has its own lifespan, and the ridge needs renewing more often than the main coat.',
+'Elsewhere people used stone slates, wooden shingles or turf. Roof pitch was steep so water ran off quickly.',
+'Thatch is an excellent insulator, but it needs care around chimneys because of fire risk. Thatching is still a living craft in England.'],
+['Water reed, long straw or wheat reed.','Steep pitch sheds rain; ridges renewed more often.','Great insulation; fire care near chimneys.'],
+[['Why were thatched roofs steep?',['So rain runs off quickly','To look tall','To store hay','For birds'],'Water must not soak in.'],['What is a key risk with thatch?',['Fire near chimneys','It is too heavy','It sinks','It is magnetic'],'Spark arrestors and care.']]);
+L('The miller and his mill','1000 – 1900',[
+'Grain had to be ground into flour. Under the feudal system, peasants were often obliged to use the lord’s mill and pay a share of the flour (the “multure”) – people resented this, and hand-querns at home were sometimes banned.',
+'Millers adjusted the gap between the two millstones (“tentering”) to get fine flour. Stones had grooves (“dressing”) that had to be recut with a mill bill regularly.',
+'Today you can grind your own flour with a hand mill – fresh wholemeal flour has more flavour, though it keeps for less time because of the oils in the germ.'],
+['Peasants often had to use the lord’s mill and pay multure.','Millstones gapped (tentering) and dressed.','Hand mills still let you grind fresh flour.'],
+[['What was the “multure”?',['The miller’s share of flour as payment','A type of bread','A wind direction','A tax on horses'],'Paid for grinding.'],['Why does fresh wholemeal flour keep less long?',['Oils in the germ go rancid','It is wet','It has sugar','It has salt'],'Store cool.']]);
+L('Wells, pumps and carrying water','Before 1900',[
+'Before piped water, families fetched water from wells, springs, streams or a village pump – often a job for women and children, carrying heavy buckets on a yoke.',
+'Shallow wells could be polluted by nearby cesspits, which spread cholera and typhoid. In 1854 John Snow linked a cholera outbreak in Soho to the Broad Street pump – he had its handle removed.',
+'Water was used carefully: the same water might wash people, then clothes, then floors, then water the garden. Collecting rainwater and using water twice are old habits worth reviving.'],
+['Water was carried from wells, springs and pumps.','Polluted wells spread cholera – John Snow 1854.','Water reused several times; harvest rain.'],
+[['Which pump did John Snow link to cholera?',['Broad Street, Soho','Trafalgar Square','Bath Abbey','Hampton Court'],'1854.'],['How was water saved in old households?',['Reused for several jobs','Never used','Only bought bottled','Thrown away'],'People, clothes, floors, garden.']]);
+L('Cottage gardens and allotments','1700s – today',[
+'Cottagers grew vegetables, herbs, fruit and flowers right up to the door, often keeping hens and a pig – the cottage garden was the family larder and medicine cabinet.',
+'Allotments spread in the 1800s so the poor could grow food; the Small Holdings and Allotments Act 1908 made councils provide them where there was demand. In WWII there were about 1.4 million allotments.',
+'A typical allotment (10 rods, about 250 m²) was designed to feed a family. Councils in England still have to provide allotments if enough residents ask.'],
+['Cottage gardens fed families and supplied herbs.','1908 Act: councils must provide allotments on demand.','~250 m² plot designed to feed a family.'],
+[['How big is a traditional allotment?',['10 rods – about 250 m²','1 acre','5 m²','A football pitch'],'Designed to feed a family.'],['Which Act made councils provide allotments on demand?',['Small Holdings and Allotments Act 1908','Poor Law 1834','Factory Act 1833','Housing Act 1988'],'Still applies in England.']]);
+L('The family pig and the pig club','1700s – 1950s',[
+'Many working families kept a pig in a sty at the bottom of the garden, fed on kitchen scraps and garden waste. Slaughter in late autumn gave bacon, ham, sausages, lard and brawn – “everything but the squeal” was used.',
+'Meat was salted, smoked or hung for winter, and lard used for cooking and baking.',
+'In WWII, “pig clubs” let neighbours share a pig fed on food waste. Today feeding kitchen scraps to pigs is illegal in the UK because of disease risks such as foot-and-mouth and African swine fever.'],
+['Pigs fed on scraps; everything used.','Bacon, ham and lard preserved for winter.','WWII pig clubs; scraps feeding now illegal.'],
+[['Why is feeding kitchen scraps to pigs now illegal in the UK?',['Disease risks like foot-and-mouth','Pigs dislike them','It is too expensive','Scraps are rare'],'Biosecurity.'],['When were pigs usually slaughtered?',['Late autumn','Midsummer','Christmas Day only','Any time'],'Meat preserved for winter.']]);
+L('Make Do and Mend','1943 and after',[
+'In WWII clothes were rationed from 1941. The government’s “Make Do and Mend” campaign (booklet 1943) taught people to repair, alter and remake clothes – turning collars, unpicking jumpers to reknit the wool, and making children’s clothes from adults’.',
+'Nothing was wasted: old sheets were turned “sides to middle” to spread wear, rags became rugs, and string, paper and bottles were saved.',
+'These habits cut spending and waste dramatically. Repair cafés today revive the idea – volunteers help fix clothes, electricals and furniture for free.'],
+['Clothes rationed from 1941; booklet 1943.','Turn collars, reknit wool, sides-to-middle sheets.','Repair cafés revive the idea today.'],
+[['What does “sides to middle” mean?',['Cutting a worn sheet and resewing the outer edges to the centre','Painting walls','A dance','Folding a map'],'Spreads wear.'],['What modern event revives mending?',['Repair cafés','Black Friday','Fashion week','Car boot racing'],'Free volunteer repairs.']]);
+L('Barter, “tick” and the corner shop','Medieval – 1960s',[
+'In villages, people swapped goods and help: eggs for mending, a day’s harvesting for firewood. Coins were scarce for poor families.',
+'Corner shops often let regular customers buy “on tick” – writing debts in a book to be paid on payday. Pawnbrokers lent money against goods like Sunday clothes, pledged on Monday and redeemed on Friday.',
+'Local exchange and trust networks made communities resilient. Today, swap shops, community fridges and skill-sharing groups do something similar.'],
+['Swapping goods and help when coins were scarce.','“On tick” credit books; pawnbrokers weekly.','Modern swaps, community fridges, skill-shares.'],
+[['What does buying “on tick” mean?',['Buying on credit written in a book','Buying with gold','Buying at night','Buying in bulk'],'Paid on payday.'],['How did pawnbrokers work?',['They lent money against goods left as security','They sold insurance','They cleaned chimneys','They delivered letters'],'Pledge and redeem.']]);
+L('Friendly societies and mutual aid','1700s – 1948',[
+'Before the welfare state, working people protected each other. Friendly societies – like the Oddfellows and Foresters – collected small weekly payments and paid members when they were sick, injured or needed a funeral.',
+'Co-operatives, trade unions, burial clubs and “sick clubs” spread risk across many people. By 1900 millions of Britons belonged to friendly societies.',
+'The National Insurance Act 1911 and the NHS in 1948 took over much of this role. But the principle – pooling small amounts so no one faces disaster alone – still works for families and communities.'],
+['Friendly societies paid sick and funeral benefits.','Millions were members by 1900.','State insurance (1911) and NHS (1948) took over.'],
+[['What did friendly societies do?',['Paid members when sick or for funerals','Built castles','Ran railways','Collected taxes'],'Mutual aid.'],['When did the NHS begin?',['1948','1911','1834','1970'],'Following National Insurance in 1911.']]);
+L('The rag-and-bone man: recycling before rubbish','1800s – 1960s',[
+'Little was thrown away. Rag-and-bone men toured streets with a horse and cart, collecting old rags (sold to make paper), bones (boiled for glue and fertiliser), scrap metal and bottles, often giving small items or coins in return.',
+'Food scraps fed animals; ashes from fires were spread on gardens or paths; newspaper lit fires, wrapped food and was cut into squares for the toilet.',
+'The idea of a “throwaway society” only really grew after the 1950s with cheap plastics. Reuse and repair save money and resources.'],
+['Rags became paper; bones became glue and fertiliser.','Scraps, ashes and newspaper all reused.','Throwaway culture grew after the 1950s.'],
+[['What were old rags used to make?',['Paper','Glass','Bricks','Steel'],'Collected by rag-and-bone men.'],['What were bones boiled to make?',['Glue and fertiliser','Soap only','Candles only','Paint'],'Nothing wasted.']]);
+L('Keeping warm without central heating','Before the 1970s',[
+'Most British homes had no central heating until the 1970s. Families lived mainly in one heated room around the fire or kitchen range, and bedrooms could have ice on the inside of the windows.',
+'People used warming pans filled with embers, then stone or rubber hot-water bottles, flannel sheets, heavy curtains, draught excluders (“sausage dogs”) at doors and thick layered clothing, including nightcaps.',
+'These tricks still cut energy bills: heat the room you are in, stop draughts, layer clothing, close curtains at dusk and use a hot-water bottle.'],
+['Central heating rare before the 1970s.','Warming pans, hot-water bottles, draught excluders, layers.','Heat one room, stop draughts, close curtains.'],
+[['What was a warming pan?',['A covered pan of embers to warm the bed','A cooking pot','A kettle','A heater for water'],'Later replaced by hot-water bottles.'],['Which old habit still saves energy?',['Closing curtains at dusk','Opening all windows','Heating empty rooms','Leaving doors open'],'Keeps heat in.']]);
+L('Weather lore: what actually works','Folk knowledge',[
+'Before forecasts, farmers and sailors read the sky. “Red sky at night, shepherd’s delight; red sky in the morning, shepherd’s warning” has some truth in Britain, where weather usually comes from the west: a red evening sky means clear air to the west; a red morning sky can mean clouds and moisture arriving.',
+'Other useful signs: a halo round the sun or moon (thin high cloud) often comes before rain within a day; thickening and lowering cloud signals an approaching front; swallows flying low follow insects lower in damp air.',
+'But many sayings are unreliable – like St Swithin’s Day predicting 40 days of rain. Combine sky-reading with a barometer: a steady fall in pressure usually means unsettled weather.'],
+['Red sky at night works because weather comes from the west.','Halos and lowering cloud often signal rain.','St Swithin’s is a myth; use a barometer.'],
+[['Why does “red sky at night” often work in Britain?',['Weather usually comes from the west','The sun is hotter','Shepherds say so','It never works'],'Clear air to the west.'],['What does a steadily falling barometer usually mean?',['Unsettled weather coming','Guaranteed sunshine','An earthquake','Nothing'],'Low pressure approaching.']]);
+L('The hedgerow larder','Countryside year',[
+'Country people knew the seasons of wild food: nettles and wild garlic in spring; elderflowers in June; blackberries, elderberries, rosehips, crab apples, sloes and hazelnuts in late summer and autumn.',
+'In WWII, children gathered rosehips for syrup because they are rich in vitamin C when oranges could not be imported. Sloes went into gin, crab apples into jelly, and nettles into soup.',
+'Foraging rules still matter: only pick what you can identify with certainty, take small amounts, leave plenty for wildlife, and get permission. Never pick wild mushrooms without an expert.'],
+['Spring greens, summer flowers, autumn fruits and nuts.','WWII rosehip syrup for vitamin C.','Identify with certainty, take little, ask permission.'],
+[['Why did children collect rosehips in WWII?',['They are rich in vitamin C','For dye','For fuel','For rope'],'Oranges were scarce.'],['What is the safest rule for wild mushrooms?',['Never pick without an expert','Taste a little','If it smells nice it is fine','Pick white ones only'],'Some are deadly.']]);
+L('Self-reliance: what history teaches','Big picture',[
+'Past generations were not more intelligent – they simply had to know many practical skills: growing, preserving and cooking food, mending, making simple tools, keeping warm, treating minor injuries and cooperating with neighbours.',
+'Self-reliance does not mean doing everything alone. Historically, families survived by combining their own skills with strong local networks – swapping, sharing and helping in hard times.',
+'A practical path today: learn one skill a month (bread, mending, preserving, basic repair, first aid, growing a few vegetables), keep a small store of food and water, and build friendships with neighbours. Each skill reduces cost and dependence.'],
+['They had to know many practical skills.','Self-reliance + strong community, not isolation.','Learn one skill a month; small stores; good neighbours.'],
+[['What did self-reliant families historically combine?',['Their own skills and strong local networks','Only money','Only government help','Isolation'],'Community mattered.'],['What is a practical way to build self-reliance?',['Learn one skill a month','Buy everything new','Avoid neighbours','Throw away broken things'],'Small steady steps.']]);
+Object.assign(LG,{od28:['ow7'],od31:['ow1'],od32:['iv20','iv28'],od33:['ow13','iv24','ow6'],od34:['ow5'],od35:['ow8'],od39:['iv25','iv30'],od41:['ow12'],od42:['ow1','ow2','ow3','ow4','ow7','ow8','iv20','iv23']});
+TL.push(['1854 CE','od','John Snow links cholera to the Broad Street pump'],['1908 CE','od','Allotments Act: councils must provide plots'],['1943 CE','od','“Make Do and Mend” booklet published']);
+
 // "Read more" deep dives (English) – Rebuild
 const DEEP={},ESDEEP={};
 Object.assign(DEEP,{
