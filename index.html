@@ -97,9 +97,14 @@ nav button{font-size:11px}
 .hlq{background:rgba(255,214,0,.25);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:15px}.nq{background:var(--bg);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:15px;white-space:pre-wrap}
 .bkban{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:600 14.5px system-ui;color:var(--ink);border:1.5px solid var(--c2);cursor:pointer}.bkban span:nth-child(1){flex:1}.bkban .go{color:var(--mute);font-size:22px}
 label.btn{display:block;text-align:center;cursor:pointer}
+
+.plgrid{display:grid;grid-template-columns:38px repeat(9,1fr);gap:3px;font-size:.82em;margin:8px 0}.plh{text-align:center;font-weight:700;opacity:.8}.pld{font-weight:700}.plc{text-align:center;border-radius:6px;padding:4px 0}.plc.y{background:rgba(31,157,85,.18);color:#1f7a45;font-weight:700}.plc.n{background:rgba(150,150,150,.12);opacity:.6}
+.plday{display:flex;justify-content:space-between;align-items:baseline}.plslot{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;margin:6px 0;font:inherit}.plslot span{font-size:.9em;opacity:.85}
+.chip.on{background:var(--acc,#b8862b);color:#fff;border-color:transparent}.chip small{opacity:.7;margin-left:4px}.linkb{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;padding:0;cursor:pointer}
+.tlres{padding:8px 10px;border-radius:10px;margin:8px 0}.tlres.ok{background:rgba(40,160,80,.15)}.tlchk{display:flex;gap:8px;align-items:flex-start;padding:6px 0}
 </style></head>
 <body><header><img src="icon-192.png" alt=""><h1>YIL Origins</h1></header>
-<main id="view"></main><nav><button data-tab="home"><span>🏠</span>Home</button><button data-tab="learn"><span>📚</span>Learn</button><button data-tab="guides"><span>🛠️</span>Guides</button><button data-tab="ask"><span>💬</span>Ask</button><button data-tab="quiz"><span>❓</span>Quiz</button><button data-tab="prog"><span>🏅</span>Progress</button></nav><div id="toast" role="status"></div>
+<main id="view"></main><nav><button data-tab="home"><span>🏠</span>Home</button><button data-tab="learn"><span>📚</span>Learn</button><button data-tab="plan"><span>🗓️</span>Planner</button><button data-tab="guides"><span>🛠️</span>Guides</button><button data-tab="ask"><span>💬</span>Ask</button><button data-tab="quiz"><span>❓</span>Quiz</button><button data-tab="prog"><span>🏅</span>Progress</button></nav><div id="toast" role="status"></div>
 <script>// ===== Spanish: language setup, topics, UI, diagram labels =====
 let LANG='en';try{LANG=localStorage.getItem('yil-origins-lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){}
 const ESL={},ESG={},ESTL={},ESDYK={};
@@ -9644,6 +9649,306 @@ G('ex12','🌈','Spectroscope: discover what lights are made of',ENGX,'A spectro
  'Photograph the spectra with your phone and label them.'],
 ['Never look at the Sun directly, even through the spectroscope.','Razor blades are sharp – cover edges with tape.'],[]);
 
+// Powerful engineering builds + more old-ways guides
+const ENGP='🦾 Powerful engineering – big builds';
+G('pw1','🏋️','20-tonne hydraulic workshop press',ENGP,'A shop press pushes out bearings, straightens metal, bends brackets, crushes cans for recycling and even presses oil from seeds – one of the most useful heavy tools you can build.','2 weekends',
+['Steel channel or box section (e.g. 100 × 50 mm), 10 mm steel plate, high-tensile bolts (grade 8.8)','20-tonne bottle jack (bought, rated)','Return springs, steel pins for adjustable bed height','Welder (or bolted design), angle grinder, drill press'],
+['Design an H-frame: two uprights, a fixed top beam, and an adjustable lower bed on pins through holes in the uprights.',
+ 'Size members for at least 1.5 × the jack’s force; ask a fabricator or engineer to check the design if you are unsure.',
+ 'Weld or bolt the frame square; full-penetration welds on load-bearing joints.',
+ 'Mount the jack under the top beam pushing down onto a moving platen, with springs to return it.',
+ 'Make press tools: flat plates, V-blocks, bearing drivers.',
+ 'Test gradually and never stand in line with the work.'],
+['Parts can shoot out under pressure – fit a mesh guard and wear a face shield.','Never exceed the jack rating; replace a leaking jack.','Welding produces fumes, UV and burns – ventilation and full PPE.'],[]);
+G('pw2','🧲','Induction heater for heating and bending steel',ENGP,'An induction heater uses a fast-changing magnetic field to heat steel from the inside – a bolt glows red in seconds with no flame. Great for freeing seized bolts, bending bar and heat-treating small tools.','1–2 days',
+['ZVS induction driver module (1–2 kW type, runs on 24–48 V DC)','A suitable DC power supply (e.g. 48 V, 20 A+) with fuse','Copper tube work coil with water cooling (small pump, bucket, silicone tube)','Heatsinks, fan, insulated enclosure'],
+['Use a low-voltage DC supply – never connect the module to mains directly.',
+ 'Wind the work coil from copper tube (e.g. 6–8 mm) so water can flow through it for cooling.',
+ 'Connect coil, module and supply with heavy cables and an inline fuse; add a switch.',
+ 'Circulate cooling water through the coil before switching on.',
+ 'Place a steel bolt inside the coil (without touching) – it should heat rapidly.',
+ 'Use for heating bolts, bending and hardening/tempering small steel parts.'],
+['Hot metal looks normal but can be 800 °C – use tongs and a heat-proof surface.','Remove rings, watches and metal jewellery – they can heat up in the field; people with pacemakers or medical implants must not use it.','High currents – fuse the supply and keep connections tight.'],[]);
+G('pw3','⚒️','Build a forge and make your first tools',ENGP,'For 3,000 years the forge has been the heart of self-reliance. A simple gas or coal forge lets you shape steel into chisels, hooks, knives and tool repairs.','2 weekends',
+['Gas forge: steel body (e.g. old gas bottle professionally made safe or steel box), ceramic fibre blanket, refractory coating, propane burner and regulator','Or coal forge: firepot, air blower (hairdryer on a dimmer works), firebricks','Anvil (or a heavy block of steel), cross-pein hammer, tongs, quench bucket','Leather apron, safety glasses, gloves'],
+['Line the forge body with ceramic fibre and coat it with refractory to seal the fibres.',
+ 'Fit the burner at an angle so the flame swirls; use a proper propane regulator and hose with a shut-off valve.',
+ 'Set the anvil at knuckle height on a stable stump.',
+ 'First project: heat a piece of old coil spring or tool steel to bright orange, draw it out into a point, then shape a chisel edge.',
+ 'Harden: heat to non-magnetic (test with a magnet), quench in oil. Temper: clean and reheat gently until the edge turns straw yellow, then cool.',
+ 'Practise hooks, S-hooks and fire pokers – then repair your own tools.'],
+['Work outdoors or in a well-ventilated space – carbon monoxide and fuel risks.','Hot metal burns – everything at the forge is hot; keep water nearby.','Never use galvanised steel – zinc fumes cause illness.'],[]);
+G('pw4','🛠️','Metal lathe from scrap aluminium (Gingery method)',ENGP,'In 1980 Dave Gingery published a famous series showing how to build a metal workshop from scrap – starting with a charcoal foundry, then casting the parts of a working metal lathe. The lathe then helps make other machines.','Many weekends',
+['A backyard foundry (see the casting build) and scrap aluminium','Green sand, wooden patterns for the bed, headstock and carriage','Steel rod and tube, bearings, bolts, motor and belts','Files, scrapers and a flat reference surface (glass or granite) for hand scraping'],
+['Build or use the backyard aluminium foundry and learn to cast safely.',
+ 'Make wooden patterns for the lathe bed, headstock, tailstock and carriage; cast them in aluminium.',
+ 'Create flat, true sliding surfaces by filing and hand-scraping against a reference plate (marking blue shows high spots).',
+ 'Fit the spindle with good bearings in the headstock; align headstock and tailstock.',
+ 'Add a carriage and cross-slide with lead screws; power the spindle with a motor and belts.',
+ 'Make test cuts in aluminium and brass; improve accuracy step by step.'],
+['Molten metal causes severe burns and steam explosions if it meets water or damp tools – full PPE and dry tools.','Rotating machines catch loose clothing and hair – no gloves near the spindle, tie hair back, guard belts.'],[]);
+G('pw5','🦾','Six-axis robot arm with inverse kinematics',ENGP,'Industrial robots have six joints so they can reach any position at any angle. A desktop version teaches mechanics, motors and the maths (inverse kinematics) that tells each joint how far to turn.','1–2 months of evenings',
+['3D-printed or aluminium arm parts (open-source designs exist)','6 stepper motors with drivers, or high-torque servos; gearboxes for the base and shoulder','Microcontroller (e.g. Arduino Mega or ESP32) or a Raspberry Pi; limit switches','Power supply (24 V) with fuse; gripper'],
+['Choose an open-source design and print or machine the parts.',
+ 'Assemble joints with bearings; use gear reduction on the heavy joints (base, shoulder, elbow).',
+ 'Wire motors and limit switches; home each joint at start-up.',
+ 'Program forward kinematics (joint angles → hand position), then inverse kinematics (desired position → joint angles).',
+ 'Add a simple interface: record and play back moves, or control from a PC.',
+ 'Use it to pick and place, draw, or sort objects with a camera.'],
+['Robot arms can move suddenly – fit an emergency stop and keep your head outside the reach zone.','Pinch points at joints – keep fingers clear while powered.'],[]);
+G('pw6','🌻','Dual-axis solar tracker',ENGP,'A tracker turns solar panels to face the sun all day, through the seasons. Compared with fixed panels it can collect noticeably more energy – often around 20–40% in sunny conditions – at the cost of moving parts.','2–3 weekends',
+['Strong frame and slewing bearing or turntable for azimuth; linear actuator for tilt','Two motors/actuators, motor drivers, limit switches','Microcontroller with an RTC and sun-position algorithm (or four light sensors)','Solar panel(s), wind-rated fixings, concrete footing'],
+['Build a solid post and footing – a moving panel acts like a sail in wind.',
+ 'Fit a turntable for left–right (azimuth) and an actuator for tilt (elevation).',
+ 'Program with a sun-position calculation (date, time, latitude, longitude) – more reliable than light sensors in cloudy UK weather.',
+ 'Move in small steps every 10–15 minutes; return east at night.',
+ 'Add a wind sensor or stow command to lay panels flat in storms.',
+ 'Measure energy with and without tracking to see your gain.'],
+['Wind loads are serious – design for storms and get advice for larger arrays.','Solar panels make DC voltage whenever lit – cover them while wiring.','Planning permission may be needed for free-standing arrays.'],[]);
+G('pw7','🏎️','Electric go-kart (private land)',ENGP,'An electric go-kart teaches chassis design, steering geometry, braking, batteries and motor control – and it’s fast fun on private land.','1–2 months of weekends',
+['Steel tube chassis (or a second-hand kart frame), steering column and track rods','Brushless DC motor (1–3 kW) and controller, throttle, chain drive','Battery pack with BMS (e.g. 48 V LiFePO4), main fuse, emergency kill switch','Hydraulic disc brake, seat, bumpers'],
+['Design for a low centre of gravity and correct steering geometry (Ackermann).',
+ 'Fit the rear axle with bearings, sprocket and disc brake.',
+ 'Mount motor and controller; wire battery → fuse → kill switch → controller → motor.',
+ 'Add a dead-man throttle and limit top speed in the controller while learning.',
+ 'Test brakes before speed; wear a helmet.',
+ 'Ride only on private land with the owner’s permission.'],
+['It is illegal to use a home-built kart on UK public roads or pavements.','Always wear a helmet; fit an emergency stop within reach.','Lithium battery fire risk – use a BMS and correct charger.'],[]);
+G('pw8','🗄️','Private home cloud server (no subscriptions)',ENGP,'Store your photos, files, calendar and contacts at home instead of on big tech clouds – your data, your hardware. A small low-power PC running open-source software can replace paid cloud storage for the whole family.','1–2 days',
+['Small low-power PC or Raspberry Pi 5 with SSD; two hard drives for mirrored storage (RAID 1)','Linux operating system and open-source Nextcloud (or similar)','Uninterruptible power supply (UPS) to survive short power cuts','An external drive for off-site backups'],
+['Install a Linux server OS and update it.',
+ 'Set up mirrored drives so one drive can fail without losing data.',
+ 'Install Nextcloud (e.g. the official all-in-one Docker image) and create family accounts.',
+ 'Install the Nextcloud app on phones to back up photos automatically on home Wi-Fi.',
+ 'For outside access use a secure VPN (e.g. WireGuard) rather than opening ports.',
+ 'Follow the 3-2-1 backup rule: 3 copies, 2 kinds of media, 1 off-site (rotate an encrypted external drive to a relative’s house).'],
+['Mirroring is not a backup – keep separate backups.','Keep the server updated and use strong unique passwords with two-factor authentication.','Don’t expose admin pages to the internet.'],[]);
+G('pw9','✈️','Aircraft radar station (ADS-B receiver)',ENGP,'Most aircraft broadcast their position, height and speed on 1090 MHz (ADS-B). With a cheap software-defined radio and an antenna you can see planes on a live map from your own receiver – no internet needed for the radio part.','1 day',
+['RTL-SDR USB dongle (1090 MHz capable) with a filter/amplifier','1090 MHz antenna (buy or build a simple “spider” antenna from coax)','Raspberry Pi or old laptop','Coaxial cable; antenna mounted high with clear view'],
+['Install receiver software (such as dump1090 or readsb) on the Pi.',
+ 'Build or fit the antenna – the quarter-wave elements are about 69 mm long for 1090 MHz.',
+ 'Mount the antenna as high as possible (loft or mast) with short, good-quality coax.',
+ 'Open the web map on your local network and watch aircraft appear, often 150+ km away.',
+ 'Optionally share data with flight-tracking networks.'],
+['Receiving ADS-B is legal in the UK, but do not share or act on other private radio messages – the Wireless Telegraphy Act restricts this.','Mast work at height needs safe ladders and fixings away from power lines.'],[]);
+G('pw10','💨','Smoke wind tunnel to test your designs',ENGP,'Engineers test cars, wings and buildings in wind tunnels. A small open-circuit tunnel with smoke lets you see airflow, test model wings and improve designs – exactly how the Wright brothers tuned their wings in 1901.','2 weekends',
+['Plywood or acrylic test section (e.g. 30 × 30 × 60 cm) with a clear front','Honeycomb flow straightener (drinking straws packed in a frame)','Inlet contraction (curved funnel), large quiet fan with speed control at the outlet end','Smoke source (theatrical fog machine or incense wand array), digital scale for lift/drag'],
+['Build a smooth curved inlet that narrows into the test section – this smooths and speeds the air.',
+ 'Pack straws in a frame at the inlet to straighten the airflow.',
+ 'Put the fan at the far end pulling air through, so the air reaching the model is undisturbed.',
+ 'Introduce smoke lines just upstream of the model and light from the side.',
+ 'Mount models on a balance arm over a scale to measure lift and drag.',
+ 'Test wing shapes, car models, cyclist positions or building shapes and compare.'],
+['Guard the fan blades.','Use fog fluid in a ventilated room; avoid open flames near smoke materials.'],[]);
+// ---------- More OLD WAYS guides ----------
+G('ow25','🥄','Carve a wooden spoon',OWY,'Spoon carving was an everyday skill in every village – a few hours turn a green branch into a lifelong kitchen tool.','2–4 hours',
+['Green (freshly cut) wood: birch, sycamore, cherry or alder, about 30 cm','Axe or saw, straight carving knife (sloyd), hook knife','Chopping block, pencil, food-safe oil (e.g. linseed sold for food use, or walnut oil)'],
+['Split the branch in half through the pith and draw the spoon on the flat face.',
+ 'Rough out the shape with an axe on a block, keeping hands well behind the cutting line.',
+ 'Refine with the carving knife using controlled grips (thumb-push, chest-lever).',
+ 'Hollow the bowl with a hook knife, cutting across the grain.',
+ 'Let it dry slowly for a few days in a paper bag, then make finishing cuts.',
+ 'Oil it and let it cure.'],
+['Sharp tools – learn safe grips; never cut towards your hand, legs or body.','Keep a first aid kit nearby.'],[]);
+G('ow26','🪓','Split and season firewood properly',OWY,'Burning wet wood wastes heat, tars chimneys and pollutes. Seasoning wood was a yearly cycle in every rural home.','A day + 1–2 years seasoning',
+['Splitting axe or maul, chopping block, saw','Log store with a roof and open sides','Moisture meter'],
+['Cut logs to stove length; split them – split wood dries much faster.',
+ 'Stack bark-up in a store with a roof and open sides for airflow, off the ground.',
+ 'Leave hardwoods about 1–2 years and softwoods about 1 year.',
+ 'Burn only when moisture is below 20% (split a log and test the fresh face).',
+ 'In England, wood sold in small amounts must be “Ready to Burn” certified (under 20% moisture) – the same rule is good practice for your own wood.'],
+['Stand with feet apart and a clear swing area; wear boots and glasses.','Sweep chimneys at least once a year (more for wood).'],[]);
+G('ow27','🌾','Mow with a scythe',OWY,'Before tractors, all hay was cut with scythes. An Austrian-style scythe is quiet, light and surprisingly fast – a skilled mower can cut a large area in a morning.','Learn in a weekend',
+['Austrian-pattern scythe (snath and blade fitted to your height)','Whetstone and holder, peening jig and hammer','Gloves, boots'],
+['Set the handles so the lower one is at hip height and the blade lies flat on the ground.',
+ 'Stand with feet apart; swing from the hips in a smooth arc, keeping the blade flat on the ground, taking small bites.',
+ 'Step forward a little after each stroke; the cut grass falls into a neat row (windrow).',
+ 'Hone the edge with the whetstone every 5–10 minutes.',
+ 'Peen the edge (thin it with hammer and jig) every few hours of work.',
+ 'Turn hay in the sun to dry before storing.'],
+['A scythe blade is razor sharp – carry it with the blade guarded and away from people.','Check the ground for stones, wire and animals.'],[]);
+G('ow28','🧶','Make a rag rug from old clothes',OWY,'Proggy and hooky mats were made in northern England from worn-out clothes – warm floors from nothing.','A few evenings',
+['Hessian (burlap) base stretched on a frame','Strips of old clothes, about 2 × 8 cm','A progger (pointed tool) and/or a latch hook','Marker for the design'],
+['Draw a simple design on the hessian.',
+ 'Proggy: push both ends of each strip down through the hessian from the top, close together, for a shaggy pile.',
+ 'Hooky: pull a long strip up through the hessian in loops with a hook for a neat looped surface.',
+ 'Pack strips tightly so they hold each other.',
+ 'Hem the edges and back with another hessian layer.'],
+['Use a non-slip underlay on hard floors.'],[]);
+G('ow29','🧵','Weave on a simple frame loom',OWY,'Weaving made cloth for every family. A frame loom teaches how all fabric is made.','An afternoon',
+['A wooden picture frame or four battens with nails at 1 cm spacing','Strong cotton warp yarn, wool for weft','Shuttle (flat stick), fork or comb for beating, large needle'],
+['Wind the warp tightly up and down around the nails.',
+ 'Weave the weft over one warp thread and under the next across the row.',
+ 'Next row, go under where you went over.',
+ 'Push each row down with a fork (“beating”) so the weave is firm.',
+ 'Leave the weft slightly loose at the edges to stop the sides pulling in.',
+ 'Cut off, tie the warp ends in pairs and weave in loose ends.'],
+['None special – keep scissors safe around children.'],[]);
+G('ow30','🫕','Render lard or tallow',OWY,'Fat from animals was precious: lard for pastry and frying, tallow for candles, soap and leather.','2–3 hours',
+['Pork fat (for lard) or beef/lamb suet (for tallow) from a butcher','Heavy pan or slow cooker, sieve, muslin','Clean jars'],
+['Cut fat into small cubes or mince it.',
+ 'Heat gently on low with a splash of water so it doesn’t scorch, for 2–3 hours, stirring.',
+ 'When the crisp pieces (cracklings) sink, strain the liquid fat through muslin.',
+ 'Pour into clean jars and let it set.',
+ 'Store lard in the fridge for months; tallow keeps well cool and dark.'],
+['Hot fat causes severe burns – never leave it unattended and never put water on a fat fire.','Keep children away from the stove.'],[]);
+G('ow31','🍏','Press apples for juice',OWY,'Every autumn villages pressed apples – juice to drink fresh, freeze or pasteurise.','Half a day',
+['Apples (windfalls are fine if not rotten), a scratter/crusher and a press (or community press day)','Clean buckets, muslin, bottles','Large pan and thermometer for pasteurising'],
+['Wash apples and cut out rotten parts.',
+ 'Crush into pulp (pomace) with a scratter.',
+ 'Wrap pulp in cloth and press slowly – about 1 litre of juice from roughly 1.5–2 kg of apples.',
+ 'Drink fresh within a couple of days, freeze, or pasteurise: heat bottled juice to about 72 °C and hold for 20 minutes.',
+ 'Compost or feed the leftover pomace.'],
+['Use clean equipment; unpasteurised juice spoils quickly.','Avoid apples from the ground that are damaged or contaminated.'],[]);
+G('ow32','🎣','Catch fish legally and simply',OWY,'Fishing fed families for millennia. Today you can still catch your own – within the law.','A day',
+['Rod and reel or a simple pole with line, float, hook and weight','Bait (worms, sweetcorn, bread)','Rod fishing licence (England and Wales, age 13+) and permission to fish the water','Landing net, unhooking tool'],
+['Buy a rod licence from GOV.UK before fishing for freshwater fish in England and Wales.',
+ 'Get permission or a day ticket for the water – most rivers and lakes are owned or controlled by clubs.',
+ 'Check the rules: rivers have a coarse fish close season in England (15 March to 15 June), and size and catch limits may apply.',
+ 'Set a float so bait hangs just above the bottom; watch for the float dipping.',
+ 'Strike gently, play the fish in, net it and unhook carefully with wet hands.',
+ 'Keep only what local rules allow; return the rest quickly.'],
+['Never fish near overhead power lines – carbon rods conduct electricity.','Take care on slippery banks; wear a life jacket on boats.'],[]);
+
+// Batch: +10 Life in the old days – more ways of life
+ADD('od');
+L('Coppicing and woodland crafts','Medieval – today',[
+'Woods were managed carefully for centuries. In coppicing, trees like hazel, ash and sweet chestnut are cut near the ground; they regrow many new straight stems from the stump (the stool), which are harvested again every few years – hazel often about every 7 years.',
+'Coppice gave bean poles, hurdles (woven fencing), thatching spars, tool handles, firewood and charcoal. Some coppice stools are hundreds of years old, because regular cutting keeps them young.',
+'Coppiced woods are also rich in wildflowers, butterflies and birds as light reaches the woodland floor. Many wildlife trusts welcome volunteers to learn these crafts.'],
+['Cut to the stump; many new stems regrow.','Hurdles, poles, spars, handles, charcoal.','Old stools live for centuries; great for wildlife.'],
+[['What is a coppice “stool”?',['The stump that regrows new stems','A wooden seat','A type of fence','A charcoal pile'],'Cut again every few years.'],['Roughly how often is hazel coppiced?',['About every 7 years','Every month','Every 100 years','Never'],'Cycles vary by use.']]);
+L('Ice houses: cold storage before fridges','1600s – 1900s',[
+'Wealthy estates built ice houses – deep brick-lined pits or domes, often half-buried and shaded by trees. In winter, ice was cut from frozen lakes and packed inside with straw for insulation.',
+'Well-built ice houses could keep ice for many months, sometimes over a year. The ice cooled food and drinks and made ice cream for the rich.',
+'In the 1800s ice was even shipped to Britain from Norway and North America. Ordinary families used cool larders, cellars and running water instead.'],
+['Insulated pits packed with winter ice and straw.','Ice could last many months.','Ice imported from Norway and America in the 1800s.'],
+[['What insulated the ice in an ice house?',['Straw','Paper','Salt water','Glass'],'Packed around the ice.'],['Where was ice imported from in the 1800s?',['Norway and North America','India','Egypt','Australia'],'By ship.']]);
+L('The larder and the meat safe','1700s – 1950s',[
+'Most homes had a larder – a cool room or cupboard, ideally on the north side of the house, with slate or stone shelves and a ventilated window covered with fine mesh to keep flies out.',
+'A meat safe was a small cupboard with mesh sides, hung in a cool, airy place to protect meat and cheese from flies. Milk was kept cool in earthenware or by standing the jug in cold water with a wet cloth over it (cooling by evaporation).',
+'These tricks still help during power cuts or for storing fruit, vegetables, bread and preserves. Today, food that needs refrigeration should be kept at 5 °C or below.'],
+['North-facing larder, stone shelves, mesh vents.','Meat safes kept flies away; evaporation cooled milk.','Use for produce; keep perishables at or below 5 °C.'],
+[['Why was a larder usually on the north side of the house?',['It stays coolest','It is sunniest','It is nearest the road','Tradition only'],'In the UK the north side gets least sun.'],['What did a meat safe protect against?',['Flies','Thieves only','Fire','Rain'],'Mesh sides.']]);
+L('Scythes, sickles and the harvest','Medieval – 1900s',[
+'Grain was cut with sickles (short curved blades) and later scythes (long blades on a pole). Whole families worked: men mowed, women and children gathered and tied sheaves, and stooks (groups of sheaves) dried in the field.',
+'Grain was then threshed with flails on the barn floor in winter. Poor families were allowed to glean – gather leftover grain after harvest.',
+'Horse-drawn reapers in the 1800s and combine harvesters in the 1900s replaced most hand labour. Scything is now enjoying a revival for meadows and small plots.'],
+['Sickles, then scythes; sheaves and stooks.','Flail threshing in winter; gleaning by the poor.','Machines replaced hand harvesting; scything revives.'],
+[['What was “gleaning”?',['Gathering leftover grain after harvest','Sharpening scythes','Selling bread','Ploughing'],'A right of the poor.'],['What were stooks?',['Groups of sheaves standing to dry','Barns','Tools','Carts'],'In the field.']]);
+L('Shepherds and the wool year','Medieval – today',[
+'Wool made medieval England rich – so much that the Lord Speaker in the House of Lords still sits on the Woolsack, a cushion stuffed with wool, as a reminder.',
+'The shepherd’s year: lambing in spring (often through cold nights), shearing in early summer, dipping and checking feet, and moving flocks to fresh grazing. Sheepdogs and whistles controlled flocks across hills.',
+'Every part was used: wool for cloth, milk for cheese, meat, tallow for candles and fleeces for warmth. Wool is warm, naturally fire-resistant and stays warm even when damp.'],
+['Wool made medieval England rich – the Woolsack.','Lambing in spring, shearing in early summer.','Wool, milk, meat, tallow – nothing wasted.'],
+[['What does the Lord Speaker sit on?',['The Woolsack','A golden throne','A haystack','A barrel'],'A reminder of wool’s importance.'],['When are sheep usually sheared?',['Early summer','Midwinter','Christmas','Never'],'After the cold has passed.']]);
+L('Fishing the old way','Ancient – 1900s',[
+'People caught fish with nets, lines, spears and clever traps. Fish weirs – fences of stakes and woven branches across rivers or tidal shores – guided fish into traps. Willow eel traps were set in rivers overnight.',
+'Monasteries and manors kept fish ponds (“stews”) stocked with carp and other fish for the many meatless days of the religious calendar.',
+'Fish were preserved by drying, salting and smoking – kippers, salt cod and bloaters. Today, fishing in fresh water in England and Wales needs a rod licence, and many traditional traps are restricted to protect fish stocks.'],
+['Weirs, nets, lines and willow eel traps.','Monastery fish ponds (stews).','Preserved by drying, salting, smoking; licences today.'],
+[['What were “stews”?',['Fish ponds kept by monasteries and manors','Soups','Prisons','Ovens'],'For meatless days.'],['What is needed to fish fresh water in England and Wales today?',['A rod licence','Nothing','A passport','A gun licence'],'Plus permission for the water.']]);
+L('Building homes with your own hands','Medieval – today',[
+'Before industrial materials, homes were built from what was nearby: timber frames with wattle and daub, cob (clay, straw and water) in Devon and Cornwall, stone in upland areas, and flint in chalk country.',
+'Cob houses in Devon have stood for 500 years or more – “give it a good hat and good boots” (a roof overhang and a stone base) keeps the walls dry. Dry-stone walls, built without mortar, still divide fields in the Pennines and Lake District.',
+'Communities often built together – neighbours helped raise frames and roofs. These natural materials are being rediscovered for low-carbon building today.'],
+['Local materials: timber, cob, stone, flint.','Cob lasts centuries with a “good hat and boots”.','Communities built together; natural building revives.'],
+[['What is cob?',['A mix of clay, straw and water','Fired brick','Concrete','Steel'],'Devon and Cornwall.'],['What keeps cob walls lasting?',['A good roof overhang and a stone base','Painting them black','Keeping them wet','Glass cladding'],'“Good hat and good boots.”']]);
+L('Small beer: did people really avoid water?','Myth-busting',[
+'You may hear that people in the past drank only beer because water was unsafe. Historians say this is exaggerated. People did drink water – especially from wells, springs and clean streams – and many writers recommended good water.',
+'“Small beer”, a weak low-alcohol beer, was common at meals because it was nourishing (calories from grain), kept a little longer, and was an everyday drink, including for workers. Polluted town water did cause disease, especially in growing cities in the 1800s.',
+'The lesson for self-reliance: clean water was always valued, and making water safe – by choosing good sources, boiling or filtering – is one of the most important skills you can have.'],
+['People did drink water – the myth is exaggerated.','Small beer was weak, nourishing and everyday.','Clean water was always the priority.'],
+[['What is “small beer”?',['A weak, low-alcohol beer','A tiny glass','A child’s toy','A type of bread'],'Common at meals.'],['Is it true people never drank water in the past?',['No – this is an exaggerated myth','Yes, never','Only kings drank water','Water was banned'],'Historians dispute it.']]);
+L('Storytelling, songs and passing on knowledge','Ancient – today',[
+'For most of history knowledge passed by word of mouth: how to farm, heal, build, find your way and behave. Stories, proverbs, work songs and ballads made lessons easy to remember.',
+'In West Africa, griots (jeli) kept the history and genealogies of families and kingdoms in songs and recitations for centuries – such as the epic of Sundiata Keita of Mali. Across Equatorial Guinea and Gabon, Fang storytellers performed the mvet epic with a harp-zither of the same name.',
+'You can do the same: record elders’ stories, write down family recipes and remedies, and teach children practical skills. Knowledge that is not shared is lost.'],
+['Knowledge passed by mouth: stories, proverbs, songs.','West African griots; the Fang mvet epic.','Record elders’ stories; teach skills.'],
+[['Who kept the history of families and kingdoms in West Africa?',['Griots (jeli)','Monks','Lawyers','Sailors'],'Through songs and recitation.'],['What is the mvet?',['A Fang epic tradition and the instrument it is played on','A type of food','A boat','A tax'],'Equatorial Guinea, Gabon, Cameroon.']]);
+L('Finding your way before maps and GPS','Ancient – 1900s',[
+'Travellers used the sun (rising roughly east, setting roughly west), the North Star at night, landmarks such as hills and churches, and asked people along the way. Drovers walked cattle along old drove roads for hundreds of miles.',
+'Romans built straight roads with milestones; later, turnpike roads in the 1700s added milestones showing distances to towns. The Ordnance Survey, Britain’s national mapping agency, began in 1791.',
+'Skills worth keeping: read a paper map, use a compass, note landmarks, and know where north is from the sun and stars – they work when batteries die.'],
+['Sun, North Star, landmarks, asking the way.','Roman and turnpike milestones; Ordnance Survey 1791.','Learn map and compass – no batteries needed.'],
+[['When did the Ordnance Survey begin?',['1791','1066','1900','1950'],'Britain’s national mapping agency.'],['Where does the sun rise, roughly?',['In the east','In the west','In the north','Directly overhead'],'Sets roughly in the west.']]);
+Object.assign(LG,{od43:['ow25','ow26','g6'],od44:['tp9','od1'],od45:['tp9','ow6'],od46:['ow27'],od47:['g20','ow29'],od48:['ow32','ow5'],od49:['g18','g21'],od50:['g1','g2','tp4'],od51:['xh5'],od52:['g11','g15','g24']});
+
+// Batch: +12 Life skills they don't teach (UK, checked Dec 2026 – rules change, check GOV.UK)
+ADD('ls');
+L('Read your payslip','Money',[
+'Your payslip shows gross pay (before deductions), deductions and net pay (what reaches your bank). Deductions usually include income tax (PAYE), National Insurance, workplace pension and, if you have one, student loan repayments.',
+'Your tax code tells your employer how much tax-free pay you get. The most common code is 1257L, meaning £12,570 of tax-free personal allowance. Codes ending in W1/M1 or starting with BR, D0 or 0T can mean emergency or special codes – check with HMRC if your code looks wrong, as you may be over- or under-paying.',
+'Keep payslips and your P60 (end-of-year summary). Check hours, holiday pay and overtime match what you worked. You can see your tax code and income history in the HMRC app.'],
+['Gross pay → deductions → net pay.','1257L = £12,570 tax-free; odd codes may mean wrong tax.','Keep payslips and P60; check the HMRC app.'],
+[['What does tax code 1257L usually mean?',['£12,570 tax-free personal allowance','You owe £1,257','Emergency tax always','Student loan plan 1'],'The standard code.'],['What is “net pay”?',['Pay after deductions','Pay before tax','Overtime only','Your pension'],'What reaches your bank.']]);
+L('APR, interest and the minimum-payment trap','Money',[
+'APR (annual percentage rate) shows the yearly cost of borrowing including interest and compulsory fees – use it to compare loans and cards. A “representative APR” is what at least 51% of accepted customers get; you may be offered more.',
+'Credit cards charge interest on balances you don’t clear. Paying only the minimum each month can mean years of repayments and paying back far more than you borrowed, because most of each payment goes on interest.',
+'Rules of thumb: clear credit cards in full each month if you can; if you can’t, pay as much above the minimum as possible and tackle the highest-APR debt first. 0% balance-transfer deals can help but watch the fee and the end date.'],
+['APR = yearly cost including fees; compare with it.','Minimum payments keep you in debt for years.','Pay in full or attack the highest APR first.'],
+[['What does APR include?',['Interest plus compulsory fees per year','Only fees','Only interest per month','Your credit score'],'Use it to compare.'],['Why is paying only the minimum risky?',['Most goes on interest so debt lasts years','It is illegal','It closes your account','It raises your salary'],'Pay more if you can.']]);
+L('Priority debts and dealing with debt collectors','Money',[
+'Not all debts are equal. Priority debts have the most serious consequences if unpaid: rent or mortgage (losing your home), council tax (enforcement agents, even prison in rare cases in England), energy bills (supply problems), court fines, child maintenance and TV licence. Pay these first.',
+'Non-priority debts include credit cards, loans, overdrafts and catalogue debts – they still matter, but creditors cannot take your home without going through court.',
+'Free, confidential advice is available from StepChange, National Debtline and Citizens Advice – never pay a company for debt help you can get free. In England and Wales, the Breathing Space scheme can pause most interest, charges and enforcement for 60 days while you get advice.'],
+['Pay priority debts first: home, council tax, energy, fines.','Non-priority debts need court action to escalate.','Free advice; Breathing Space pauses action for 60 days.'],
+[['Which is a priority debt?',['Council tax','A catalogue debt','A store card','A friend’s loan'],'Serious consequences if unpaid.'],['How long does Breathing Space pause most enforcement?',['60 days','1 day','2 years','Forever'],'England and Wales.']]);
+L('Parking tickets: council or private?','Everyday law',[
+'A Penalty Charge Notice (PCN) comes from a council or Transport for London – it is a civil penalty enforced under law. You can make an informal challenge, then a formal representation, then appeal to an independent tribunal (London Tribunals in London, the Traffic Penalty Tribunal in most of England outside London). Paying within 14 days usually halves the charge.',
+'A “Parking Charge Notice” from a private car park operator is an invoice based on contract, not a fine. You can appeal to the operator, then to its independent appeals service (POPLA for British Parking Association members, or the IAS for International Parking Community members). Do not ignore it – operators can take you to court.',
+'Always take photos of signs, markings and your ticket or receipt, and appeal in writing within the deadlines.'],
+['PCN = council civil penalty; appeal to a tribunal.','Private Parking Charge Notice = contract invoice; appeal via POPLA or IAS.','Photograph signs; meet deadlines; don’t ignore.'],
+[['Who issues a Penalty Charge Notice?',['A council or TfL','A supermarket car park company','The police only','Your employer'],'Civil penalty under law.'],['Where can you appeal a private parking charge from a BPA member?',['POPLA','The Supreme Court','HMRC','DVLA'],'Independent appeals.']]);
+L('Buying a used car safely','Everyday life',[
+'Check the car’s MOT history free on GOV.UK using the registration – it shows past mileage readings and failures, helping spot clocked mileage. Do a vehicle history check (outstanding finance, written-off, stolen) before paying.',
+'See the V5C logbook and check the name and address match the seller and the VIN matches the car. View in daylight, check tyres, oil, warning lights, service history, and take a test drive (you must be insured).',
+'Buying from a dealer gives you rights under the Consumer Rights Act 2015 – the car must be of satisfactory quality, and you have 30 days to reject a faulty car for a refund. Private sales have far fewer protections (“as described” only).'],
+['Free MOT history on GOV.UK; history check for finance/write-off.','V5C must match seller and VIN; test drive insured.','Dealers: 30-day right to reject faults; private: as described.'],
+[['Where can you check a car’s MOT history for free?',['GOV.UK','The seller’s word','A car magazine','Facebook'],'Using the registration.'],['How long do you have to reject a faulty car bought from a dealer?',['30 days','24 hours','1 year','No time'],'Consumer Rights Act 2015.']]);
+L('Car finance explained: HP vs PCP','Money',[
+'Hire Purchase (HP): you pay a deposit and fixed monthly payments; when the last payment is made, you own the car. Monthly payments are higher, but there is no big final payment.',
+'Personal Contract Purchase (PCP): lower monthly payments because you are paying off the expected drop in value, then at the end you can hand the car back, pay a large “balloon” payment to keep it, or trade in. There are mileage limits and charges for damage or extra miles.',
+'Either way, you don’t own the car until it is paid off – you can’t sell it without settling the finance. Compare the total amount payable, not just the monthly figure.'],
+['HP: you own it after the final payment.','PCP: lower monthly, then hand back, balloon payment or trade in.','Compare total cost; you don’t own it until paid.'],
+[['What is a PCP “balloon” payment?',['A large final payment to keep the car','A party fee','A road tax','An insurance excess'],'Optional at the end.'],['What should you compare between finance deals?',['The total amount payable','Only the monthly payment','The colour of the car','The salesperson’s smile'],'Includes interest and fees.']]);
+L('Unit prices: shop smarter','Everyday life',[
+'Shelf labels in UK supermarkets usually show a unit price – price per kg, per litre or per 100 g. This lets you compare different pack sizes and brands fairly.',
+'Bigger packs are often – but not always – cheaper per unit; multibuy offers are sometimes worse value than single items. Own-brand and “wonky” fruit and veg are usually much cheaper for similar nutrition.',
+'Write a meal plan and shopping list (the app’s Planner tab helps), check the cupboards first, buy frozen fruit and veg (just as nutritious), and avoid shopping hungry.'],
+['Compare price per kg/litre, not pack price.','Bigger isn’t always cheaper; own-brand saves.','Plan meals, use lists, buy frozen veg.'],
+[['What does a unit price show?',['Price per kg, litre or 100 g','The total bill','The calories','The shelf number'],'Compare fairly.'],['Are frozen vegetables nutritious?',['Yes, comparable to fresh','No, never','Only peas','Only when boiled for an hour'],'Frozen soon after picking.']]);
+L('Read food labels in 10 seconds','Health',[
+'UK front-of-pack labels use traffic lights: green (low), amber (medium), red (high) for fat, saturates, sugars and salt. More greens is better.',
+'Per 100 g, food is generally “high” if it has more than 17.5 g fat, more than 5 g saturated fat, more than 22.5 g total sugars or more than 1.5 g salt. It is “low” at 3 g or less fat, 1.5 g or less saturates, 5 g or less sugars and 0.3 g or less salt.',
+'Ingredients are listed in order of weight – the first few make up most of the food. “Use by” dates are about safety; “best before” is about quality.'],
+['Traffic lights: green low, amber medium, red high.','High per 100 g: fat >17.5 g, saturates >5 g, sugars >22.5 g, salt >1.5 g.','Ingredients by weight; use-by = safety, best-before = quality.'],
+[['Per 100 g, more than how much sugar counts as “high”?',['22.5 g','2 g','50 g','100 g'],'NHS guidance.'],['Which date is about safety?',['Use by','Best before','Display until','Packed on'],'Don’t eat food after its use-by date.']]);
+L('Using the NHS well','Health',[
+'For urgent but not life-threatening problems, use NHS 111 online or by phone – they can book you into urgent care or arrange a call back. For emergencies (chest pain, severe bleeding, stroke signs, breathing difficulty) call 999.',
+'In England, Pharmacy First lets pharmacists assess and treat seven common conditions, including prescription medicines where needed: sinusitis, sore throat, earache, infected insect bites, impetigo, shingles and uncomplicated urinary tract infections in women aged 16–64.',
+'Prescriptions are free in Scotland, Wales and Northern Ireland; in England there is a charge per item unless you are exempt (e.g. under 16, over 60, some conditions) – a prepayment certificate saves money if you need many items.'],
+['111 for urgent help; 999 for emergencies.','Pharmacy First treats 7 common conditions in England.','Prescriptions free in Scotland, Wales, NI; England has exemptions and prepayment.'],
+[['How many conditions can Pharmacy First treat in England?',['Seven','Two','Twenty','None'],'Including sore throat and shingles.'],['Where are prescriptions free for everyone?',['Scotland, Wales and Northern Ireland','Only London','Nowhere','Only England'],'England charges per item unless exempt.']]);
+L('Your rights if police stop you','Everyday law',[
+'In England and Wales, police can stop and search you if they have reasonable grounds to suspect you are carrying items like drugs, weapons or stolen property – or without suspicion only in an area where a special authorisation is in force.',
+'Before searching, officers should tell you their name and police station, why they are searching you, what they are looking for, and your right to a record of the search. They can ask you to remove only outer clothing (coat, jacket, gloves) in public.',
+'Stay calm and polite. You can ask for the reason and the record. If you think the stop was unfair, note details and complain to the police force or the Independent Office for Police Conduct. Being arrested is different – you have the right to free legal advice at the police station.'],
+['Search needs reasonable grounds (or a special authorisation).','Officers must give name, station, reason and record.','Stay calm; complain later if unfair; free legal advice if arrested.'],
+[['What should an officer tell you before searching?',['Their name, station, reason and what they’re looking for','Nothing','Only their badge number after','Your star sign'],'And your right to a record.'],['What can you be asked to remove in public during a search?',['Outer clothing like a coat or gloves','All clothing','Your shoes and socks always','Nothing'],'More only in private.']]);
+L('Difficult conversations without fights','Relationships',[
+'Most arguments go wrong because people attack each other instead of the problem. A simple method (from Nonviolent Communication, developed by psychologist Marshall Rosenberg): describe what happened, say how you feel, say what you need, then make a clear request.',
+'Example: “When the bills are paid late (observation), I feel anxious (feeling) because I need us to be secure (need). Could we set up direct debits this weekend? (request).” Listen back what the other person says before replying.',
+'Choose the right time (not when tired, hungry or angry), avoid “always/never”, and take a break if voices rise. These skills work with partners, family, clients and workmates.'],
+['Attack the problem, not the person.','Observation → feeling → need → request (Rosenberg).','Right time, no “always/never”, take breaks.'],
+[['What comes last in the Nonviolent Communication steps?',['A clear request','An insult','A long silence','A threat'],'Observation, feeling, need, request.'],['Which words are best avoided in arguments?',['“Always” and “never”','“Please”','“Thank you”','“I feel”'],'They exaggerate and provoke.']]);
+L('How laws are made – and how to change them','Everyday law',[
+'In the UK, a bill becomes law after passing the House of Commons and House of Lords (several readings, committee and report stages) and receiving Royal Assent. Scotland, Wales and Northern Ireland have their own parliaments for devolved matters.',
+'You can influence decisions: write to your MP (find them on the Parliament website), respond to government consultations, join campaign groups, or start a UK Parliament petition. Petitions with 10,000 signatures get a government response; those with 100,000 are considered for debate in Parliament.',
+'Locally, councillors decide planning, bins, roads and many services – their surgeries and council meetings are open to the public.'],
+['Commons → Lords → Royal Assent.','Write to your MP, answer consultations, petition.','10,000 signatures = response; 100,000 = considered for debate.'],
+[['How many signatures make a UK Parliament petition considered for debate?',['100,000','1,000','10 million','500'],'10,000 gets a government response.'],['What is the final step before a bill becomes law?',['Royal Assent','A newspaper article','A referendum always','A court case'],'After both Houses pass it.']]);
+
 // "Read more" deep dives (English) – Rebuild
 const DEEP={},ESDEEP={};
 Object.assign(DEEP,{
@@ -10226,6 +10531,71 @@ document.addEventListener('input',e=>{if(e.target.id!=='gsrch')return;const r=$(
 // Learning paths for the new content
 PATHS.push({id:'vit',i:'🥦',en:'Vitamins from real food',es:'Vitaminas de alimentos reales',d:['Where every vitamin comes from in everyday food, how much you need, and the honest cases where food alone is not enough.','De dónde viene cada vitamina en los alimentos de cada día, cuánta necesitas y los casos en que la comida sola no basta.'],ls:rng('bo',28,36)},
  {id:'old',i:'🧺',en:'Old ways & self-reliance',es:'A la antigua y autosuficiencia',d:['How people lived and did things for themselves before modern conveniences – with step-by-step guides to try.','Cómo vivía la gente y hacía las cosas por sí misma antes de las comodidades modernas, con guías paso a paso.'],ls:rng('od',1,42)});
+
+// "Planner" tab: weekly real-food vitamin planner (offline, saved on the phone). Food–vitamin links follow NHS guidance.
+const PV=[['A','A'],['B','B1/B2/B3/B6'],['F','Folate'],['B12','B12'],['C','C'],['D','D'],['E','E'],['K','K']];
+const PVN={A:'Vitamin A',B:'B vitamins (B1, B2, B3, B6)',F:'Folate (B9)',B12:'Vitamin B12',C:'Vitamin C',D:'Vitamin D',E:'Vitamin E',K:'Vitamin K'};
+// [name, group, vitamins, fruit/veg portion, animal food, fortified]
+const PF=[
+['Oranges','Fruit','C F',1],['Kiwi','Fruit','C',1],['Strawberries','Fruit','C',1],['Blackcurrants','Fruit','C',1],['Banana','Fruit','B',1],['Mango','Fruit','A C',1],['Dried apricots','Fruit','A',1],
+['Carrots','Veg','A',1],['Sweet potato','Veg','A C',1],['Spinach','Veg','A F K',1],['Kale','Veg','A C F K',1],['Broccoli','Veg','C F K',1],['Brussels sprouts','Veg','C F K',1],['Red pepper','Veg','A C',1],['Peas','Veg','B F',1],['Tomatoes','Veg','C',1],['Cabbage','Veg','C K',1],['Mushrooms','Veg','B',1],['Potatoes (jacket)','Veg','C B'],['Microgreens / sprouts','Veg','C K F',1],
+['Lentils','Pulses','F B',1],['Chickpeas','Pulses','F',1],['Kidney beans','Pulses','F',1],['Soya beans / edamame','Pulses','B F',1],
+['Porridge oats','Grains','B'],['Wholegrain bread','Grains','B'],['Wheatgerm','Grains','B E'],['Fortified breakfast cereal','Grains','B B12 D F','',0,1],
+['Almonds','Nuts & seeds','E'],['Sunflower seeds','Nuts & seeds','E'],['Peanuts','Nuts & seeds','B E'],['Walnuts','Nuts & seeds','E'],
+['Olive / rapeseed oil','Oils','E K'],['Sunflower oil','Oils','E K'],
+['Eggs','Animal','A B B12 D','',1],['Milk','Animal','A B B12','',1],['Plain yoghurt','Animal','A B B12','',1],['Cheese','Animal','A B12','',1],
+['Salmon','Fish','D B12 B A','',1],['Sardines','Fish','D B12 B','',1],['Mackerel','Fish','D B12 B','',1],['White fish (cod)','Fish','B12 B','',1],
+['Chicken','Meat','B B12','',1],['Beef / lamb','Meat','B B12 D','',1],['Liver (max once a week; not in pregnancy)','Meat','A B12 F B','',1],
+['Fortified soya drink','Fortified','B12 D B','',0,1],['Yeast extract (e.g. Marmite)','Fortified','B12 B F','',0,1],['Nutritional yeast (fortified)','Fortified','B12 B','',0,1]
+];
+const PDAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],PMEALS=['Breakfast','Lunch','Dinner','Snacks'];
+let PSEL=null; // {d,m} slot being edited
+function pst(){st.plan=st.plan||{w:{},sun:{}};return st.plan}
+function pfood(n){return PF.find(f=>f[0]===n)}
+function pdayFoods(d){const p=pst(),w=p.w[d]||{};return PMEALS.flatMap(m=>w[m]||[])}
+function pcover(d){const fs=pdayFoods(d).map(pfood).filter(Boolean),c={};PV.forEach(([k])=>c[k]=fs.some(f=>f[2].split(' ').includes(k)));
+ const mo=new Date().getMonth();const sunMonths=mo>=3&&mo<=8;if(pst().sun[d]&&sunMonths)c.D=true;c.fv=fs.filter(f=>f[3]).length;c.animal=fs.some(f=>f[4]);c.fort=fs.filter(f=>f[5]).length;return c}
+function psuggest(k){return PF.filter(f=>f[2].split(' ').includes(k)&&!/Liver/.test(f[0])).slice(0,4).map(f=>f[0]).join(', ')}
+XV.plan=function(){const es=typeof ES_==='function'&&ES_(),p=pst(),mo=new Date().getMonth(),sunMonths=mo>=3&&mo<=8;
+ const wk=PDAYS.map(d=>pcover(d));const dayScore=c=>PV.filter(([k])=>c[k]).length;
+ if(PSEL){const groups=[...new Set(PF.map(f=>f[1]))],cur=(p.w[PSEL.d]||{})[PSEL.m]||[];
+  return`<button class="btn ghost" data-pl="back">← ${es?'Volver':'Back'}</button><section class="card"><h2>${PSEL.d} · ${PSEL.m}</h2><p class="help">${es?'Toca los alimentos para añadirlos o quitarlos.':'Tap foods to add or remove them.'} <b>🥬</b> = fruit/veg portion, <b>F</b> = fortified food.</p>
+  ${groups.map(g=>`<h4>${g}</h4><div class="chips">${PF.filter(f=>f[1]===g).map(f=>`<button class="chip ${cur.includes(f[0])?'on':''}" data-plf="${esc(f[0])}">${f[3]?'🥬 ':''}${esc(f[0])}${f[5]?' (F)':''} <small>${f[2].replace('F','Fol').replace(/\bB\b/,'B')}</small></button>`).join('')}</div>`).join('')}</section>`}
+ const missWeek=PV.filter(([k])=>wk.filter(c=>c[k]).length<3).map(([k])=>k);const animalAny=wk.some(c=>c.animal);
+ return`<section class="card"><h2>🗓️ ${es?'Planificador semanal de vitaminas':'Weekly vitamin planner'}</h2><p class="help">${es?'Planifica tus comidas con alimentos reales y mira qué vitaminas cubre cada día. Se guarda en este teléfono.':'Plan your week with real food and see which vitamins each day covers. Saved on this phone, works offline.'}</p>
+ <div class="row"><button class="btn pri" data-pl="sample">✨ ${es?'Semana de ejemplo':'Fill a sample week'}</button><button class="btn" data-pl="shop">🛒 ${es?'Lista de compra':'Shopping list'}</button><button class="btn ghost" data-pl="clear">${es?'Borrar':'Clear week'}</button></div></section>
+ <section class="card"><h3>${es?'Resumen de la semana':'This week at a glance'}</h3><div class="plgrid"><div></div>${PV.map(([k,l])=>`<div class="plh" title="${PVN[k]}">${k==='F'?'Fol':k}</div>`).join('')}<div class="plh">🥬</div>
+ ${PDAYS.map((d,i)=>`<div class="pld">${d}</div>${PV.map(([k])=>`<div class="plc ${wk[i][k]?'y':'n'}">${wk[i][k]?'✓':'·'}</div>`).join('')}<div class="plc ${wk[i].fv>=5?'y':'n'}">${wk[i].fv}</div>`).join('')}</div>
+ ${!PDAYS.some(d=>pdayFoods(d).length)?`<p class="help">👉 Tap a meal below to add foods, or press <b>Fill a sample week</b> to start from a balanced example you can change.</p>`:missWeek.length?`<p class="help">⚠️ ${es?'Poco cubierto esta semana':'Covered on fewer than 3 days'}: ${missWeek.map(k=>`<b>${PVN[k]}</b> – try ${esc(psuggest(k))}`).join('; ')}.</p>`:`<p class="tlres ok">✅ ${es?'¡Buena variedad!':'Good variety across the week!'}</p>`}
+ ${!sunMonths?`<p class="help">☀️ October–March: UK sunlight is too weak to make vitamin D, so food sources matter more – and the NHS advises everyone to consider a 10 µg vitamin D supplement in autumn and winter.</p>`:''}
+ ${!animalAny&&wk.some(c=>c.fv)?`<p class="help">🌱 No animal foods this week: plants don’t naturally contain reliable B12 – include fortified foods daily or follow NHS advice on B12.</p>`:''}
+ <p class="help">Aim for at least 5 portions of fruit and veg a day (🥬) and oily fish at least once a week. Pregnancy, under-5s and medical conditions have extra advice – <button class="linkb" data-les="bo36">read “When food alone is not enough”</button>.</p></section>
+ ${PDAYS.map((d,i)=>{const w=p.w[d]||{},c=wk[i];return`<section class="card"><div class="plday"><h3>${d}</h3><span class="sub">${dayScore(c)}/8 vitamins · ${c.fv} fruit/veg</span></div>
+ ${PMEALS.map(m=>`<button class="plslot" data-pls="${d}|${m}"><b>${m}</b><span>${(w[m]||[]).length?esc((w[m]||[]).join(', ')):'<i>+ add food</i>'}</span></button>`).join('')}
+ ${sunMonths?`<label class="tlchk"><input type="checkbox" data-plsun="${d}" ${p.sun[d]?'checked':''}><span>☀️ 15–30 min outdoors with face and arms uncovered (without burning)</span></label>`:''}
+ ${PV.filter(([k])=>!c[k]).length&&pdayFoods(d).length?`<p class="help">Missing today: ${PV.filter(([k])=>!c[k]).map(([k])=>`${PVN[k]} (${esc(psuggest(k))})`).join('; ')}</p>`:''}</section>`}).join('')}
+ <section class="card"><h3>📚 ${es?'Aprende más':'Learn more'}</h3><button class="lrow" data-les="bo28"><span class="li">🥦</span><span><b>Vitamins from food, not pills</b></span></button><button class="lrow" data-gd="sv3"><span class="li">🥗</span><span><b>Plan a vitamin-rich week (guide)</b></span></button><button class="lrow" data-gd="tp6"><span class="li">🌱</span><span><b>Grow microgreens for fresh vitamins</b></span></button></section>`};
+function psample(){const S=[
+ {Breakfast:['Porridge oats','Milk','Banana'],Lunch:['Wholegrain bread','Eggs','Spinach','Tomatoes'],Dinner:['Salmon','Broccoli','Potatoes (jacket)','Carrots'],Snacks:['Kiwi','Almonds']},
+ {Breakfast:['Fortified breakfast cereal','Milk','Strawberries'],Lunch:['Lentils','Red pepper','Wholegrain bread'],Dinner:['Chicken','Sweet potato','Peas','Cabbage'],Snacks:['Plain yoghurt','Oranges']},
+ {Breakfast:['Eggs','Wholegrain bread','Tomatoes'],Lunch:['Sardines','Wholegrain bread','Kale'],Dinner:['Chickpeas','Spinach','Carrots','Olive / rapeseed oil'],Snacks:['Banana','Sunflower seeds']},
+ {Breakfast:['Porridge oats','Plain yoghurt','Blackcurrants'],Lunch:['Cheese','Wholegrain bread','Red pepper','Carrots'],Dinner:['Beef / lamb','Broccoli','Potatoes (jacket)','Peas'],Snacks:['Oranges','Peanuts']},
+ {Breakfast:['Fortified soya drink','Fortified breakfast cereal','Banana'],Lunch:['Kidney beans','Tomatoes','Red pepper'],Dinner:['Mackerel','Brussels sprouts','Sweet potato'],Snacks:['Kiwi','Walnuts']},
+ {Breakfast:['Eggs','Mushrooms','Spinach','Wholegrain bread'],Lunch:['Soya beans / edamame','Microgreens / sprouts','Carrots'],Dinner:['White fish (cod)','Peas','Potatoes (jacket)','Cabbage'],Snacks:['Mango','Almonds']},
+ {Breakfast:['Porridge oats','Milk','Strawberries','Wheatgerm'],Lunch:['Lentils','Kale','Wholegrain bread'],Dinner:['Chicken','Broccoli','Carrots','Sweet potato'],Snacks:['Oranges','Plain yoghurt']}];
+ const p=pst();PDAYS.forEach((d,i)=>p.w[d]=JSON.parse(JSON.stringify(S[i])))}
+function pshop(){const c={};PDAYS.forEach(d=>pdayFoods(d).forEach(f=>c[f]=(c[f]||0)+1));const by={};Object.keys(c).forEach(f=>{const g=(pfood(f)||[0,'Other'])[1];(by[g]=by[g]||[]).push(f+(c[f]>1?' ×'+c[f]:''))});
+ return Object.entries(by).map(([g,l])=>g+': '+l.join(', ')).join('\n')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pl],[data-pls],[data-plf]');if(!b)return;const p=pst();
+ if(b.dataset.pls){const [d,m]=b.dataset.pls.split('|');PSEL={d,m};render();scrollTo(0,0);return}
+ if(b.dataset.plf){const f=b.dataset.plf,w=p.w[PSEL.d]=p.w[PSEL.d]||{},a=w[PSEL.m]=w[PSEL.m]||[];const i=a.indexOf(f);i>=0?a.splice(i,1):a.push(f);save();const y=scrollY;render();scrollTo(0,y);return}
+ const a=b.dataset.pl;
+ if(a==='back'){PSEL=null;render()}
+ else if(a==='sample'){psample();save();render()}
+ else if(a==='clear'){if(b.dataset.sure){p.w={};p.sun={};save();render()}else{b.dataset.sure=1;b.textContent='Tap again to clear'}}
+ else if(a==='shop'){const t=pshop();if(!t){alertBox('Add some foods first');return}(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alertBox('Shopping list copied – paste it into notes or a message'),()=>alertBox(t))}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.plsun){const p=pst();p.sun[t.dataset.plsun]=t.checked;save();render()}});
+function alertBox(m){if(typeof toast==='function')toast(m);else{const d=document.createElement('div');d.className='pltoast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}}
 
 // "Ask" tab: offline search of the app's lessons + optional AI answers (Claude API key, shared with YIL Electrical)
 const AIK='yil-ai-key';
