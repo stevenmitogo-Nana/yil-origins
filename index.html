@@ -9450,7 +9450,7 @@ G('sv2','📻','Emergency radio station: get your amateur (ham) radio licence',I
  'Join RAYNET, the UK amateur radio emergency communications volunteer network, to help in real emergencies.',
  'Later, learn to work amateur satellites and the ISS during passes with a handheld and a directional antenna.'],
 ['Transmitting without a licence is illegal.','Antennas near power lines can kill – never put them where they could touch overhead cables.','Follow RF exposure guidance for your power and antenna.'],[]);
-G('sv3','🥗','Plan a vitamin-rich week from real food',OWY,'Use this checklist to make sure your normal meals cover every vitamin – from food, the way it was done before pills. Based on NHS guidance.','30 minutes planning',
+G('sv3','🥗','Plan a vitamin-rich week from real food','Health','Use this checklist to make sure your normal meals cover every vitamin – from food, the way it was done before pills. Based on NHS guidance.','30 minutes planning',
 ['A notebook or this app’s notes','Your usual shopping list'],
 ['Every day: at least 5 portions of fruit and vegetables in different colours – something orange (carrot, sweet potato – vitamin A), something green (broccoli, spinach – folate, K), something red or citrus (pepper, orange, kiwi – vitamin C).',
  'Every day: a wholegrain (oats, wholemeal bread – B1, B6, E) and a protein (eggs, dairy, fish, meat, beans or lentils – B vitamins).',
@@ -9537,6 +9537,112 @@ L('When food alone is not enough','Safety first',[
 ['Folic acid 400 µg before pregnancy to 12 weeks.','Vitamin D in winter/for some groups; B12 for vegans; children’s drops.','Food first, but don’t refuse these – high doses can harm.'],
 [['How long does the NHS advise folic acid for pregnancy?',['From before pregnancy until 12 weeks','Only after birth','Only in the last month','Never'],'Prevents neural tube defects.'],['Why ask before taking high-dose supplements?',['Too much of some vitamins is harmful','They are illegal','They never work','They contain sugar only'],'Especially A, D and B6.']]);
 Object.assign(LG,{bo35:['tp6','ow20','sv3'],bo32:['tp6','ow4'],bo30:['tp5']});
+
+// Something different: 12 engineering builds across mechanics, robotics, optics, physics and sound
+const ENGX='⚙️ Engineering builds – something different';
+G('ex1','♨️','Stirling engine that runs on a cup of hot water',ENGX,'Patented by Scottish minister Robert Stirling in 1816, the Stirling engine runs on any temperature difference – heat on one side, cool on the other. A low-temperature version spins from the warmth of a mug of hot water or even your hand.','1–2 days',
+['Two thin aluminium or steel plates (hot and cold sides), a ring of acrylic or a tin can for the chamber','Lightweight foam displacer disc that almost fills the chamber','Small balloon or latex membrane (power piston) or a glass syringe','Crankshaft from stiff wire, a flywheel (old CD), bearings or eyelets, epoxy'],
+['Make an airtight chamber: two plates with a short ring between them.',
+ 'Inside, a light foam displacer moves up and down on a thin rod through a close-fitting hole – it shuttles air between the hot and cold plates.',
+ 'On the top plate, fit the power piston: a membrane or syringe that bulges as the air expands.',
+ 'Connect displacer and piston to a crankshaft with cranks set 90° apart; add the flywheel.',
+ 'Seal everything airtight and balance the flywheel so it turns freely.',
+ 'Stand it on a mug of hot water and give the flywheel a gentle spin – it should keep running.'],
+['Hot water burns – use a stable mug.','Sharp metal edges – file them smooth.'],[]);
+G('ex2','🌀','Tesla turbine from old hard-drive platters',ENGX,'In 1913 Nikola Tesla patented a bladeless turbine: fluid spirals between closely spaced smooth discs and drags them round by friction (the boundary-layer effect). It can spin extremely fast.','2–3 days',
+['Platters and spindle from 2–3 dead 3.5" hard drives (wipe or destroy the data first)','Clear acrylic housing, a nozzle that enters tangentially','Thin spacers (washers) between discs, exhaust holes near the centre of each disc','Compressed air or a garden hose for testing'],
+['Take apart old drives (keep the spindle motor if you can).',
+ 'Drill exhaust holes near the centre of each platter, keeping it balanced.',
+ 'Stack platters with thin washers between them on the spindle.',
+ 'Build a tight-fitting housing with a nozzle entering tangentially at the rim and an exhaust port at the centre.',
+ 'Feed air or water through the nozzle and watch it spin; the spindle motor can work as a small generator.',
+ 'Experiment: try different gaps and nozzle sizes and measure speed with a phone tachometer app.'],
+['Spinning discs can fly apart – keep the housing closed and wear eye protection; never exceed safe speeds.','Platters can shatter (some are glass) – handle carefully.'],[]);
+G('ex3','🤖','Self-balancing two-wheel robot',ENGX,'A robot that stands upright on two wheels, like a Segway, using a motion sensor and a PID control loop – a classic control-engineering project that teaches how rockets, drones and balance systems work.','2–3 weekends',
+['Arduino or ESP32, MPU6050 accelerometer/gyroscope module','Two geared DC or stepper motors with wheels, motor driver (e.g. TB6612 or A4988 for steppers)','Battery pack (e.g. 3S LiPo with protection or 8×AA), switch','Chassis (plywood or 3D-printed), screws'],
+['Build a tall, narrow chassis with motors at the bottom and the battery higher up (easier to balance).',
+ 'Mount the MPU6050 firmly at the centre; read its tilt angle (combine gyro and accelerometer with a complementary or Kalman filter).',
+ 'Write a PID loop: error = target angle − measured angle; output = Kp×error + Ki×sum of error + Kd×change in error; send the output to the motors.',
+ 'Tune: start with Kp until it oscillates, add Kd to calm it, then a little Ki to stop drift.',
+ 'Add Bluetooth control to drive it forward by shifting the target angle slightly.'],
+['LiPo batteries can catch fire if damaged or overcharged – use a proper charger and a fire-safe bag.','Keep fingers clear of wheels while tuning.'],[]);
+G('ex4','🚁','Build and fly your own quadcopter drone',ENGX,'Building a drone teaches aerodynamics, motors, batteries, radio control and flight-control software. You choose the parts, assemble, configure and fly.','2–3 weekends',
+['Frame (e.g. 5" carbon frame), 4 brushless motors and propellers, 4-in-1 ESC','Flight controller (runs open-source Betaflight or ArduPilot), radio receiver and transmitter','LiPo battery and balance charger','Optional camera; soldering iron, multimeter, smoke stopper'],
+['Check the law first: in the UK you need a Flyer ID (free online CAA test) for any drone of 100 g or more, and an Operator ID if it has a camera or weighs 250 g or more. Follow the Drone Code (stay under 120 m, away from people, airports and restricted areas).',
+ 'Mount motors, ESC and flight controller; solder carefully and check for shorts with a multimeter before connecting a battery.',
+ 'Flash and configure the flight controller software; set motor direction and calibrate.',
+ 'Bind the receiver to your transmitter and set fail-safe (motors stop if signal is lost).',
+ 'Test without propellers first. Then fit props and learn to hover in an open field or a simulator.'],
+['Propellers cause serious cuts – never arm with props on while working on it.','LiPo fire risk – charge on a fire-safe surface, never unattended.','Breaking the Drone Code can bring fines; respect privacy.'],[]);
+G('ex5','🛸','Leaf-blower hovercraft you can ride',ENGX,'Christopher Cockerell patented the hovercraft in 1955. A plywood disc, a plastic skirt and a leaf blower make a craft that floats on a cushion of air and glides across a smooth floor with a person on it.','1 day',
+['Plywood disc about 1.2 m diameter, 12–18 mm thick','Heavy plastic sheet (tarpaulin or thick shower curtain) for the skirt, duct tape, staple gun','Electric leaf blower (corded or battery), a disc of plywood (“donut hole” cover) and bolts','Foam cushion or chair to sit on'],
+['Cut a hole near the edge for the blower nozzle to blow down through the disc.',
+ 'Lay the plastic sheet under the disc, wrap it over the edge and staple/tape it to the top so it forms a loose bag.',
+ 'Bolt a small plywood disc to the centre underneath (through the plastic) – it holds the skirt down in the middle.',
+ 'Cut a few 5 cm holes in the plastic around the centre disc so air escapes evenly.',
+ 'Fit the blower, sit on top and switch on: the skirt inflates and air leaks out under the edge, lifting you.',
+ 'Push off gently – it slides with almost no friction.'],
+['Use on smooth, flat, indoor floors or tarmac away from steps, slopes and roads.','Keep cables away from people; wear shoes and a helmet for children.'],[]);
+G('ex6','🔭','Dobsonian telescope with a real mirror',ENGX,'In the 1960s John Dobson popularised a simple wooden mount that made big telescopes cheap. Build one around a ready-made mirror and see Saturn’s rings, Jupiter’s moons and craters on the Moon.','2–3 weekends',
+['A 150–200 mm (6–8") parabolic primary mirror and matching diagonal (secondary) mirror – bought, or ground yourself','Tube: cardboard concrete-form tube or plywood box','Plywood for the rocker box base, Teflon pads and laminate for smooth movement','Focuser, eyepieces (25 mm and 10 mm), finder'],
+['Note the mirror’s focal length; make the tube a little longer than that.',
+ 'Build the mirror cell at the bottom with three adjustment bolts (for collimation).',
+ 'Fit the secondary mirror on a “spider” near the top so it reflects light out to the focuser in the side of the tube.',
+ 'Build a rocker box: the tube sits on side bearings (circles of plywood) riding on Teflon pads, and the box turns on a base – up/down and left/right.',
+ 'Collimate: adjust mirrors so everything is aligned (a collimation cap helps).',
+ 'Start with the Moon, then planets; use a star chart app.'],
+['NEVER point a telescope at the Sun without a proper certified solar filter – instant permanent blindness.','Handle mirrors by the edges.'],[]);
+G('ex7','☁️','Cloud chamber: see cosmic rays and natural radiation',ENGX,'Invented by Charles Wilson (Nobel Prize 1927), a cloud chamber shows the tracks of invisible particles – from cosmic rays and natural background radiation – as tiny vapour trails, right at home.','2 hours',
+['Clear plastic or glass container with a lid (e.g. a fish tank or large food box)','Felt strip, 99% isopropyl alcohol','Dry ice (solid CO₂) and a metal tray painted matt black','Torch, insulated gloves, towel'],
+['Glue felt inside the top of the container and soak it with isopropyl alcohol.',
+ 'Put the black metal tray on a slab of dry ice; place the container upside down on the tray.',
+ 'Wait about 10 minutes for a layer of supersaturated alcohol vapour to form near the cold base.',
+ 'Turn off the lights and shine a torch from the side.',
+ 'Watch for thin, short-lived trails: straight ones from muons (cosmic rays), short thick ones from alpha particles, wiggly ones from electrons.'],
+['Dry ice is −78.5 °C – handle only with insulated gloves; never seal it in an airtight container (it can burst) and use in a ventilated room.','Isopropyl alcohol is flammable – no flames nearby.'],[]);
+G('ex8','🌍','Home seismometer: detect earthquakes worldwide',ENGX,'Sensitive seismometers pick up large earthquakes on the other side of the world as the waves travel through the Earth. A simple home-built one can record big quakes and local vibrations.','1–2 weekends',
+['A geophone sensor (e.g. 4.5 Hz) or a magnet-and-coil pendulum','ADC module (e.g. ADS1115) and a Raspberry Pi or ESP32','Heavy base on a concrete floor (garage or ground floor), a box to block drafts','Free software to plot data; optional link to citizen science networks'],
+['Choose a quiet spot on a solid floor, away from traffic and the washing machine.',
+ 'Mount the geophone (or build a pendulum: a heavy weight with a magnet moving inside a coil).',
+ 'Connect the sensor to the ADC and log readings many times a second to the Pi.',
+ 'Plot the data and learn your normal background: footsteps, doors, traffic.',
+ 'Check a global earthquake list (e.g. the British Geological Survey or USGS) after big quakes and compare arrival times with your record.',
+ 'Optional: join a citizen seismology network to share data.'],
+['Mains-powered parts should be in an enclosure; keep sensors low voltage.'],[]);
+G('ex9','🎵','Theremin: the instrument you play without touching',ENGX,'Invented by Leon Theremin in 1920, the theremin makes eerie music as your hands move near two antennas – one controls pitch, the other volume. It works by changing the capacitance of radio-frequency oscillators.','1 weekend',
+['Theremin electronics kit or a simple oscillator circuit (two oscillators mixed to an audio frequency)','Two antennas: a straight rod for pitch, a loop for volume','Small amplifier and speaker, 9 V supply','Wooden box'],
+['Start with a kit or proven schematic: two radio-frequency oscillators, one fixed and one changed by your hand’s capacitance.',
+ 'Mix them: the difference frequency falls into the audio range – that is the note.',
+ 'Add the pitch antenna to the variable oscillator; a second circuit with the loop antenna controls volume.',
+ 'Mount in a box, connect to an amplifier and tune so the note drops to silence when your hand is far away.',
+ 'Practise: move your right hand closer to raise pitch, lift your left hand to raise volume.'],
+['Use low-voltage battery or adaptor power only.'],[]);
+G('ex10','🏰','Counterweight trebuchet (tabletop to garden size)',ENGX,'The trebuchet was the most powerful siege engine of the Middle Ages, using a falling counterweight to swing a long arm and sling. Building one teaches levers, energy and projectile motion.','1–2 days',
+['Timber for a frame (or lolly sticks for a tabletop version), bolts, axle (steel rod)','Arm with a long and short side (about 4:1 ratio), counterweight box (sand)','Sling (cord and a fabric pouch), release pin/hook','Soft projectiles (tennis balls, water balloons)'],
+['Build an A-frame base wide enough to be stable.',
+ 'Fit the throwing arm on the axle, with the long side about 4 times the short side.',
+ 'Hang a counterweight box on the short end; start light.',
+ 'Attach the sling to the long end, with one loop fixed and one slipping off an angled release pin.',
+ 'Pull the arm down, load the ball and release: the counterweight falls, the arm whips round and the sling throws the ball.',
+ 'Experiment with sling length and pin angle to improve range – a real lesson in engineering optimisation.'],
+['Only soft projectiles; never aim at people, animals or property.','Stand to the side – arms swing with great force; use a safety catch.'],[]);
+G('ex11','🦾','Wooden mechanical automaton (cams and followers)',ENGX,'In the spirit of al-Jazari’s automata, this box uses cams on a hand-cranked shaft to make figures move – nodding, flapping, walking – teaching the mechanisms inside engines and machines.','1–2 days',
+['Plywood or MDF, dowels for shafts and followers','Cam shapes (circles drilled off-centre, egg shapes, snail cams), small wheels','Saw, drill, glue, sandpaper, paints','Crank handle'],
+['Build an open box with holes for a horizontal crankshaft.',
+ 'Fix cams on the shaft: an off-centre circle gives smooth up-and-down; a snail cam gives slow rise and sudden drop.',
+ 'Put vertical dowel followers above each cam through guide holes in the box lid.',
+ 'Attach figures or parts to the followers – a bird’s wings, a head, a hammer.',
+ 'Add gears or a crank-and-slider to convert rotation into back-and-forth movement.',
+ 'Turn the handle and refine the cam shapes until the motion looks right.'],
+['Sharp tools – clamp the work and cut away from you.'],[]);
+G('ex12','🌈','Spectroscope: discover what lights are made of',ENGX,'A spectroscope splits light into its colours. Each element gives its own pattern of lines – this is how astronomers learned what stars are made of. You can build one with a piece of DVD.','1 hour',
+['A piece of DVD (the clear layer peeled off, used as a diffraction grating) or a cheap diffraction-grating sheet','Cardboard tube or box, black paper, tape','Two razor blades or card edges to make a narrow slit','Phone camera (optional)'],
+['Make a very narrow slit (about 0.5 mm) at one end of the tube using two straight edges.',
+ 'Fix the DVD piece or grating at the other end at about a 45° angle (DVD) or flat (grating).',
+ 'Point the slit at a light source and look through the grating.',
+ 'Compare: sunlight (continuous rainbow with dark lines – look at the sky, never directly at the Sun), fluorescent bulbs (sharp mercury lines), LEDs and sodium street lights (strong yellow line).',
+ 'Photograph the spectra with your phone and label them.'],
+['Never look at the Sun directly, even through the spectroscope.','Razor blades are sharp – cover edges with tape.'],[]);
 
 // "Read more" deep dives (English) – Rebuild
 const DEEP={},ESDEEP={};
@@ -10116,6 +10222,10 @@ function gSearchBox(){const es=ES_();return`<section class="card"><input id="gsr
 document.addEventListener('input',e=>{if(e.target.id!=='gsrch')return;const r=$('gres'),q=e.target.value.trim().toLowerCase();if(q.length<2){r.innerHTML='';return}
  const ws=q.split(/\s+/),hits=GUIDES.filter(g=>{const t=(g.t+' '+g.cat+' '+g.intro+' '+g.steps.join(' ')).toLowerCase();return ws.every(w=>t.includes(w))}).slice(0,12);
  r.innerHTML=hits.length?hits.map(grow).join(''):`<p class="help">${ES_()?'Nada encontrado.':'Nothing found.'}</p>`});
+
+// Learning paths for the new content
+PATHS.push({id:'vit',i:'🥦',en:'Vitamins from real food',es:'Vitaminas de alimentos reales',d:['Where every vitamin comes from in everyday food, how much you need, and the honest cases where food alone is not enough.','De dónde viene cada vitamina en los alimentos de cada día, cuánta necesitas y los casos en que la comida sola no basta.'],ls:rng('bo',28,36)},
+ {id:'old',i:'🧺',en:'Old ways & self-reliance',es:'A la antigua y autosuficiencia',d:['How people lived and did things for themselves before modern conveniences – with step-by-step guides to try.','Cómo vivía la gente y hacía las cosas por sí misma antes de las comodidades modernas, con guías paso a paso.'],ls:rng('od',1,42)});
 
 // "Ask" tab: offline search of the app's lessons + optional AI answers (Claude API key, shared with YIL Electrical)
 const AIK='yil-ai-key';
