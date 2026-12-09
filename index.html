@@ -104,9 +104,15 @@ label.btn{display:block;text-align:center;cursor:pointer}
 .tlres{padding:8px 10px;border-radius:10px;margin:8px 0}.tlres.ok{background:rgba(40,160,80,.15)}.tlchk{display:flex;gap:8px;align-items:flex-start;padding:6px 0}
 
 .esnote{background:rgba(184,134,43,.12);border-left:4px solid #b8862b;padding:8px 10px;border-radius:8px;font-size:14px}
+
+.backb{border:0;background:none;color:#fff;font:700 34px/1 system-ui;min-width:36px;min-height:44px;padding:0 2px 4px 0;cursor:pointer}.backb[hidden]{display:none}
+.hubo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hubo.sm{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hubt{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;min-height:84px;padding:10px 6px;font:700 15.5px/1.2 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-align:center}
+.hubt span{font-size:28px;line-height:1}.hubo.sm .hubt{min-height:66px;font-size:12.5px;gap:4px;padding:8px 2px}.hubo.sm .hubt span{font-size:22px}.hubt:active{transform:scale(.97)}
+.qk{padding:10px!important}nav button{font-size:12.5px!important}
 </style></head>
-<body><header><img src="icon-192.png" alt=""><h1>YIL Origins</h1></header>
-<main id="view"></main><nav><button data-tab="home"><span>🏠</span>Home</button><button data-tab="learn"><span>📚</span>Learn</button><button data-tab="plan"><span>🗓️</span>Planner</button><button data-tab="guides"><span>🛠️</span>Guides</button><button data-tab="ask"><span>💬</span>Ask</button><button data-tab="quiz"><span>❓</span>Quiz</button><button data-tab="prog"><span>🏅</span>Progress</button></nav><div id="toast" role="status"></div>
+<body><header><button id="backb" class="backb" hidden aria-label="Back">‹</button><img src="icon-192.png" alt=""><h1>YIL Origins</h1></header>
+<main id="view"></main><nav id="mnav"></nav><div id="toast" role="status"></div>
 <script>// ===== Spanish: language setup, topics, UI, diagram labels =====
 let LANG='en';try{LANG=localStorage.getItem('yil-origins-lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){}
 const ESL={},ESG={},ESTL={},ESDYK={};
@@ -11251,10 +11257,10 @@ function dayLesson(){const d=new Date(),k=Math.floor((d-new Date(d.getFullYear()
 let tab='home',view=null,tlf='all',Qz=null;
 
 function homeV(){const n=Object.keys(st.read).length,dl=dayLesson();
- return`${bkBanner()}${levelCard()}${contCard()}${goalCard()}<section class="card hero"><div><div class="big">${n}/${ALL.length}</div><div class="sub">lessons read</div></div><div><div class="big">${st.streak.n?'🔥 '+st.streak.n:'👋'}</div><div class="sub">${st.streak.n?'day streak':'start today'}</div></div><div><div class="big">${st.hist.length?Math.round(st.hist.slice(0,10).reduce((a,h)=>a+h.r/h.n,0)/Math.min(10,st.hist.length)*100)+'%':'–'}</div><div class="sub">quiz average</div></div></section>
+ return`${bkBanner()}<section class="card qk">${hubO(HUBO.filter(h=>!NAVT.includes(h[0])),'sm')}</section>${levelCard()}${contCard()}${goalCard()}<section class="card hero"><div><div class="big">${n}/${ALL.length}</div><div class="sub">lessons read</div></div><div><div class="big">${st.streak.n?'🔥 '+st.streak.n:'👋'}</div><div class="sub">${st.streak.n?'day streak':'start today'}</div></div><div><div class="big">${st.hist.length?Math.round(st.hist.slice(0,10).reduce((a,h)=>a+h.r/h.n,0)/Math.min(10,st.hist.length)*100)+'%':'–'}</div><div class="sub">quiz average</div></div></section>
  <section class="card"><h2>📖 Today's lesson</h2><button class="lrow big" data-les="${dl.id}"><span class="li">${dl.tp.i}</span><span><b>${esc(dl.t)}</b><span class="sub">${esc(dl.tp.n)} · ${esc(dl.era)}</span></span><span class="go">›</span></button>
  <button class="btn pri wide" data-go="quiz10">⚡ Quick quiz – 10 mixed questions</button><div class="row"><button class="btn" data-tab="ask">💬 Ask a question</button><button class="btn" data-tab="time">🗓️ Timeline</button></div></section>
- ${hubRow()}${pathsHome()}${factCard()}
+ ${pathsHome()}${factCard()}
  <section class="card"><h2>Topics</h2><div class="tgrid">${TOPICS.map(topicTile).join('')}</div></section>
  <section class="card"><h2>🛠️ Practical guides</h2><p class="help">Step-by-step: safe water, fire, food, soap, first aid, navigation, shelter and more.</p>${GUIDES.slice(0,4).map(grow).join('')}<button class="btn wide" data-tab="guides">See all ${GUIDES.length} guides</button></section>
  <button class="btn ghost wide" data-go="sharev">📤 Share this app · About</button>
@@ -11322,11 +11328,19 @@ function shareV(){return`<section class="card center"><h2>Share YIL Origins</h2>
  <button class="btn ghost wide" data-go="reset">Reset my progress</button></section>`}
 
 function trUI(root){if(LANG!=='es')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const r=UI(n.nodeValue);if(r!=null)n.nodeValue=r}}
-function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
- $('view').innerHTML=tab==='home'?homeV():tab==='learn'?learnV():tab==='time'?tlV():tab==='quiz'?quizV():tab==='guides'?guidesV():tab==='ask'?askV():tab==='prog'?progV():XV[tab]?XV[tab]():shareV();trUI($('view'));trUI(document.querySelector('nav'));chip();scrollTo(0,0)}
+
+const NAVB=[['home','🏠','Home','Inicio'],['learn','📚','Learn','Aprender'],['quiz','❓','Quiz','Test'],['guides','🛠️','Guides','Guías'],['more','☰','More','Más']],NAVT=NAVB.map(x=>x[0]);
+const HUBO=[['learn','📚','Learn','Aprender'],['plan','🗓️','Planner','Planificador'],['guides','🛠️','Guides','Guías'],['ask','💬','Ask','Preguntar'],['quiz','❓','Quiz','Test'],['prog','🏅','Progress','Progreso'],['paths','🧭','Paths','Rutas'],['cards','🃏','Flashcards','Tarjetas'],['notes','📝','My notes','Mis notas'],['time','📜','Timeline','Cronología'],['share','📤','Share · About','Compartir · Info']];
+let prevTab='home';
+function hubO(list,cls){const es=ES_();return`<div class="hubo ${cls||''}">${list.map(([t,i,e,s])=>`<button class="hubt" data-tab="${t}"><span>${i}</span>${es?s:e}</button>`).join('')}</div>`}
+function moreV(){return`<section class="card"><h2>${ES_()?'¿Adónde vamos?':'Where to?'}</h2>${hubO(HUBO)}</section>`}
+function navR(){const es=ES_(),cur=NAVT.includes(tab)?tab:'more';const m=document.getElementById('mnav');if(m)m.innerHTML=NAVB.map(([t,i,e,s])=>`<button data-tab="${t}" class="${cur===t?'on':''}"><span>${i}</span>${es?s:e}</button>`).join('');const bk=document.getElementById('backb');if(bk)bk.hidden=NAVT.includes(tab)}
+function render(){navR();
+ $('view').innerHTML=tab==='more'?moreV():tab==='home'?homeV():tab==='learn'?learnV():tab==='time'?tlV():tab==='quiz'?quizV():tab==='guides'?guidesV():tab==='ask'?askV():tab==='prog'?progV():XV[tab]?XV[tab]():shareV();trUI($('view'));trUI(document.querySelector('nav'));chip();scrollTo(0,0)}
 function rerender(){const y=scrollY;render();scrollTo(0,y)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.tab){tab=d.tab;if(tab==='learn')view=null;if(tab==='guides')gview=null;if(tab==='quiz'&&Qz&&Qz.done)Qz=null;render();return}
+ if(b.id==='backb'){tab=prevTab&&prevTab!==tab?prevTab:'home';render();return}
+ if(d.tab){if(!NAVT.includes(d.tab)&&NAVT.includes(tab))prevTab=tab;tab=d.tab;if(tab==='learn')view=null;if(tab==='guides')gview=null;if(tab==='quiz'&&Qz&&Qz.done)Qz=null;render();return}
  if(d.topic){tab='learn';view={topic:d.topic};render();return}
  if(d.les){tab='learn';view={topic:byId(d.les).tp.id,les:d.les};render();return}
  if(d.rd){if(st.read[d.rd])delete st.read[d.rd];else{st.read[d.rd]=today();bump();xp(10);toast('✓ Marked as read')}save();rerender();return}
