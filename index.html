@@ -11000,10 +11000,11 @@ function speakLesson(id){const s=window.speechSynthesis;if(!s){toast(ES_()?'Tu m
  if(s.speaking){s.cancel();lsBtn(false);return}const l=byId(id),D=(LANG==='es'&&ESDEEP[id])?ESDEEP[id]:(DEEP[id]||[]);
  const parts=[l.t,...l.body,(ES_()?'Para recordar. ':'Remember. ')+l.key.join('. '),...(D.length?[(ES_()?'Leer más. ':'Read more. '),...D]:[])];
  const vs=s.getVoices(),lg=ES_()?'es':'en',v=vs.find(x=>x.lang.toLowerCase().startsWith(lg+(lg==='en'?'-gb':'-es')))||vs.find(x=>x.lang.toLowerCase().startsWith(lg));
- parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang=ES_()?'es-ES':'en-GB';if(v)u.voice=v;u.rate=st.rate||1;if(i===parts.length-1)u.onend=()=>lsBtn(false);s.speak(u)});lsBtn(true)}
+ parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang=ES_()?'es-ES':'en-GB';if(v)u.voice=v;u.rate=st.rate||1;if(i===parts.length-1)u.onend=()=>{lsBtn(false);autoNext(l)};s.speak(u)});lsBtn(true)}
+function autoNext(l){if(!st.autoNext)return;const nx=l.tp.ls[l.n+1];if(!st.read[l.id]){st.read[l.id]=today();save()}if(!nx){toast(ES_()?'Fin del tema 🎉':'End of this topic 🎉');return}const b=document.createElement('button');b.dataset.les=nx.id;b.hidden=true;document.body.appendChild(b);b.click();b.remove();setTimeout(()=>speakLesson(nx.id),700)}
 function lsBtn(on){const b=document.querySelector('[data-ls]');if(b)b.textContent=on?(ES_()?'⏹ Parar':'⏹ Stop'):(ES_()?'🔊 Escuchar':'🔊 Listen')}
 function lessonTools(l){const es=ES_(),words=[...l.body,...((LANG==='es'&&ESDEEP[l.id])||DEEP[l.id]||[])].join(' ').split(/\s+/).length,min=Math.max(1,Math.ceil(words/180));
- return`<div class="ltools"><span class="sub">${l.n+1}/${l.tp.ls.length} · ⏱️ ${min} min</span><span class="row" style="gap:6px;margin:0"><button class="chip" data-shl="${l.id}" aria-label="share">📤</button><button class="chip" data-ls="${l.id}">${es?'🔊 Escuchar':'🔊 Listen'}</button><button class="chip" data-fs="-1" aria-label="smaller">A−</button><button class="chip" data-fs="1" aria-label="bigger">A+</button></span></div>`}
+ return`<div class="ltools"><span class="sub">${l.n+1}/${l.tp.ls.length} · ⏱️ ${min} min</span><span class="row" style="gap:6px;margin:0"><button class="chip" data-shl="${l.id}" aria-label="share">📤</button><button class="chip" data-ls="${l.id}">${es?'🔊 Escuchar':'🔊 Listen'}</button><button class="chip ${st.autoNext?'on':''}" data-autonext="1" title="${es?'Al terminar, sigue con la siguiente lección':'When it finishes, play the next lesson'}">${es?'🚗 Seguir':'🚗 Keep playing'}</button><button class="chip" data-fs="-1" aria-label="smaller">A−</button><button class="chip" data-fs="1" aria-label="bigger">A+</button></span></div>`}
 function applyFs(){document.documentElement.style.setProperty('--fs',(17+(st.fs||0)*2)+'px')}
 // search
 function searchBox(){const es=ES_();return`<section class="card"><input id="srch" type="search" placeholder="${es?'🔎 Buscar en todas las lecciones…':'🔎 Search all lessons…'}" autocomplete="off"><div id="sres"></div></section>`}
@@ -11014,6 +11015,7 @@ document.addEventListener('input',e=>{if(e.target.id==='srch')doSearch(e.target.
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.goal){st.goal=+d.goal;save();rerender();e.stopImmediatePropagation()}
  else if(d.ls){speakLesson(d.ls);e.stopImmediatePropagation()}
+ else if(d.autonext){st.autoNext=!st.autoNext;save();b.classList.toggle('on',st.autoNext);toast(st.autoNext?(ES_()?'Seguirá con la siguiente lección – ideal para conducir':'Will carry on to the next lesson – handy when driving'):(ES_()?'Solo esta lección':'Just this lesson'));e.stopImmediatePropagation()}
  else if(d.fs){st.fs=Math.max(-1,Math.min(4,(st.fs||0)+ +d.fs));applyFs();save();e.stopImmediatePropagation()}
  else if(d.tab||d.les||d.go||d.topic){try{speechSynthesis.cancel()}catch(x){}}},true);
 
