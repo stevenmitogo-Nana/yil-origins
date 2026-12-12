@@ -11135,7 +11135,7 @@ function rfPick(){const pool=[];ALL.forEach(l=>{const D=(LANG==='es'&&ESDEEP[l.i
 function factCard(){if(!RF)rfPick();const es=ES_(),l=byId(RF[0]);return`<section class="card dyk"><b>💡 ${es?'¿Sabías que…?':'Did you know?'}</b><p>${esc(RF[1])}</p><div class="row"><button class="btn" data-go2="rfnext">🔄 ${es?'Otro':'Another'}</button><button class="btn" data-les="${l.id}">${l.tp.i} ${es?'Lección':'Lesson'} ›</button></div></section>`}
 // ---------- share lesson ----------
 function shareLesson(id){const l=byId(id),txt=l.t+'\n\n'+l.key.map(k=>'• '+k).join('\n')+'\n\n– YIL Origins',url='https://stevenmitogo-nana.github.io/yil-origins/';
- if(navigator.share)navigator.share({title:l.t,text:txt,url}).catch(()=>{});else{try{navigator.clipboard.writeText(txt+'\n'+url);toast(ES_()?'📋 Copiado':'📋 Copied')}catch(e){}}}
+ if(navigator.share)navigator.share({title:l.t,text:txt,url}).catch(()=>{});else{try{navigator.clipboard.writeText(txt+'\n'+url).then(()=>toast(ES_()?'📋 Copiado':'📋 Copied'),()=>{})}catch(e){}}}
 // ---------- hub cards ----------
 function hubRow(){const es=ES_();return`<div class="hub"><button class="hb" data-tab="paths"><span>🧭</span>${es?'Rutas':'Paths'}</button><button class="hb" data-tab="cards"><span>🃏</span>${es?'Tarjetas':'Flashcards'}</button><button class="hb" data-tab="notes"><span>📝</span>${es?'Mis notas':'My notes'}</button><button class="hb" data-tab="time"><span>🗓️</span>${es?'Cronología':'Timeline'}</button></div>`}
 function pathsHome(){const es=ES_(),act=PATHS.filter(p=>pathN(p)&&!pathDone(p)).slice(0,2),show=act.length?act:PATHS.slice(0,2);
